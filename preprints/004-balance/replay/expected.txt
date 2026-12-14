@@ -1,0 +1,15 @@
+K3   links= 3  ranks=2+1  ratio=1/2
+K4   links= 6  ranks=3+3  ratio=1
+K5   links=10  ranks=4+6  ratio=3/2
+K6   links=15  ranks=5+10  ratio=2
+K7   links=21  ranks=6+15  ratio=5/2
+K8   links=28  ranks=7+21  ratio=3
+K9   links=36  ranks=8+28  ratio=7/2
+K10   links=45  ranks=9+36  ratio=4
+K4 unit   words=64   Gram entries=4096   T=12   ranks=3+3   excess=0
+K4 gains   words=64   Gram entries=4096   T=182   ranks=3+3   excess=0
+K4 minus edge 01   words=32   Gram entries=1024   T=10   ranks=3+3   excess=1
+Adjacent signed-pair residuals by p {1: -4, 2: 0, 3: 8, 4: 24, 5: 56}
+Four-cycle rival   words=16   excess=0   disjoint plus contrast error=+4
+K5 unbounded counter   first 100 exact gains squared satisfy recurrence, all positive
+PASS

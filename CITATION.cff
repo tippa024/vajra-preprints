@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "For an individual result please cite the numbered preprint using its cite.bib file."
+type: software
+title: "Vajra Institute Preprints"
+authors:
+  - name: "Vajra Institute"
+version: "1"
+date-released: "2026-12-14"
+url: "https://github.com/tippa024/vajra-preprints"
+license: Apache-2.0

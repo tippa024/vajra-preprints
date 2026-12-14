@@ -1,0 +1,5 @@
+K4 n = 4 girth = 3 max = 0 disjoint row energy = 0 unordered counts = 0:3
+K3,3 n = 6 girth = 4 max = 1/4 disjoint row energy = 1/4 unordered counts = 1/4:18
+Five-arc orbit from pair side: 720 (reverse for other side)
+Tutte-Coxeter n = 30 girth = 8 max = 1/4 disjoint row energy = 13/16 unordered counts = 1/16:360, 1/8:360, 1/4:180
+Tutte 12-cage n = 126 girth = 12 max = 1/4 disjoint row energy = 61/64 unordered counts = 1/64:6048, 1/32:6048, 1/16:3024, 1/8:1512, 1/4:756

@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,graphicx,xcolor,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{12364B}\definecolor{teal}{HTML}{006759}\definecolor{accent}{HTML}{A74419}
+\newcommand{\articleid}{001}
+\newcommand{\articletitle}{Conservation Makes Strangers Interfere}
+\hypersetup{pdftitle={Conservation Makes Strangers Interfere},pdfauthor={Vajra Institute},pdfsubject={Unit flows and a sharp covariance bound for uniform spanning trees},
+colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}\linespread{1.05}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dis}{\mathrel{\perp_{\!v}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\herm}{\operatorname{Herm}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newcommand{\subhead}[1]{\par\smallskip\textbf{\color{ink}#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\color{accent}PREPRINT \articleid\quad /\quad 14 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}
+{\LARGE\bfseries\color{ink}\articletitle\par}
+{\large\color{ink}Unit flows and a sharp covariance bound for uniform spanning trees\par}
+\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+For a uniform spanning tree of a connected simple cubic graph on $n>4$ vertices, we prove that some two vertex-disjoint edges have inclusion covariance at most $-(n+2)^2/(144n^2)$. Equality in the extremal bound holds for graphs of arbitrarily large girth. The underlying local obstruction is particularly simple. For any unit vector flow on such a graph, some disjoint edges have absolute inner product at least $1/4$. On the tetrahedron all such pairs are orthogonal. Passing to arbitrary cubic graphs in the probabilistic statement requires controlling unequal edge marginals and short cycles. We give separate estimates for isolated and overlapping triangles.
+\end{abstract}
+\section{Two questions about conservation}
+Call two edges strangers if they share no endpoint. Can every pair of strangers be made to give the same combined power when we reverse one signal? At three-way junctions, conservation answers this question. It even fixes a minimum contrast. The same obstruction governs a probability question. How close to independent can all such pairs be in a uniform spanning tree?
+
+Throughout, graphs are finite, connected, simple, undirected and cubic unless specified otherwise. Write $e\dis f$ when the two edges have no common endpoint. Give each edge both orientations. A \emph{unit vector flow} assigns a real unit vector $u_{ab}$ to each oriented edge, in any common real inner product space, with
+\[
+ u_{ba}=-u_{ab},\qquad \sum_{b\sim a} u_{ab}=0 .
+\]
+Arbitrary orientations can be used in absolute inner products. Define
+\[
+ \mu(u)=\max_{e\dis f}|\ip{u_e}{u_f}|,\qquad
+ D(G)=\max_{e\dis f} -\Cov(\mathbf 1_{e\in T},\mathbf 1_{f\in T}),
+\]
+where $T$ is the uniform spanning tree.
+\begin{theorem}[Unit flows]\label{t:unit}
+Every unit vector flow on $K_4$ has $\mu=0$. On every other graph admitting a unit vector flow, $\mu\ge 1/4$. The bound is sharp.
+\end{theorem}
+\begin{theorem}[Uniform spanning trees]\label{t:tree}
+$D(K_4)=0$. If $n=|V|>4$, then
+\[
+ \boxed{\displaystyle D(G)\ \ge\ \left(\frac{n+2}{12n}\right)^2 .}
+\]
+Equality requires a triangle-free graph with constant edge inclusion probability. Both theorems attain equality on a common family with unbounded girth.
+\end{theorem}
+
+\clearpage
+\section{A four-edge witness}
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=stealth]
+\coordinate (a) at (0,0);\coordinate(b) at (-2,1);\coordinate(h) at (-2,-1);
+\coordinate(c) at (2.8,0);\coordinate(d) at (4.8,1);\coordinate(e) at (4.8,-1);
+\draw[->,line width=1.6pt,accent](a)--(b) node[midway,above right]{$u$};
+\draw[->,line width=.9pt,ink](a)--(h);
+\draw[->,line width=.9pt,ink](a)--(c) node[midway,above]{$v$};
+\draw[->,line width=1.6pt,teal](c)--(d) node[midway,above left]{$w_1$};
+\draw[->,line width=1.6pt,teal](c)--(e) node[midway,below left]{$w_2$};
+\foreach \i in {a,b,c,d,e,h} \fill[ink](\i)circle(2pt);
+\node[below] at(a){$a$};\node[left] at (b){$b$};\node[below] at(c){$c$};
+\node[right] at(d){$d$};\node[right]at(e){$e$};
+\end{tikzpicture}
+\end{center}
+{\small\itshape The two neighbours $b,c$ of $a$ are nonadjacent. Both green edges are disjoint from the orange edge. The unnamed third neighbour of $a$ can coincide with $d$ or $e$.}
+
+\begin{proof}[Proof of Theorem \ref{t:unit}]
+Three unit vectors summing to zero have pairwise inner product $-1/2$, by squaring the sum of any two. A connected noncomplete graph contains an induced path $b,a,c$ of length two, for example the first two steps on a shortest path between nonadjacent vertices. At the two stars in the figure, conservation gives
+\[
+ \ip{u}{v}=-\tfrac12,\qquad w_1+w_2=v,\qquad
+ \ip{u}{w_1}+\ip{u}{w_2}=-\tfrac12 .
+\]
+At least one product is at most $-1/4$. Equality in the maximum forces both to equal $-1/4$ at every such path.
+
+A complete cubic graph is $K_4$. On opposite edges $ab,cd$, conservation at $c$ gives $u_{cd}=u_{ac}+u_{bc}$. The two summands have inner products $-1/2,+1/2$ with $u_{ab}$. A flow exists, for example from the cycle projection in Section~\ref{s:proj}.
+
+For sharpness, orient $K_{3,3}$ from left to right. With $b_i=3e_i-\mathbf1$ in $\mathbb R^3$, assign $u_{ij}=b_i\otimes b_j/6$. The triples sum to zero. Since $\ip{b_i}{b_i}=6$ and $\ip{b_i}{b_j}=-3$ for $i\ne j$, disjoint edges have inner product $1/4$.
+\end{proof}
+\subhead{Stability.} Suppose reversal and unit lengths are exact, while the residual at each junction has norm at most $\eta$. If $x,y,z$ are the three pairings at $a$, the numbers $1+x+y,1+x+z,1+y+z$ have absolute value at most $\eta$. Thus $2x\le -1+3\eta$. The second junction contributes at most another $\eta$ to the sum of the two disjoint readings. Hence $\mu\ge(1-5\eta)/4$ off $K_4$.
+\subhead{A two-input test.} Read both the endpoint signal $c_{ab}=(e_a-e_b)/\sqrt2$ in vertex coordinates and the conserved signal $u_{ab}$ in separate channels. For two distinct edges normalize the combined squared response by the sum of the individual powers,
+\[
+ R_\pm=\frac{\|c_e\pm c_f\|^2+\|u_e\pm u_f\|^2}{4}
+ =1\pm\tfrac12\big(\ip{c_e}{c_f}+\ip{u_e}{u_f}\big).
+\]
+For incident edges oriented out of their shared vertex the pairings are $1/2$ and $-1/2$. They cancel for either orientation. For disjoint edges the endpoint term vanishes. On $K_4$ both readings are one for every pair. On every other graph supporting the flow, some disjoint pair satisfies
+\[
+ \min(R_+,R_-)\le 7/8,\qquad \max(R_+,R_-)\ge 9/8.
+\]
+Both thresholds are sharp. Disjointness concerns endpoints alone.
+
+\clearpage
+\section{Projection and marginal probabilities}\label{s:proj}
+Choose one orientation per edge. Let $B$ be the signed vertex-edge incidence matrix, $m=3n/2$ and $P$ the Euclidean orthogonal projection onto $\ker B$. Reverse the sign of the corresponding coordinate on reversing an edge. For the coordinate vectors $\delta_e$ put
+\[
+ z_e=P\delta_e,\quad p_e=P_{ee}=\|z_e\|^2,\quad
+ M=\max_{e\dis f}|P_{ef}|,\quad g=\frac{n+2}{12n}.
+\]
+The vectors satisfy conservation since $PB^\top=0$. Their mean squared length is
+\[
+ \frac{\sum_e p_e}{m}=\frac{m-n+1}{m}=\frac{n+2}{3n}=4g .
+\]
+The transfer-current theorem \cite{bp} gives the inclusion kernel $I-P$. Thus $p_e$ is the probability that $e$ is \emph{omitted} and $D(G)=M^2$.
+
+For completeness, delete one row of $B$ to obtain $A$. By Cauchy--Binet,
+$\det(A\operatorname{diag}(x)A^\top)$ sums the monomials $\prod_{e\in T}x_e$ over trees. A cyclic minor is singular and a tree minor has determinant $\pm1$ by leaf elimination. Applying the matrix determinant lemma to increments of one or two weights from one gives the principal minors of $A^\top(AA^\top)^{-1}A=I-P$ as their inclusion probabilities. The two-by-two minor gives the covariance formula above.
+
+\subhead{Why a second argument is needed.} If $p_e$ is constant, dividing all vectors by $\sqrt{4g}$ gives a unit vector flow. Arbitrary graphs have unequal $p_e$, possibly zero on bridges. Individual normalization generally destroys conservation.
+
+\begin{lemma}\label{l:branch}
+If $e$ belongs to no triangle then $p_e\le4M$.
+\end{lemma}
+\begin{proof}
+At one endpoint of $e$, split its vector along the two other edges. At their far ends split once more. None of the four final edges meets $e$, since such a meeting would close a triangle. An edge can be counted twice with signs. Take the inner product of the resulting sum with $z_e$.
+\end{proof}
+\subhead{The triangle-free case.} The trace now gives $M\ge g$. If equality holds then every $p_e=4g$. This proves the lower bound when the girth is at least four. To remove the triangle-free assumption we estimate how much trace a short cycle can hide.
+\subhead{A useful accounting identity.} For a subgraph, regard a scalar circulation as the flow inside with fixed boundary values. The minimum-norm extension is orthogonal to the internal cycle space. Sum its squared norm over an orthonormal basis of the full cycle space. Each internal edge contributes $p_e$, and the orthogonal internal cycles contribute exactly their dimension by Parseval. We use this decomposition twice.
+
+\clearpage
+\section{Accounting for triangles}
+\begin{lemma}\label{l:diamond}
+If two triangles share an edge and $G\ne K_4$, then $M>g$.
+\end{lemma}
+\begin{proof}
+The four vertices induce a diamond $K_4$ minus one edge. Let $x,y$ be its degree-two tips. The two exterior edges carry the same scalar current up to sign for every circulation, so they have equal projected squared length $p$. Orient both two-edge paths from $x$ to $y$ and orient the middle edge from the upper vertex to the lower. In these five coordinates an orthogonal basis of internal cycles is
+\[
+ (1,1,-1,-1,0),\qquad (1,-1,-1,1,2).
+\]
+The minimum-norm internal extension of through-current $s$ is $s(1,1,1,1,0)/2$. The squared basis lengths are four and eight. Thus the projected inner product of edges one and four is
+\[
+ -1/4+1/8+p/4=-1/8+p/4.
+\]
+These edges are disjoint. If the two exterior edges have distinct outside endpoints, they too are disjoint and $p\le M$. Thus $1\le 8M+2p\le10M$, giving strict inequality for $n>10$.
+
+For $6\le n\le10$, either $p=0$ or an exterior path connects the outside endpoints. Indeed, a component outside the diamond touching only one exit forces zero current by conservation. A simple such path has length at most $n-5$. Send one unit around this circuit, splitting equally inside the diamond. Its squared norm is at most $n-2$. Cauchy--Schwarz on the projection of an exit gives $p\ge1/(n-2)\ge1/8$ in the second case. In either case $M\ge1/8>g$.
+
+If both exterior edges lead to the same vertex, its remaining edge is a bridge. The unit through-current with the equal split has squared norm three and is orthogonal to the other cycles. Hence $p=1/3$. An exterior edge and a path edge at the opposite tip have absolute inner product $p/2=1/6>g$.
+\end{proof}
+\begin{lemma}\label{l:tri}
+In the absence of diamonds, if $G\ne K_4$ contains any triangles then $M>g$.
+\end{lemma}
+\begin{proof}
+The triangles are vertex-disjoint. The three outward vectors of each sum to zero and lie on mutually disjoint edges. Their squared lengths sum to $S\le6M$. For scalar outward currents $s_i$ the minimum-norm triangle extension has squared norm $\sum_i s_i^2/3$, since its internal currents are signed differences $(s_i-s_j)/3$. Including the one internal cycle gives trace $1+S/3$. Charge half the trace of each exit to its triangle, giving at most $1+5M$.
+
+For $k$ triangles, the remaining $m-9k/2$ edges counted by weight each cost at most $4M$ by Lemma~\ref{l:branch}. If $M\le g$, then
+\[
+ 4mg=\Tr P\le k(1+5M)+(m-9k/2)\,4M
+ \le 4mg+k(1-13g)<4mg,
+\]
+since $g>1/12$ and $k>0$. This is impossible.
+\end{proof}
+
+\clearpage
+\section{Equality at arbitrarily large girth}
+Call a walk with no immediate reversal an arc, with length counted in edges. In this section assume the graph is bipartite and the automorphisms preserving the two parts act transitively on five-arcs starting in each specified part. Prefixes have the same property since each extends to length five.
+
+\begin{lemma}\label{l:shell}
+Under this symmetry, girth at least ten implies $M=g$.
+\end{lemma}
+\begin{proof}
+Edge transitivity gives $p_e=4g$. Set $H=P/(4g)$, the Gram matrix of the unit flow $z_e/\sqrt{4g}$. Fix a row $e$. Its squared norm is $1/(4g)=3n/(n+2)<3$, by idempotence of $P$.
+
+Measure distances between edges in the line graph, where two distinct edges are adjacent if they share an endpoint. Shell $j$ for $1\le j\le4$ has $2^{j+1}$ edges. Indeed, grow from the two ends of $e$, doubling at each step. Any collision of distinct branches through depth four would give a cycle of length at most nine. Orient the branches away from $e$. At either end of $e$, the two first readings have equal magnitude $1/2$. At each further fork the two child readings coincide because an automorphism fixes the preceding arc and interchanges the two continuations. Conservation halves the reading. Thus shell $j$ has magnitude $2^{-j}$.
+
+The diagonal and the first four shells use squared norm
+\[
+ 1+\sum_{j=1}^4 2^{j+1}4^{-j}=\frac{23}{8}.
+\]
+Less than $1/8$ remains. Suppose a further edge $f$ has magnitude $t>1/4$. At each endpoint of $f$ the two other signed readings sum, with suitable orientations, to $t$. If both are beyond shell four, their squares sum to at least $t^2/2>1/32$. If one belongs to shell four, the other has magnitude greater than $3/16$ and contributes more than $1/32$ alone. Two readings in shell four cannot suffice. The two pairs consist of four distinct edges by simplicity. Including $f$, this uses more than $1/16+2/32=1/8$, a contradiction. Shell two attains $1/4$, as required.
+\end{proof}
+
+\subhead{A starting graph.} Take the 15 pairs of six letters and the 15 partitions into three pairs. Join a pair to each partition containing it. The graph is simple, cubic and connected, since two disjoint pairs extend to a partition and intersecting pairs have a common disjoint pair. There are no four-cycles by uniqueness of the completion. Thus the girth is at least six. A five-arc from the pair side is
+\[
+ 12,\quad 12|34|56,\quad 34,\quad 34|15|26,\quad 15,\quad 15|23|46 .
+\]
+Its pointwise stabilizer in $S_6$ is trivial. Fixing the pairs $12,15$ fixes $1,2,5$, then the last partition fixes $3$, and $34$ fixes $4$, leaving $6$. Thus its orbit contains all $15\cdot3\cdot2^4=720$ choices. Reversal handles the other starting part.
+
+\clearpage
+\section{Lifting the symmetry}
+\begin{proof}[Completion of Theorem \ref{t:tree}]
+Use the binary homology cover of the graph just constructed. Fix a root. Take walks starting at the root, identifying two if they end at the same vertex and use every unoriented edge the same number of times modulo two. Connect classes by appending one edge. This gives a finite connected bipartite graph. The endpoint map is a cover since the three choices at each vertex lift uniquely, with reversal undoing a step.
+
+Any base automorphism preserving the parts lifts. Apply it to a walk, then prepend a fixed path from the root to the image of the root. Traversal parities make this well defined, and undoing the path and the automorphism gives the inverse. Prefixing closed walks acts transitively on each fibre. Indeed, for representatives $r,s$ with the same terminal vertex, prefix $s$ followed by the reverse of $r$ to $r$. Consequently the lifted action takes any five-arc to any other starting in the same part, by first matching projections and then starting vertices.
+
+Every simple cycle upstairs projects to a nonbacktracking closed walk traversing each edge evenly. Its support contains a cycle, since a nontrivial closed walk on a tree must backtrack. The length is therefore at least twice the base girth. Iteration gives unbounded girth, and Lemma~\ref{l:shell} applies from the first lift onward. The same normalized projections attain equality for unit flows.
+
+The lower bound and necessary equality conditions follow from Lemmas~\ref{l:branch}--\ref{l:tri}. For $K_4$, edge transitivity and Theorem~\ref{t:unit} give zero. This completes the proof.
+\end{proof}
+
+\subhead{The sharp universal constant.} Over all such graphs with $n>4$,
+\[
+ \boxed{\displaystyle\inf_G D(G)=1/144.}
+\]
+No finite graph in the class attains this infimum. The cover family shows why excluding short cycles, even out to any fixed radius, cannot improve the constant.
+
+\subhead{Total overlap.} There is a complementary average statement. For any unit flow with Gram matrix $H$, conservation puts the range of $H$ in $\ker B$. Thus $\operatorname{rank} H\le m-n+1$. By Cauchy--Schwarz on the eigenvalues, $\Tr H^2\ge m^2/(m-n+1)$. The diagonal and four incident entries use exactly two units of squared norm per row. Hence
+\[
+ \frac1m\sum_e\sum_{f\dis e}|H_{ef}|^2
+ \ \ge\ \frac{m}{m-n+1}-2=\frac{n-4}{n+2}.
+\]
+Equality holds exactly when $H$ is a scalar multiple of $P$. The lower bound on the maximum in Theorem~\ref{t:unit} uses the local split, since even a constant total could in principle be shared among a growing number of edges.
+
+\clearpage
+\section{Context and verification}
+The transfer-current formula of Burton and Pemantle \cite{bp} supplies the link between projection and probability. Unit vector flows on cubic graphs are studied, for example, by Houdrouge, Miraftab and Morin \cite{hmm} with values on the two-sphere. Equal-norm projections of edge systems also arise in graph-based spherical designs \cite{shi}. Our question concerns the maximum correlation after deleting every pair of incident edges. The dimension of the vector flow is unrestricted. The estimates in Sections 3--4 handle nonuniform norms in the tree problem.
+
+\subhead{Exact examples.} The scripts use polynomials in $B^\top B$ with integer coefficients. For each polynomial matrix $Q$, they check $BQ=0$. On $\ker B$ the matrix acts by its constant term $q_0\ne0$. Symmetry then gives $Q=q_0 P$. All four examples have constant $p_e$. The last graph uses the LCF description in \cite{tutte}.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Graph & $n$ & Girth & $\mu$ & $D(G)$ & Mean disjoint sum\\
+\midrule
+$K_4$ &4&3&0&0&0\\
+$K_{3,3}$ &6&4&$1/4$&$1/81$&$1/4$\\
+Tutte--Coxeter &30&8&$1/4$&$(4/45)^2$&$13/16$\\
+Tutte 12-cage &126&12&$1/4$&$(16/189)^2$&$61/64$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A separate search labels vertices in order of discovery, branching over every way to complete each vertex from discovered and new neighbours. It covers every connected simple cubic graph through ten vertices, allowing isomorphic repeats. Exact tree counts from grounded Laplacians give minimum $D$ of $0,1/81,81/3136,1/100$ at $n=4,6,8,10$. Direct enumeration of tree edge sets independently checks the scores through eight vertices.
+
+\subhead{Scope of formal verification.} Lean checks the general graph argument of Theorem~\ref{t:unit} in scalar kernel form, the arithmetic of its sharp example and several inequalities in the second proof. The probability argument, cycle decomposition and covering construction in Theorem~\ref{t:tree} are manuscript proofs. The accompanying index gives the exact declarations.
+
+\subhead{Question.} Which triangle-free cubic graphs with constant edge inclusion probability attain the bound? Equality forces equal splitting in every two-step branch. How much more symmetry does that local condition impose?
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{bp} R. Burton and R. Pemantle. Local characteristics, entropy and limit theorems for spanning trees and domino tilings via transfer-impedances. \emph{Ann. Probab.} 21 (1993). \href{https://arxiv.org/abs/math/0404048}{arXiv:math/0404048}.
+\bibitem{hmm} H. Houdrouge, B. Miraftab and P. Morin. 2-dimensional unit vector flows. \href{https://arxiv.org/abs/2602.21526}{arXiv:2602.21526} (2026).
+\bibitem{shi} J. Shigezumi. A construction of spherical designs from finite graphs with the theory of crystal lattice. \href{https://arxiv.org/abs/0804.2956}{arXiv:0804.2956} (2008).
+\bibitem{tutte} E. W. Weisstein. \href{https://mathworld.wolfram.com/Tutte12-Cage.html}{Tutte 12-Cage}. \emph{MathWorld}, Wolfram Research.
+\end{thebibliography}}
+\end{document}

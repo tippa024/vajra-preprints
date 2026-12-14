@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,graphicx,xcolor,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{12364B}\definecolor{teal}{HTML}{006759}\definecolor{accent}{HTML}{A74419}
+\newcommand{\articleid}{002}
+\newcommand{\articletitle}{Fast Transitions Force Slow Memory}
+\hypersetup{pdftitle={Fast Transitions Force Slow Memory},pdfauthor={Vajra Institute},pdfsubject={A local spectral test for energy fluctuations in Gibbs states},
+colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}\linespread{1.05}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dis}{\mathrel{\perp_{\!v}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\herm}{\operatorname{Herm}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newcommand{\subhead}[1]{\par\smallskip\textbf{\color{ink}#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\color{accent}PREPRINT \articleid\quad /\quad 14 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}
+{\LARGE\bfseries\color{ink}\articletitle\par}
+{\large\color{ink}A local spectral test for energy fluctuations in Gibbs states\par}
+\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+Knowing that a local probe absorbs at finite frequency says little about where the energy goes. Yet it can put a lower bound on how long a broad energy fluctuation survives. For finite-range quantum systems at positive temperature we use a detailed-balance identity to turn local spectral weight into a volume-independent susceptibility bound. Conservation then gives a memory time at least proportional to the length scale of the profile. The argument needs neither translation symmetry nor decay of equilibrium correlations. It permits invariant constrained spaces. A direct consequence is an instability of an independently adjustable local energy scale with only gradient stiffness.
+\end{abstract}
+
+\section{A question about two different frequencies}
+A spectrometer looks at a small region. Its detector excludes every frequency close to zero. What can this measurement force near zero frequency in the spectrum of a different observable, the energy of a broad region?
+
+Work on finite periodic boxes $\Lambda$ of a fixed-dimensional cubic lattice, with bounded finite-dimensional local degrees of freedom. In units $\hbar=1$ write
+\[
+ H=\sum_{x\in\Lambda}h_x,\qquad \rho=Z^{-1}e^{-\beta H},
+ \qquad 0<\beta<\infty.
+\]
+The Hermitian energy terms $h_x$ and probes $B_x$ have uniformly bounded norms and support within a fixed radius of $x$. They may vary with $x$. We may restrict to a common invariant subspace of all these operators, taking both trace and spectrum there. In this case the uniform locality assumptions apply to their extensions on the ambient tensor product.
+
+In an eigenbasis of $H$ write $p_i=e^{-\beta E_i}/Z$, $\omega_{ji}=E_j-E_i$. Assume for some fixed $0<\Delta<\Omega<\infty$ and $w>0$ that
+\[
+ S_x^+([\Delta,\Omega])=
+ \sum_{\Delta\le\omega_{ji}\le\Omega}p_i\,|(B_x)_{ji}|^2\ge w
+\]
+at every site and volume under consideration. In a translation invariant system with translated probes, one local spectrum suffices. For disorder we need uniform visibility throughout the region being tested. The band may contain a continuum of lines in the limit.
+
+\clearpage
+\section{The memory bound}
+For a real profile $f$ with $\sum_x f_x^2=1$, write
+\[
+ h[f]=\sum_x f_x h_x,\quad
+ \eta^2=\sum_{x,j}(f_{x+e_j}-f_x)^2,\quad
+ \delta U=U-\langle U\rangle_\rho I.
+\]
+Here $e_j$ ranges over the positive coordinate directions. The length scale $1/\eta$ diverges for increasingly smooth profiles. Use the centered thermal inner product
+\[
+ (U,V)_\rho=\int_0^1\Tr\big(\rho^{1-s}(\delta U)^\dagger\rho^s\delta V\big)\,\dd s .
+\]
+The spectral measure $\Gamma_f$ of $\delta h[f]$ puts weight
+\[
+ \frac{p_i-p_j}{\beta\omega_{ji}}|(\delta h[f])_{ji}|^2
+\]
+at $\omega_{ji}$ for every ordered pair, using $p_i$ for the prefactor at zero. It is positive and even. Its mass is the susceptibility $\chi_f=(h[f],h[f])_\rho$ in this normalization. Its cosine transform $C_f(t)$ is the real thermal autocorrelation in the same inner product.
+
+\begin{theorem}\label{t:slow}
+Under the band hypothesis there are $c,\eta_0,C_2>0$ independent of the volume and profile such that for $0<\eta\le\eta_0$,
+\[
+ \boxed{\quad \chi_f\ge c,\qquad
+ \Gamma_f\big(|\omega|\le\eta\sqrt{2C_2/c}\big)\ge\tfrac12\chi_f,\qquad
+ C_f(t)\ge\tfrac12\chi_f\quad
+ (|t|\le\eta^{-1}\sqrt{c/C_2}) .\quad}
+\]
+For the constant profile $\chi_f=\operatorname{Var}_\rho(H)/|\Lambda|\ge c$ and all this weight is at zero.
+\end{theorem}
+
+For a normalized real sinusoid, $\eta^2=4\sum_j\sin^2(k_j/2)$. Its memory time is therefore at least of order $1/|k|$. This is a lower bound on an equilibrium correlation. It allows static weight, diffusion and propagation. In particular, a sharp travelling line would be a further result.
+
+\subhead{Why the band matters.} The second frequency moment is small by conservation alone. That permits the entire spectral measure to shrink to zero. The role of local absorption is to rule out this possibility. The proof builds an observable whose overlap with energy is positive, while its own thermal correlations are summable even when ordinary correlations are long ranged.
+
+\clearpage
+\section{An observable made from detailed balance}
+Fix $a>0$, write $\ad_H U=[H,U]$ and $\herm U=(U+U^\dagger)/2$. Set
+\[
+ A_{x,s}=\exp\big((1-s)\beta\ad_H-a\ad_H^2\big)B_x,\qquad
+ X_x=\herm(A_{x,0}B_x-B_x A_{x,1}).
+\]
+The diagonal entries before taking the Hermitian part are sums over $j$ of
+$(e^{-\beta\omega_{ji}}-1)e^{-a\omega_{ji}^2}|(B_x)_{ji}|^2$. Pairing the two orientations gives $\langle X_x\rangle_\rho=0$ and
+\[
+ m_x=(X_x,H)_\rho
+ =\sum_{\omega_{ji}>0} p_i\,\omega_{ji} e^{-a\omega_{ji}^2}
+ (1-e^{-\beta\omega_{ji}})|(B_x)_{ji}|^2
+ \ge w\Delta e^{-a\Omega^2}(1-e^{-\beta\Delta})=:m_*.
+\]
+
+\begin{lemma}\label{l:comm}
+For any Hermitian $Y$,
+\[
+ |(X_x,Y)_\rho|\le\|B_x\|\int_0^1\|[A_{x,s},Y]\|\,\dd s .
+\]
+\end{lemma}
+\begin{proof}
+Tilt the state to $R\propto\exp(-\beta H+\epsilon Y)$, leaving $A$ fixed. Differentiate $\Tr(R^{1-s}A_{x,s}R^s B_x)$ in $s$. The term from $-\beta H$ cancels the derivative of $A$. The derivative is
+\[\epsilon\Tr(R^{1-s}[A_{x,s},Y]R^sB_x).\]
+Integrate, take real parts and use trace H\"older. The endpoint difference is $-\Tr(RX_x)$. Divide by $|\epsilon|$ and take the limit at zero. Differentiating the exponential by its integral formula gives the stated thermal inner product.
+\end{proof}
+
+\subhead{Locality of the two needed rows.} Let $\tau_t B=e^{itH}Be^{-itH}$. Fourier inversion with $b=(1-s)\beta$ gives
+\[
+ A_{x,s}=\frac{1}{\sqrt{4\pi a}}\int_{\mathbb R}
+ e^{-(t+ib)^2/(4a)}\,\tau_t B_x\,\dd t .
+\]
+The absolute kernel is bounded by $e^{\beta^2/(4a)}e^{-t^2/(4a)}/\sqrt{4\pi a}$. For two local factors at $x,z$ and times $t,u$, the finite-range Lieb--Robinson estimate \cite{lr} bounds their commutator by a constant times $\exp[-\nu\,\operatorname{dist}(x,z)+v|t-u|]$. This bound survives restriction to the invariant space. Products obey the commutator product rule. Integrating one or two Gaussian kernels in Lemma~\ref{l:comm} thus gives, for uniform $K,\nu>0$,
+\[
+ |(X_x,h_z)_\rho|+|(X_x,X_z)_\rho|\le K e^{-\nu\operatorname{dist}(x,z)}.
+\]
+
+\clearpage
+\section{From a local row to an extended fluctuation}
+\begin{proof}[Proof of Theorem~\ref{t:slow}]
+Set $M_{xz}=(X_x,h_z)_\rho$ and $X[f]=\sum_x f_x X_x$. The preceding estimate gives $(X[f],X[f])_\rho\le C_0$ by the absolute row and column sums. As $\sum_z M_{xz}=m_x$,
+\[
+ (X[f],h[f])_\rho
+ =\sum_x f_x^2 m_x +\sum_{x,r} f_x M_{x,x+r}(f_{x+r}-f_x).
+\]
+Use shortest periodic displacement representatives $r$. Translation of a \emph{profile} is an isometry of $\ell^2$, including on a disordered lattice. Telescoping along a shortest path gives $\|f(\cdot+r)-f\|_2\le |r|_1\eta$. Cauchy--Schwarz bounds the second sum in absolute value by $C_1\eta$, with $C_1=K\sum_{r\in\mathbb Z^d}|r|_1 e^{-\nu|r|_1}$ for graph distance. Taking $C_0,C_1$ positive and $\eta\le m_* /(2C_1)$ gives
+\[
+ \chi_f\ge \frac{|(X[f],h[f])_\rho|^2}{C_0}
+ \ge \frac{m_*^2}{4C_0}=:c.
+\]
+
+For the other half of the argument define $L_{xz}=\langle[h_x,[H,h_z]]\rangle_\rho/\beta$. Jacobi and stationarity make $L$ symmetric. Its row sums vanish because $[H,H]=0$. Its entries are uniformly bounded and vanish beyond a fixed range by the locality of both commutators. Direct spectral summation therefore gives
+\[
+ \int\omega^2\,\dd\Gamma_f
+ = f^\top Lf
+ =-\tfrac12\sum_{x,z}L_{xz}(f_x-f_z)^2
+ \le C_2\eta^2,
+\]
+where the last step uses the same displacement estimate squared. Taking $C_2>0$, the mass beyond the stated cutoff is at most $c/2$. Finally $\cos u\ge1-u^2/2$ gives $C_f(t)\ge\chi_f-C_2t^2\eta^2/2$. For $\eta=0$ the energy is conserved.
+\end{proof}
+
+\subhead{A constrained example.} On a ring of two-state sites, restrict to words with no neighbouring ones. Take $H=\sum_x n_x$ and let $B_x$ flip site $x$ only when both neighbours are zero. The positive band is a single line at one. Its weight is the probability of three consecutive zeros, at least $(1+e^{-\beta})^{-3}$ by conditioning on the exterior. Here every $h[f]$ is static. The example shows why a proof of long memory cannot by itself imply transport.
+
+
+\subhead{Breaking translation symmetry.} In the replay, consider a ring with $h_j=(.55+.12\cos(2.1j))Z_j+(.15+.03\sin j)Z_jZ_{j+1}+(.24+.06\cos j)X_j^{\rm P}$. Here $Z,X^{\rm P}$ are Pauli matrices, $B_j=X_j^{\rm P}$, $\beta=.7$ and $a=.5$. Sites start at zero. For each finite ring use its actual $m_*=\min m_j$ and $C_0$ given by the largest absolute witness row sum.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Sites &5&6&7&8\\
+\midrule
+Minimum band weight, $[.4,2.2]$&.40243&.40190&.40271&.37232\\
+Finite susceptibility floor $m_*^2/(4C_0)$&.02362&.02357&.02382&.02074\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program checks each bound on 80 profiles per size. These finite constants use the computed witness rows separately for each ring.
+
+\clearpage
+\section{The cost of letting the energy scale move}
+Suppose a real amplitude $t$ changes the local rate by $t f_x$, while a passive restoring cost penalizes gradients alone. In energy units with bare cost $b_f t^2/2$, the isothermal free energy is
+\[
+ \mathcal F_f(t)=\frac{b_f}{2}t^2-\frac1\beta
+ \log\Tr e^{-\beta(H+t\,h[f])}.
+\]
+Differentiating in the Gibbs state at zero gives
+\[
+ \boxed{\mathcal F_f''(0)=b_f-\beta\chi_f\le b_f-\beta c.}
+\]
+Thus $b_f=O(\eta^2)$ cannot stabilize a homogeneous equilibrium against all smooth perturbations. Even if the mean rate is fixed, one can take a sequence of zero-mean sinusoids. The result concerns an independent static variable with linear coupling. Constrained variables and nonlinear couplings change the Hessian.
+
+\subhead{A test at three temperatures.} In the translation invariant case replace the site energy by $\lambda(tf_x)h_x+u(tf_x)I$, with $\lambda(0)=\lambda'(0)=1$ and both functions independent of temperature. Let $e(\beta)=\langle H\rangle_\rho/|\Lambda|$. Vanishing limiting curvature along a family with $\eta\to0$ and $b_f\to0$ would require
+\[
+ \beta\lim_{\eta\to0}\chi_f(\beta)=u''(0)+\lambda''(0)e(\beta),
+\]
+whenever the limits exist. Three pairs of readings must lie on a straight line. The uniform-mode version in a finite box tests exact uniform flatness separately.
+
+\subhead{Relation to variance bounds.} Strong convexity and low-temperature variance bounds are used in Hamiltonian learning \cite{learn}. Here the input is an absorption band for local observables preserving the chosen sector. The proof tracks its implication for the energy profile using the thermal inner product and a summable commutator bound. All constants may depend strongly on temperature.
+
+\subhead{Verification.} The companion code checks the witness, moment and curvature identities on 417 perfect matchings, and checks the profile argument on a nonuniform spin chain. These finite checks address identities. Volume independence follows from the proof. Lean checks the scalar susceptibility, spectral-weight, time and curvature implications after their analytic inputs.
+
+\subhead{Question.} Which additional local measurement would exclude purely elastic weight and certify energy transport?
+{\small
+\begin{thebibliography}{9}
+\bibitem{lr} B. Nachtergaele and R. Sims. Lieb--Robinson bounds in quantum many-body physics. \href{https://arxiv.org/abs/1004.2086}{arXiv:1004.2086} (2010).
+\bibitem{learn} A. Anshu, S. Arunachalam, T. Kuwahara and M. Soleimanifar. Sample-efficient learning of quantum many-body systems. \href{https://arxiv.org/abs/2004.07266}{arXiv:2004.07266} (2020).
+\end{thebibliography}}
+\end{document}

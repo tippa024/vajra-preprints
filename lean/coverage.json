@@ -1,0 +1,42 @@
+{
+  "lean": "4.24.0",
+  "files": {
+    "Flow.lean": {
+      "UnitFlows.disjointBound": "001.1 general lower bound for an oriented scalar kernel",
+      "UnitFlows.completeZero": "001.1 complete case",
+      "UnitFlows.rigidity": "001.1 classification with vertex witness",
+      "UnitFlows.realizes": "001.1 sharpness table arithmetic",
+      "UnitFlows.robust": "001.1a scalar inequality",
+      "UnitFlows.tail": "001.2a tail inequality only",
+      "UnitFlows.powerGap": "001.1b existence of a disjoint pair at the 7/8 and 9/8 thresholds in scaled units",
+      "UnitFlows.flatPower": "001.1b flat response on disjoint pairs in the complete case"
+    },
+    "Spanning.lean": {
+      "UnitFlows.Projection.branches": "001.2 sum of four readings",
+      "UnitFlows.Projection.triangle": "001.2 triangle exit terms",
+      "UnitFlows.Projection.traceStep": "001.2 weighted trace arithmetic",
+      "UnitFlows.Projection.diamond": "001.2 diamond arithmetic",
+      "UnitFlows.Projection.largeDiamond": "001.2 large order comparison",
+      "UnitFlows.Projection.smallDiamond": "001.2 small order comparison"
+    },
+    "Memory.lean": {
+      "Memory.floorFromWitness": "002 §4 scalar susceptibility floor from the energy overlap",
+      "Memory.lowBand": "002 §4 finite spectral weight bound from the second moment",
+      "Memory.halfMemory": "002 §4 time bound from a pointwise cosine inequality and the second moment",
+      "Memory.unstable": "002 §5 sign of the curvature from a positive floor"
+    },
+    "Current.lean": {
+      "Current.cancel": "003 §5 reduction of cost independent of harmonic, given signal and work formulae",
+      "Current.equalCost": "003 §5 algebraic equality case",
+      "Current.minimum": "003 §5 comparison of the two ranges, assuming trigonometric inequalities",
+      "Current.filtered": "003 §6 positivity and suppression of a filtered term"
+    },
+    "Balance.lean": {
+      "Balance.finiteCounter": "004 §2 finite ladder rigidity from the normalized recurrence at all lengths",
+      "Balance.weakThird": "004 §2 quantitative bound on third-setting gain",
+      "Balance.size": "004 §3 count after completeness and rank saturation",
+      "Balance.pathObstruction": "004 §4 product inequality on an induced path",
+      "Balance.triangleTrace": "004 §4 exclusion of three near-projector eigenvalues of total 3/2"
+    }
+  }
+}

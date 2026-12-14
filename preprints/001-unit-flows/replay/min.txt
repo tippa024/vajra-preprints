@@ -1,0 +1,4 @@
+n 4 search leaves 1 minimum 0 bound 0 equality leaves 1
+n 6 search leaves 5 minimum 1/81 bound 1/81 equality leaves 1
+n 8 search leaves 50 minimum 81/3136 bound 25/2304 equality leaves 0
+n 10 search leaves 639 minimum 1/100 bound 1/100 equality leaves 4

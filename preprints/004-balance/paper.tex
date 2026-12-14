@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,graphicx,xcolor,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{12364B}\definecolor{teal}{HTML}{006759}\definecolor{accent}{HTML}{A74419}
+\newcommand{\articleid}{004}
+\newcommand{\articletitle}{When Balance Invents the Bit}
+\hypersetup{pdftitle={When Balance Invents the Bit},pdfauthor={Vajra Institute},pdfsubject={Quadratic response and tetrahedral rigidity from signed inputs},
+colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}\linespread{1.05}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dis}{\mathrel{\perp_{\!v}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\herm}{\operatorname{Herm}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newcommand{\subhead}[1]{\par\smallskip\textbf{\color{ink}#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\color{accent}PREPRINT \articleid\quad /\quad 14 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}
+{\LARGE\bfseries\color{ink}\articletitle\par}
+{\large\color{ink}Quadratic response and tetrahedral rigidity from signed inputs\par}
+\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+Give every edge a finite reversible counter. Let two histories arriving at the same output add with a sign. Require fixed total response under a short list of single and paired inputs. This forces each counter to have just two settings and the response to be quadratic. A further condition, that the response use no excess linear channels, forces the graph to be a tetrahedron. We express the channel excess as the rank of a measurable return map and give an error bound for unequal endpoint strengths. Removing one edge from the tetrahedron costs exactly one excess channel.
+\end{abstract}
+
+\section{How many settings can a balanced counter have?}
+Suppose a device can accept one unit or give one back. Its output includes the final configuration, so in general two histories leave different records. When two histories end at the same record their amplitudes can reinforce or cancel. We ask what follows if changing their relative sign can redistribute power but cannot change its total.
+
+Take a finite connected simple graph with $n$ vertices and $m\ge2$ edges. On edge $e$, the settings are $0,\dots,L_e$, with $1\le L_e<\infty$. A crossing between $j-1$ and $j$ has the same positive gain $g_e(j)$ in either direction. Set $g_e(0)=g_e(L_e+1)=0$. Every word $x$ of settings is allowed. With $\delta_e$ the unit word, the outputs from $[x]$ are
+\[
+\begin{array}{c|c|c}
+ \text{family}&\text{terminal word}&\text{real signal}\\ \hline
+ \text{withdrawal}&x-\delta_e&g_e(x_e)c_e\\
+ \text{acceptance}&x+\delta_e&g_e(x_e+1)u_e .
+\end{array}
+\]
+Zero-gain outputs are absent. The column $c_e\in\mathbb R^n$ is nonzero at exactly the two endpoints of $e$. All $u_e$ belong to a common finite-dimensional real coordinate space and are otherwise free. Amplitudes add linearly at equal family, terminal word and coordinate. Sum $|a|^p$ over the resulting scalar outputs $a$, with one unknown $p>0$.
+
+\subhead{The balance test.} The vacuum $[0]$ and every $[j\delta_e]$, $1\le j\le L_e$, have the same total $T$. For each pair $e\ne f$ require power $2T$ for \emph{both} $[\delta_e]+[\delta_f]$ and $[\delta_e]-[\delta_f]$. These are pairs of preparations. The single preparation $[\delta_e+\delta_f]$ is different.
+
+\clearpage
+\section{Two settings and a square}
+Write $C=[c_e]$, $U=[u_e]$, $r=\rank C$, $s=\rank U$. We count the linear dimensions of the two signal families before attaching terminal addresses.
+\begin{theorem}\label{t:bit}
+Balance forces $p=2$ and $L_e=1$ on every edge. Moreover $r+s\ge m$. Equality is possible exactly on $K_4$, with the normalized response described in Section~3. In that case $r=s=3$.
+\end{theorem}
+
+\subhead{The square.} For any two scalar contributions $a,b$ put
+\[
+ J_p(a,b)=|a+b|^p+|a-b|^p-2|a|^p-2|b|^p .
+\]
+If $ab\ne0$, this has the sign of $p-2$. Indeed, for $p>2$, convexity of $t^{p/2}$ gives
+\[
+ |a+b|^p+|a-b|^p\ge 2(a^2+b^2)^{p/2}>2(|a|^p+|b|^p).
+\]
+For $p<2$ the inequalities reverse. When $ab=0$ the expression vanishes. Choose two incident edges, which exist by connectivity. Their withdrawals overlap at the common vertex in the vacuum word. Adding the two sign tests gives $\sum J_p=0$, with at least one overlapping coordinate. All nonzero terms would have the same sign. Hence $p=2$.
+
+\subhead{The bit.} Suppress the index $e$ and set $d=\|c_e\|^2>0$, $a=\|u_e\|^2$. All other edges contribute their vacuum powers. Each single-counter test reduces to
+\[
+ d\,g(j)^2+a\,g(j+1)^2=a\,g(1)^2.
+\]
+At the top, this forces $a>0$. With $\lambda=d/a$ and $b_j=g(j)^2/g(1)^2$ we have
+\[
+ b_1=1,\qquad b_{j+1}=1-\lambda b_j,\qquad b_{L+1}=0.
+\]
+For $\lambda>1$, the next square is negative. For $0<\lambda<1$, every later value stays in $[1-\lambda,1]$, so the counter can never stop. Only $\lambda=1$ remains. It gives $b_2=0$, hence $L=1$ and $a=d$.
+
+\subhead{How close can a third setting get?} Allow errors $|\lambda b_j+b_{j+1}-1|\le\epsilon$ at each level with the same endpoints and $\lambda>0$. If $L\ge2$, then $b_L\le1+\epsilon$ and $\lambda b_L\ge1-\epsilon$. Consequently
+\[
+ b_2\le 1+\epsilon-\frac{1-\epsilon}{1+\epsilon}\le 3\epsilon.
+\]
+The squared gain to a third setting is therefore a sensitive rejection test even for a long counter.
+
+\clearpage
+\section{When the return disappears}
+\begin{proof}[Completion of Theorem~\ref{t:bit}]
+Put $d_e=\|c_e\|^2=\|u_e\|^2$ and $X_e=c_e/\sqrt{2d_e}$, $Y_e=u_e/\sqrt{2d_e}$. For inputs on two different edges the only common terminal words are the vacuum for withdrawal and $\delta_e+\delta_f$ for acceptance. The two nonzero gains factor out of the cross term. Thus $c_e^\top c_f+u_e^\top u_f=0$. Equivalently,
+\[
+ X^\top X+Y^\top Y=I_m,\qquad
+ \|X_e\|^2=\|Y_e\|^2=1/2.
+\]
+The stacked columns are orthonormal, so $r+s\ge m$. At equality they span $\operatorname{im}X\oplus\operatorname{im}Y$. Their projector has diagonal blocks $XX^\top,YY^\top$ and vanishing cross block $XY^\top$. In particular $XX^\top$ is a projector of rank $r=\Tr XX^\top=m/2$.
+
+A vector in $\ker X^\top$ is determined by one entry, since each edge equation propagates that entry to the other endpoint. A nonzero such vector has no zero component. Full row rank would give $XX^\top=I_n$, impossible because adjacent rows share precisely one nonzero product. Thus for a unit vector $v$ of full support,
+\[
+ XX^\top=I_n-vv^\top .
+\]
+Every off-diagonal entry is nonzero. Every pair of vertices must be adjacent. Counting edges now gives
+\[
+ m=2(n-1)=n(n-1)/2,\qquad n=4 .
+\]
+For an edge $ij$, its column is perpendicular to $v$ and has squared length $1/2$. Its two entries therefore have product $-v_iv_j/[2(v_i^2+v_j^2)]$. Equating this to $-v_iv_j$ gives $v_i^2+v_j^2=1/2$ for all pairs. Each $v_i^2=1/4$. After changing port signs and orienting edges, $X=B/2$ for signed incidence $B$, and $Y^\top Y=I-B^\top B/4$. This determines $Y$ up to isometry of its span.
+
+Conversely use $C=B$ and for $U$ the four oriented triangle boundaries on $K_4$. Each column in each family has squared length two. Off diagonal, two incident edges share one vertex and one triangle with opposite products. Disjoint edges share neither. Thus $C^\top C+U^\top U=4I_6$. These columns meet the tests with arbitrary positive first gains. The two ranks are three each.
+\end{proof}
+\subhead{All words.} Two different binary words with a common output differ by transferring one unit from one edge to another. The same two cross terms cancel independently of all other bits. Every word has power $T=\sum_e d_e g_e(1)^2$. The full response therefore has Gram matrix $TI_{2^m}$, also after complexification. This argument applies to any balanced graph.
+
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,6}{
+\begin{scope}[shift={(\x,0)}]
+\coordinate(a) at (-1.15,0);\coordinate(b) at (1.15,0);
+\coordinate(c) at (0,1.95);\coordinate(d) at (0,.67);
+\draw[thick,ink] (a)--(c)--(b)--(d)--(c) (a)--(d);
+\ifnum\x=0\draw[teal,very thick](a)--(b);
+\else\draw[densely dashed,accent!70](a)--(b);\fi
+\foreach \v in {a,b,c,d}\fill[ink](\v)circle(2pt);
+\end{scope}}
+\node[below,teal] at (0,-.07) {\small $3+3-6=0$};
+\node[below,accent] at (6,-.07) {\small $3+3-5=1$};
+\end{tikzpicture}
+\end{center}
+{\small\itshape Deleting the marked edge preserves both sets of three response dimensions. The five remaining links now require one excess channel. The dashed line marks the missing edge.}
+
+\clearpage
+\section{Measuring an excess channel}
+Let $R=XY^\top$ map acceptance coordinates to endpoint signals. Under exact balance put $A=X^\top X$. Since $Y^\top Y=I-A$, each eigenvalue of $A$ in $(0,1)$ contributes twice to $r+s$, each endpoint eigenvalue once. Moreover
+\[
+ RR^\top=XX^\top-(XX^\top)^2,\qquad
+ \boxed{\rank R=r+s-m.}
+\]
+Indeed, the nonzero eigenvalues of $RR^\top$ are $\lambda(1-\lambda)$ for the interior eigenvalues of $A$, with multiplicities. Zero excess thus means that no calibrated return reaches an endpoint.
+
+\subhead{An imperfect null.} Retain the column lengths $1/\sqrt2$ and exact endpoint support. Set
+\[
+ a=\min_{i\in e}|X_{ie}|,\quad E=X^\top X+Y^\top Y-I,\quad
+ \varepsilon=\norm{E}_{\rm op},\quad \rho=\norm{XY^\top}_{\rm op}.
+\]
+Here $a>0$ allows unequal endpoint strengths. The following test needs no exact rank measurement.
+\begin{prop}
+A connected simple graph with $m\ge2$ is necessarily $K_4$ if
+\[
+ \rho/\sqrt2+\varepsilon\sqrt{1+\varepsilon}<a^3,\quad
+ \varepsilon<a^2,\quad \rho^2+(1+\varepsilon)\varepsilon<5/36.
+\]
+\end{prop}
+\begin{proof}
+For a noncomplete graph take an induced path $i,j,k$. With $D=XX^\top$, the $(jk,i)$ entry of $X^\top(I-D)$ is $-X_{j,jk}X_{j,ij}X_{i,ij}$, of magnitude at least $a^3$. But
+\[
+ X^\top(I-D)=Y^\top R^\top-E X^\top,\qquad
+ \|X\|_{\rm op}\le\sqrt{1+\varepsilon}.
+\]
+The first hypothesis excludes this. On $K_n$, the Rayleigh quotient at $(e_i\pm e_j)/\sqrt2$ with the better sign is $(D_{ii}+D_{jj})/2+|D_{ij}|$. Averaging over pairs gives at least $(n-1)/4+a^2$. The second hypothesis excludes $n\ge5$.
+
+Finally on $K_3$, the three eigenvalues of $D$ sum to $3/2$. Since $D-D^2=RR^\top-XEX^\top$, each satisfies $|\lambda(1-\lambda)|<5/36$. A nonnegative such number lies within $1/6$ of zero or one, so their sum lies strictly within $1/2$ of an integer. This contradicts the trace.
+\end{proof}
+When calibrations are exact and the endpoint magnitudes are $1/2$, the first test alone excludes any noncomplete graph with $\rho<\sqrt2/8$. The tests certify the graph. Their tolerances do not certify an exact matrix.
+
+\clearpage
+\section{What breaks the conclusion?}
+\subhead{One extra channel.} Delete any edge of $K_4$ and restrict both response matrices to the five surviving columns. Balance survives, but each rank stays three. The single nonzero singular value of the normalized return is $1/2$, since deleting column $e$ changes the zero return to $-X_eY_e^\top$.
+
+\subhead{No signed tests.} On a four-cycle take cyclic incidence and a single acceptance coordinate $\sqrt2$ for every edge. With unit gains every word has the correct power, and the two ranks sum to four. Opposite edges have zero endpoint overlap and acceptance overlap two. The plus test fails.
+
+\subhead{No top setting.} On $K_5$ take incidence and all oriented triangle boundaries. The squared column lengths are two and three, and the Gram sum is $5I$. The infinite ladder $b_{j+1}=1-\frac23 b_j$, $b_1=1$, has no zero. Every single-counter and signed-pair test holds for the quadratic law. The two ranks sum to ten. For the latter fact, the six triangles through a chosen vertex are independent on the other six edges and span the six-dimensional cycle space.
+
+\subhead{Changing visibility.} Keep the quadratic law and the single powers, but multiply the withdrawal and acceptance cross terms by positive factors $w,z$ respectively. Write $q=z/w$. At zero excess the permitted sizes become discrete,
+\[
+ \boxed{n=2(1+q).}
+\]
+Indeed, replace the normalized columns by $c_e/\sqrt{(1+q)d_e}$ and $\sqrt q\,u_e/\sqrt{(1+q)d_e}$. The same projector argument gives completeness and $m/(1+q)=n-1$. Conversely on $K_n$ take incidence and all triangle boundaries divided by $\sqrt q$, $q=(n-2)/2$. Their unscaled triangle Gram is $nI-B^\top B$ by inspection. Thus equal visibility selects four, and a changed ratio can select a different graph.
+
+\subhead{Relation to earlier work.} The exponent test uses a restricted form of the parallelogram principle \cite{jn}. The complementary Gram matrices belong to the framework of Naimark complements \cite{frame}. Here the support of the columns and a finite terminal setting are essential extra hypotheses. The result concerns the response of a specified device. Probabilities of outcomes and an embedding in physical space would require further structure.
+
+\subhead{Verification.} Lean checks the abstract finite ladder, its error estimate and selected scalar steps in the graph argument. Exact code tests all 4,096 entries of the tetrahedral response Gram matrix and the alternatives above. The general frame and support arguments are analytic.
+{\small
+\begin{thebibliography}{9}
+\bibitem{jn} P. Jordan and J. von Neumann. On inner products in linear, metric spaces. \emph{Annals of Mathematics} 36 (1935), 719--723. \href{https://doi.org/10.2307/1968653}{doi:10.2307/1968653}.
+\bibitem{frame} P. G. Casazza, M. Fickus, D. Mixon, J. Peterson and I. Smalyanau. Every Hilbert space frame has a Naimark complement. \href{https://arxiv.org/abs/1104.0810}{arXiv:1104.0810}.
+\end{thebibliography}}
+\end{document}

@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,graphicx,xcolor,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{12364B}\definecolor{teal}{HTML}{006759}\definecolor{accent}{HTML}{A74419}
+\newcommand{\articleid}{003}
+\newcommand{\articletitle}{The Price of Reading an Invisible Current}
+\hypersetup{pdftitle={The Price of Reading an Invisible Current},pdfauthor={Vajra Institute},pdfsubject={A sharp work–delay law for density measurements on a fermion ring},
+colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}\linespread{1.05}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dis}{\mathrel{\perp_{\!v}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\herm}{\operatorname{Herm}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newcommand{\subhead}[1]{\par\smallskip\textbf{\color{ink}#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\color{accent}PREPRINT \articleid\quad /\quad 14 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}
+{\LARGE\bfseries\color{ink}\articletitle\par}
+{\large\color{ink}A sharp work–delay law for density measurements on a fermion ring\par}
+\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+Two stationary fermion states carry opposite currents and give the same probability to every occupation photograph. We distinguish them using a phase grating, a wait and a single density measurement. For any fixed spatial harmonic, the infimum of deposited work times delay at limiting sign error $0<p<1/2$ is
+$0.37110294\ldots\,\hbar[\Phi^{-1}(1-p)]^2$ within the protocol below. The number comes from a competition between the two ends of a filled momentum interval. It is independent of the harmonic and is attained in a one-band model. A gapped second band can absorb most of the work while contributing nothing to the limiting signal.
+\end{abstract}
+
+\section{A photograph with every particle in it}
+Take a ring with $N$ cells and a fixed number of orbitals per cell. A photograph lists every occupied orbital. Let $h(s)$ be a smooth periodic Hermitian Bloch matrix, with $h(-s)=\overline{h(s)}$, in a basis of real localized orbitals. We use the Fourier convention $\langle j|s\rangle=e^{ijs}/\sqrt N$. Assume simple bands separated by positive gaps. The single-band case is included. Let $f$ be the lowest energy band. Time is in units with $\hbar=1$ until Section~5.
+
+Fill $P$ consecutive momenta of this band in a Slater determinant, with spacing $\delta=2\pi/N$. Choose $P$ odd with $P/N\to a/\pi$, $0<a<\pi$, and center nearest $b$, with $0<b\le a$ and $a+b<\pi$. Its time reverse is centered at the opposite grid point. The two many-body wavefunctions are complex conjugates up to phase. Thus for \emph{every} occupation word $x$,
+\[
+ \Pr_+(x)=\Pr_-(x).
+\]
+The energies coincide. The expectation per cell of the band velocity tends in the two states to
+\[
+ \pm\frac{1}{2\pi}\int_{b-a}^{b+a} f'(s)\,\dd s
+ =\pm\frac{f(b+a)-f(b-a)}{2\pi}.
+\]
+Assume this is nonzero. A current detector can distinguish the states directly. Here the detector can count only positions. We ask how much work must be left in the ring to make its direction visible to that detector.
+
+\clearpage
+\section{The experiment and the price}
+Fix a positive integer $\ell$ as $N$ grows. Let $X$ be position, including any fixed orbital offsets, and put
+\[
+ q=\ell\delta,\qquad C=\cos(qX),\qquad S=\sin(qX).
+\]
+For a one-body operator $B$, $\dd\Gamma(B)$ denotes its sum over particles. Evolve freely with $\dd\Gamma(h)$ except for a fixed finite sequence of kicks
+\[
+ \exp[-i\alpha w_j\,\dd\Gamma(C)]\quad\text{at times}\quad
+ 0=t_1<t_2<\cdots<t_J,\qquad w_j\in\mathbb R,\quad \sum_j w_j=1.
+\]
+Times, weights and $\alpha\ne0$ are independent of $N$. At time $\tau$, with $\tau/N\to d>0$, read $\dd\Gamma(S)$ once. The read work $W$ is the increase in expected energy of the ring from before the kicks to before detection. Preparation and instrument costs are outside this definition.
+
+Let $v_R=f'(a+b)$ and $v_L=f'(a-b)$ be nonnegative with $v_R+v_L>0$. These are outward velocities at the two edges of the occupied interval. Write $A=2\pi\ell d v_R$, $B=2\pi\ell d v_L$, and $z=(A+B)/2$.
+
+\begin{theorem}\label{t:price}
+The two limiting readout laws are Gaussian with means $\pm\mu$ and common variance $\sigma^2$, where
+\[
+ \mu=\frac{\ell\alpha}{2}(\cos A-\cos B),\qquad \sigma^2=\frac{\ell}{2}.
+\]
+At nonzero contrast, with the sign label chosen by calibration, the limiting error is $p=\Phi(-|\mu|/\sigma)$, where $\Phi$ is the standard normal distribution function. For every fixed $\ell$,
+\[
+ \boxed{\displaystyle\lim_{N\to\infty}\frac{W\tau}{[\Phi^{-1}(1-p)]^2}
+ \ge \frac{z_*}{4\sin^4 z_*}=0.37110294344\ldots,\qquad
+ \tan z_*=4z_*,\quad 0<z_*<\pi/2.}
+\]
+The bound is sharp over the stated class for each $p\in(0,1/2)$.
+\end{theorem}
+
+\subhead{The mechanism.} A density grating shifts momenta by $\ell$ grid positions. Exclusion blocks all but $\ell$ outward moves at either end in the occupied band. Both the signal and its price depend on these same moves. At the optimum one end stands still. This sets one phase to zero while leaving fluctuations at both ends.
+
+
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=1.45cm]
+\draw[ink!60,->] (-7,0)--(7,0);
+\draw[dashed,ink!60] (0,0)--(0,1.24);
+\foreach \v in {-6,-3,0,3,6}{
+\draw[ink] (\v,0)--(\v,-.05) node[below,font=\small]{$\v$};}
+\fill[accent!22] (-5,0)--plot[domain=-5:0,samples=55](\x,{exp(-(\x-3)^2/3)})--(0,0)--cycle;
+\fill[teal!22] (5,0)--plot[domain=5:0,samples=55](\x,{exp(-(\x+3)^2/3)})--(0,0)--cycle;
+\draw[teal,very thick] plot[domain=-7:2,samples=90](\x,{exp(-(\x+3)^2/3)});
+\draw[accent,very thick] plot[domain=-2:7,samples=90](\x,{exp(-(\x-3)^2/3)});
+\node[above,teal] at (-3,1.01) {\small Reverse};
+\node[above,accent] at (3,1.01) {\small Forward};
+\end{tikzpicture}
+\end{center}
+{\small\itshape Predicted limiting readouts for $\ell=3$, $\alpha=1$, $A=2\pi$ and $B=\pi$, rescaled to unit peak height. The sign error is $\Phi(-\sqrt6)\simeq0.00715$. Before the grating, all position statistics coincide.}
+
+\clearpage
+\section{Counting the two ends}
+Let $P_0$ be the one-body occupied projector and set $S_\tau=e^{ih\tau}Se^{-ih\tau}$, $C_j=e^{iht_j}Ce^{-iht_j}$. Let $U$ be the ordered product of $e^{-i\alpha w_j C_j}$ in the interaction picture. The readout mean is $\Tr(P_0U^\dagger S_\tau U)$.
+
+\subhead{Finite kicks.} In a smooth band frame each $C_j$ shifts momentum by $\pm q$ with matrices $I/2+O(q)$. The error has the same bound in every fixed derivative, since all $t_j$ are fixed. A commutator with $C_j$ costs one power of $q$ on any fixed sum of such smooth shifts with bounded coefficients and derivatives. The scalar leading shifts take finite differences and the remaining terms already have a factor $q$. A smooth periodic frame exists on the circle, for example by parallel transport and a compensating phase.
+
+In $S_\tau$ keep only the band-diagonal shifts $S_d$. Their coefficients have bounded derivatives, since the phases involve $\tau(E_\nu(s\pm q)-E_\nu(s))$ with $\tau q$ bounded. The omitted terms have operator norm $O(q)$. Also $\|[C_j,P_0]\|_1=O(1)$ in trace norm, from $2\ell$ boundary crossings up to reversal and $O(N)$ matrix entries of size $O(q)$ on finitely many shift diagonals. Integration and telescoping give $\|UP_0U^\dagger-P_0\|_1=O(1)$. Hence discarding $S_\tau-S_d$ in the mean \emph{change} costs $O(q)$.
+
+The second commutators of $S_d$ cost $O(q^2)$ in norm. Expanding the successive conjugations once, restoring $S_\tau$ in the linear term by the same trace estimate and using the zero unperturbed mean gives
+\[
+ \Tr(P_0U^\dagger S_\tau U)=i\alpha\sum_j w_j\Tr(P_0[C_j,S_\tau])+O(q+Nq^2).
+\]
+In the trace the two indices must have different occupations. Interband terms contain two $O(q)$ matrix elements and sum to $O(Nq^2)$. For an occupied momentum $s$ with empty neighbour $s\pm q$ in the same band, the contribution before $\alpha w_j$ is
+\[
+ \pm \tfrac12\cos[(\tau-t_j)(f(s\pm q)-f(s))]+O(q).
+\]
+The two signs come from the sine observable. The $\ell$ crossings on each side give the stated mean since $\sum_j w_j=1$. Reversing the interval exchanges $A,B$.
+
+\subhead{Noise is stable.} The preceding shift estimates also give $\|U^\dagger S_\tau U-S_\tau\|=O(q)$, so the Hilbert--Schmidt norm of the difference is $O(\sqrt Nq)=o(1)$. We next show why this suffices even though the means differ by order one.
+
+\clearpage
+\section{Why a single density reading is Gaussian}
+For a Slater state with projector $P_0$ and Hermitian one-body matrix $D$, the variance of $\dd\Gamma(D)$ equals $\|(1-P_0)DP_0\|_{\rm HS}^2$. This follows by applying the centered observable to the filled state and summing orthogonal occupied-to-empty excitations. If $D$ is replaced by $D+R$, the difference in centered characteristic functions at $t$ is bounded by
+\[
+ \|R\|_{\rm HS}
+ \left(|t|+\tfrac12t^2\|[P_0,D]\|_{\rm HS}\right).
+\]
+Indeed, Duhamel's formula for the two centered unitary evolutions bounds the difference by the integral of the norm of the centered perturbation on the state evolved under $D$. Its standard deviation is at most $\|R\|_{\rm HS}$. Its change of mean is bounded by $\|R\|_{\rm HS}\|P_s-P_0\|_{\rm HS}$, where the rotated projector satisfies $\|P_s-P_0\|_{\rm HS}\le |s|\|[P_0,D]\|_{\rm HS}$.
+
+Apply this with $D=S_\tau$. The commutator norm stays bounded by the same crossing count as in Section~3. Thus the limiting centered law is that of $S_\tau$ without any kicks, equivalently that of $S$ by stationarity. Replacing the orbital overlaps in the two shifts by identity costs another $O(\sqrt N q)$ in Hilbert--Schmidt norm. Only the filled band remains.
+
+\subhead{An elementary moment argument.} In this scalar problem the shifts send an index to its neighbours $\ell$ places away. For any fixed moment order $k$, a nontrivial sequence of at most $k$ moves can change occupations only within $k\ell$ of the two ends. For sufficiently large $N$ the two regions are disjoint. Truncate each end farther away than $(k+1)\ell$ on both sides. Terms outside cannot act, as both their sites are filled or both empty.
+
+At the right end let $T$ be the sum of the outward one-body shifts, lifted to the many-body space on this truncated interval. The inward operator $T^\dagger$ kills the initial state. On all intermediate states, $[T^\dagger,T]=\ell I$ by telescoping the occupations. The inner cutoff contributes $\ell$ occupied sites and the outer cutoff contributes none. The other end gives a commuting copy with outward direction reversed. Each sine contribution is a linear combination of $T,T^\dagger$ with conjugate coefficients of modulus $1/2$. Commuting inward operators to the right gives Gaussian pairings, with variance $\ell/4$ per end. The sum has variance $\ell/2$. The Gaussian is moment-determinate.
+
+This proves the limiting law. It also gives convergence of the variances by the Hilbert--Schmidt estimate. Gaussian Fourier statistics have a classical counterpart in the trace moments of random unitary matrices \cite{ds}.
+
+
+\subhead{An independent check.} The single-band replay enumerates all 220 three-particle photographs on 12 sites. It also computes moments two through eight of the scalar sine at the four harmonics in Section~6 by integer fermion moves. For a single kick at the optimum in Section~5 with $\alpha=1$, it computes the exact finite-size characteristic function numerically as $\det(V^\dagger e^{itS}V)$, with $V$ the evolved occupied columns. At $\ell=5$ the largest discrepancy from the limiting Gaussian at $t=.2,.5,1$ drops from $.02110$ at 256 cells to $.00134$ at 1,024 cells.
+
+\clearpage
+\section{Work, delay and the optimum}
+Use the orbital frame incorporating position offsets, so $e^{iqX}$ translates momentum without an additional matrix. For offsets $\xi_j$ this frame conjugates $h(s)$ by $\operatorname{diag}(e^{-is\xi_j})$ on the left and its adjoint on the right. It is needed only on the occupied arc. Let $u_0$ denote the lowest eigenvector, $u_\nu$ the higher ones, $\Delta_\nu=E_\nu-f>0$, and $F(\omega)=\sum_j w_j e^{i\omega t_j}$. Then
+\[
+ \lim_{N\to\infty}\frac{NW}{\alpha^2}
+ =\frac{\pi\ell^2}{2}
+ \left[v_R+v_L+\int_{b-a}^{b+a}
+ \sum_{\nu>0}2\Delta_\nu|\ip{u_\nu}{\partial_s u_0}|^2
+ |F(\Delta_\nu)|^2\,\dd s\right].
+\]
+To see this, apply the finite-difference argument of Section~3 to $h$. Triple commutators have norm $O(q^3)$. Successive Taylor expansions with integral remainders thus cost $O(Nq^3)$ in the trace. Since $[P_0,h]=0$, the first-order work vanishes and Jacobi makes the traced quadratic form symmetric in the two kicks. Expanding that form in the energy basis gives
+\[
+ W=\alpha^2\!\sum_{i\ {\rm filled},\,j\ {\rm empty}}
+ (E_j-E_i)|C_{ji}|^2|F(E_j-E_i)|^2+O(Nq^3).
+\]
+The lower-band crossings at each end have squared amplitudes $1/4+O(q^2)$ and energies $q(v_{R,L}+o(1))$. They sample $F(0)=1$. Each higher band contributes two shifts per filled momentum, each with squared amplitude $q^2|\ip{u_\nu}{\partial_s u_0}|^2/4+O(q^3)$. A Riemann sum proves the formula. Time reversal gives the same limit for the opposite filling.
+
+\subhead{The cancellation.} Write $\rho=(A-B)/(A+B)$, so $|\rho|\le1$. The nonnegative integral can only increase the cost. Using $W\tau/\alpha^2\ge \ell z/2$ in the limit and $\mu^2/\sigma^2=2\ell\alpha^2\sin^2z\sin^2(\rho z)$ yields
+\[
+ \lim_{N\to\infty}\frac{W\tau}{\mu^2/\sigma^2}\ge
+ \frac{z}{4\sin^2 z\,\sin^2(\rho z)} .
+\]
+For $z\ge\pi/2$ the last expression is at least $\pi/8$. Below $\pi/2$ it is at least $z/(4\sin^4 z)$, minimized at the unique interior solution of $\tan z=4z$ since $\tan z/z$ increases from one to infinity. Its value is below $\pi/8$. Take $f(s)=-\cos s$, $a=b=\pi/4$, one kick and $d=z_*/(\pi\ell)$. Then $v_L=0$, $v_R=1$ and equality holds. Choose $|\alpha|$ to realize any stated error. Restoring physical units multiplies the bound by $\hbar$. This completes Theorem~\ref{t:price}.
+
+\clearpage
+\section{Work that carries no signal}
+Consider two orbitals at $j,j+1/2$ with the ordinary periodic Bloch matrix
+\[
+ h(s)=\begin{pmatrix}
+ -2\cos s&1-e^{-is}\\ 1-e^{is}&0
+ \end{pmatrix},\quad
+ f(s)=-\cos s-r(s),\qquad r(s)=\sqrt{1+(1-\cos s)^2}.
+\]
+In the offset frame the upper off-diagonal entry becomes $2i\sin(s/2)$. The higher-band gap is $2r$. For $a=\pi/4$, choose the root $b\in(.600,.601)$ of $v_R=2v_L$ and delay giving $A=2\pi$, $B=\pi$. The mean is $\ell\alpha$ for one direction and its negative for the other.
+
+\subhead{Three kicks.} Put $R=r(a+b)$, $s_0=\pi/(1+R)$ and $c=\cos((R-1)s_0)$. Kick at $0,s_0,2s_0$ with weights $(1,1+c,1)/(3+c)$. On the gap interval $[2,2R]$, $\cos(s_0\omega)$ lies in $[-1,-c]$. Thus $|F(\omega)|\le(1-c)/(3+c)$. The signal and variance are unchanged in the limit. For $\ell=3$, the predicted scaled work $NW/\alpha^2$ falls from $32.44126$ to $7.67075$. More generally, the coefficients of $[(1+x)/2]^J$ at a spacing that keeps every gap phase strictly between $0$ and $2\pi$ suppress the whole gapped interval as $J$ grows after the large-volume limit.
+
+\subhead{A numerical challenge.} Take $b=a=\pi/4$ instead, so $v_L=0$, and $d=z_*/(\pi\ell v_R)$. The replay uses $N=4P$, $P$ odd, and five positive weights. Put $R=\sqrt2$, use the same $s_0,c$ formula, and normalize the coefficients of $x^2 T_2((x+x^{-1}+1+c)/(1-c))$ to sum to one, where $T_2(t)=2t^2-1$. With $\alpha=2$ the computed ratio $W\tau\operatorname{Var}(S_{\rm read})/\langle S_{\rm read}\rangle^2$ is
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Cells & $\ell=1$& $\ell=2$& $\ell=3$& $\ell=5$\\
+\midrule
+772 & .37904 & .38209 & .38635 & .40190\\
+1540 & .37489 & .37611 & .37749 & .38099\\
+3076 & .37295 & .37351 & .37409 & .37537\\
+\bottomrule
+\end{tabular}
+\end{center}
+Finite delays use $\tau=(2z_*/\ell)/[E(j+1)+E(j-1)-2E(j)]$, where $E(j)$ sums occupied energies centered at index $j$ nearest $b/\delta$. The denominator is $\delta(v_R+v_L)+o(\delta)$ by a telescoping sum. Here $S_{\rm read}=\dd\Gamma(S)$ at detection. The five-kick limit is $.37110350$ for each column. We use simulation to test convergence. The error law concerns the limit, and the bound applies to the specified gratings and density readout. Can more general density probes lower the price?
+
+\subhead{Verification.} Lean checks the algebraic cost reduction and cancellation of the harmonic. The fluctuation limit, work expansion and one-variable minimization are analytic. Experimental circulation readout by interference provides a different context \cite{corman}.
+{\small\begin{thebibliography}{9}
+\bibitem{ds} P. Diaconis and M. Shahshahani. On the eigenvalues of random matrices. \emph{Journal of Applied Probability} 31A (1994), 49--62.
+\bibitem{corman} L. Corman et al. Quench-induced supercurrents in an annular Bose gas. \href{https://arxiv.org/abs/1406.4073}{arXiv:1406.4073} (2014).
+\end{thebibliography}}
+\end{document}
