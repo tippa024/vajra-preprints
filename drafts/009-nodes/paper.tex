@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\newcommand{\tab}[2]{\par{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{5pt}\fontsize{10.6}{13.4}\selectfont\begin{tabularx}{\linewidth}{@{}#1@{}}\toprule #2\\\bottomrule\end{tabularx}\par}}
+\newcommand{\Tr}{\operatorname{tr}}\newcommand{\dd}{\mathrm d}\newcommand{\im}{\mathrm i}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2\ (\texttt{#1})}}
+\newcommand{\cof}{\operatorname{cof}}\newcommand{\sm}{\operatorname{Sym}}
+\newcommand{\sg}{\mathcal S}\newcommand{\HH}{\mathcal H}\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}\newcommand{\K}{\mathcal K}\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathbb R}\newcommand{\CP}{\mathbb C}\newcommand{\UU}{\mathcal U}
+\newcommand{\lie}{\mathcal L}\newcommand{\M}{\mathcal M}\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\epsilon}
+
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Ein}{\mathsf G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\so}{\boldsymbol\sigma}
+\newcommand{\dg}{\mathfrak g}
+\newcommand{\nf}{\mathsf n}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{009}
+\newcommand{\articletitle}{Finding the Lunar Nodes Underground}
+\hypersetup{pdftitle={Finding the Lunar Nodes Underground},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 21 DECEMBER 2026\hfill DRAFT\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large Ordered gravity gradients and an orbital force test\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}An ordered pair of ideal gravity gradients and a solar axis determine an oriented lunar pole in the short-time limit. A spatial derivative resolves the endpoint at crossing. We derive a scalar test for a third tidal axis and a necessary and sufficient condition for one linear force correction to improve every temporal subset.\end{abstract}
+
+\section{The signed orbit}
+\lede{One tide gives a line. Two ordered tides give a pole. A third, spatially odd reading tells which end the Moon occupies.}
+
+In an Earth-centred inertial frame, let \(s,n\) point to Sun and Moon, with positive tidal strengths \(b,a\). In the ideal two-source model
+\[
+ T=a(3nn^T-I)+b(3ss^T-I),\quad
+ H=(T-\lambda_{\min}(T) I)/3,\quad P=I-ss^T.
+\]
+Given only the solar axis, form \(L=HPH/\Tr(HP)=a nn^T\). Indeed \(H=a nn^T+bss^T\) and \(Ps=0\). The divisor \(a[1-(n\cdot s)^2]\) becomes small near alignment.
+
+\sub{Keep the order of the readings}
+Define \(\operatorname{ax}([v]_\times)=v\), where \([v]_\times x=v\times x\). Then
+\[
+ \operatorname{ax}([L_2,L_1])
+ =a_1a_2(n_1\cdot n_2)(n_1\times n_2).
+\]
+Either line can reverse its chosen sign without changing the answer. Reversing the order changes it. At an infinitesimal positive separation \(n_1\times n_2=\Delta t\,n\times\dot n+O(\Delta t^2)\). For a short positive interval take the unit pole \(h\) along this vector. With ecliptic north \(z\), the ascending node is \(R=(z\times h)/|z\times h|\) and the descending node is \(-R\). The rising sign follows from \(z\cdot(h\times R)>0\).
+
+\sub{A second receiver at a crossing}
+In a fixed ecliptic frame planar tides drop out of \((T_{xz},T_{yz})=3an_z(n_x,n_y)\). At a transverse crossing its slope points toward \(R\) at either end. The lunar part of \(\partial_R(R^TTR)\), with \(R\) held fixed as the receiver moves, is \(+6a/r\) at the ascending node and \(-6a/r\) at the descending node for lunar distance \(r\).
+
+
+
+
+\sub{Six local channels}
+For each symmetric tensor \(T\) read \(d^TTd\) on \(d=(e_i\pm e_j)/\sqrt2\). Differences give twice each off-diagonal entry. Pair sums give \(T_{ii}+T_{jj}\), invertible in three dimensions. The reconstruction is local in a calibrated ecliptic frame. Underground operation would also require subtraction of the terrestrial gradient, local motion and loading. 
+\section{A force invisible at crossing}
+A proposed tide \(\eta(3RR^T-I)\) lies in the ecliptic and contributes exactly zero to both crossing shears. Use the full gradient away from a crossing. For a known solar direction set
+\[
+ v=(I-ss^T)Ts,\quad e=v/|v|,\quad f=s\times e,\qquad
+ J=s\cdot(Ts\times T^2s)=|v|^2 f^TTe .
+\]
+To see this, write \(Ts=(s^TTs)s+v\). Terms parallel to \(s\) or \(v\) drop from the determinant. Adding any multiple of \(I\) or \(ss^T\) leaves \(J\) unchanged. Under the two-source model \(T\) preserves the plane of \(s,n\), so \(J=0\). Keep the unnormalized determinant when \(v\) is small.
+
+Put \(c=s\cdot n,\ p=s\cdot R,\ t=n\cdot R,\ D=s\cdot(n\times R)\). Here \(\eta\) is a gradient amplitude, distinct from the orbital coefficient used below. For the extra axial tide, expand the two columns in \(n,R\) after removing scalar and solar terms. The exact response is
+\[
+ J(\eta)=27a\eta D\,[ac(ct-p)+\eta p(c-pt)] .
+\]
+At a crossing \(R=\pm n\), the factor \(D\) kills the entire signal.
+
+\sub{A force that distinguishes the ends}
+The added tide is even under \(R\mapsto-R\). For an odd vacuum potential, a linear term gives uniform acceleration. The first odd harmonic affecting relative motion has degree three. With \(x=R\cdot r\) and \(R\) frozen during differentiation, consider the template
+\[
+ \Psi=\frac{\kappa_3}{12}(5x^3-3x|r|^2),\qquad \delta a=\nabla_r\Psi .
+\]
+
+\section{An obstruction to simultaneous improvement}
+Freeze the nuisance weights after the baseline fit. For quarter \(j\), write \(e_j\) for the evaluation residual and \(B_j\) for the four projected responses with in-plane axes rotated by \(0,45,90,135\) degrees. Restriction of a cubic to a circle has harmonics one and three. These four samples span their coefficients. Strict improvement by \(h\) requires
+\[
+ 2h^Tg_j>\|B_jh\|^2,\qquad g_j=B_j^Te_j .
+\]
+If the origin belongs to the convex hull of the gradients, positive improvement in every quarter is impossible. Indeed multiply the strict inequalities by convex weights with vanishing weighted gradient and sum. Conversely, if the origin is outside this finite hull, let \(g_*\) be the nearest point. Then \(g_j^T g_*\ge\|g_*\|^2>0\) for all \(j\), by varying toward each vertex. Hence a sufficiently small positive multiple of \(g_*\) strictly improves every quarter. By Carathéodory's theorem in four dimensions, five quarters suffice to certify impossibility. The result applies to the linearized residual model with frozen weights.
+\section*{Reproducibility}
+Run \texttt{python geometry.py} from \texttt{replay} with NumPy. The script checks the inversion and coplanarity polynomial on one thousand synthetic configurations. The argument assumes a known solar direction, calibrated gravity gradients and removal of local fields.
+\end{document}

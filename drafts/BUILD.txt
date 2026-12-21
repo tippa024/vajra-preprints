@@ -1,0 +1,32 @@
+Vajra Institute    /    Drafts 005–011    /    21 December 2026
+
+Compile paper.tex twice in the paper directory with XeLaTeX.
+Fonts are Noto Serif, Noto Sans and DejaVu Sans Mono.
+
+Python 3.12
+    python -m pip install -r requirements.txt
+    python -B check.py
+
+The driver executes calculations. It does not score every printed result.
+33 calculations run on the distributed source alone.
+Paper 009 is analytical. Its gradient test uses synthetic inputs.
+
+Lean 4.35.0
+    lean path/to/file.lean
+
+Use lake env lean for files importing Mathlib in a project pinned to
+56a005855ea17e0b0958f73ec801ae140b0a1679. These standalone modules
+do not modify the Lean package for the first four preprints.
+Each #print axioms instruction identifies one covered statement.
+
+005    Corner       Linear calibration and restriction identities.
+008    Areas        Area inversion and curvature readout.
+       Renewal      Trace coefficients and scalar variation.
+       Selection    Weight, information and ratio identities.
+       Recovery     Exact squared recovery residual.
+010    Origin       Finite six-link eigenvectors and matrix elements.
+011    Spin         Clifford compression and charge counts.
+       Matter       Rank, moment and anisotropy identities.
+
+The nonlinear and continuum arguments are analytical. Numerical examples
+in 006, 007 and 009 carry no independent Lean certification.

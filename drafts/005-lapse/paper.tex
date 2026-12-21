@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\newcommand{\tab}[2]{\par{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{5pt}\fontsize{10.6}{13.4}\selectfont\begin{tabularx}{\linewidth}{@{}#1@{}}\toprule #2\\\bottomrule\end{tabularx}\par}}
+\newcommand{\Tr}{\operatorname{tr}}\newcommand{\dd}{\mathrm d}\newcommand{\im}{\mathrm i}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2\ (\texttt{#1})}}
+\newcommand{\cof}{\operatorname{cof}}\newcommand{\sm}{\operatorname{Sym}}
+\newcommand{\sg}{\mathcal S}\newcommand{\HH}{\mathcal H}\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}\newcommand{\K}{\mathcal K}\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathbb R}\newcommand{\CP}{\mathbb C}\newcommand{\UU}{\mathcal U}
+\newcommand{\lie}{\mathcal L}\newcommand{\M}{\mathcal M}\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\epsilon}
+
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Ein}{\mathsf G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\so}{\boldsymbol\sigma}
+\newcommand{\dg}{\mathfrak g}
+\newcommand{\nf}{\mathsf n}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{005}
+\newcommand{\articletitle}{The Law That Fools Every Lapse Test}
+\hypersetup{pdftitle={The Law That Fools Every Lapse Test},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 21 DECEMBER 2026\hfill DRAFT\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large Rigidity from six changes of simultaneity\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}A nonlinear curvature density passes every comparison of lapse derivatives at a fixed event and normal. Two opposite cubic changes of simultaneity detect it. For smooth local densities of extrinsic and intrinsic curvature, agreement of the lapse and all three shift responses along six axes leaves the Einstein bulk term and a constant. Five axes miss a quadratic form in the linear test. We give conditioning bounds and a separate sufficient condition for linear electrodynamics.\end{abstract}
+
+\section{A counterfeit action}
+Use signature \((-+++)\), metric \(h\) on a spatial slice, lapse \(N\), shift \(\beta\), and \(2NK=\dot h-\lie_\beta h\). Normalize the Euler derivatives in lapse and shift by the local spatial volume. Work off shell. The Gauss equation fixes \(r-q\) when the event and its normal are fixed.
+A network can keep its frequencies, link probabilities and independent update order while applying a diagonal phase proportional to the squared spatial curvature of a preferred slice. On flat homogeneous data it passes unnoticed. A curved slice in flat spacetime can detect it. Thus vibration and schedule independence alone cannot compel the result.
+\sub{A more demanding rival}
+Write \(r={}^{(3)}R,\ q=\Tr K^2-(\Tr K)^2\). Allow a bulk density \(N\sqrt h\,F\). Compare
+\[
+ F_0=r+q,\qquad
+ F_\alpha=r+q+\alpha(r^2+2rq-q^2/3).
+\]
+Because \(K\) scales inversely with the lapse at fixed metric velocity, the normalized lapse response is
+\[
+ F_\alpha-K:\partial_KF_\alpha=(r-q)+\alpha(r-q)^2.
+\]
+It is independent of every clock change at fixed event and normal. No amount of precision in the comparison between lapse readings will expose the extra term.
+
+\sub{Use the opposite readings}
+Put \(S=K-h\Tr K\). The shift response is \(2\Div[(1+2\alpha(r-q/3))S]\). Use the two clock graphs
+\[
+ t=\tau+\tfrac12 u(v\cdot x)^2\pm\tfrac16 w(v\cdot x)^3 .
+\]
+Their rates at the event coincide. The difference in \(\partial_iK_{jk}\) is \(2w v_i v_j v_k\). The first spatial derivative of \(r-q\) is also the same, since the normal and its first derivative agree. Thus \(\Delta\partial_i r=\Delta\partial_i q=4w v_i(v^TSv)\). Contraction gives
+\[
+ \boxed{\qquad v\cdot(j_+-j_-)=\frac{32}{3}\alpha w\,(v^TSv)^2 .\qquad}
+\]
+Unless \(S=0\), some tetrahedral edge detects the rival because the six projectors span symmetric matrices. An observer has to carry directions as well as rates. The signed comparison of opposite readings has a specific job here.
+
+
+\section{Six directions}
+In a spacetime description the comparison has a local normal and three spatial currents. Ask a narrower question than full invariance of every microscopic process. Two nearby choices of simultaneity pass through one event with the same normal there. Can they disagree on the local first response to an added normal or tangential displacement?
+
+\sub{The operative premise}
+Require those four bulk responses to agree for every smooth history in the patch, including histories away from a solution. More precisely they are the Euler derivatives with respect to lapse and shift, divided by the local volume in an orthonormal frame. A boundary contribution is removed before the comparison. We use all three shift components, including transverse ones.
+
+Let \(v\) be a unit edge direction. Change the graph of simultaneity in local coordinates by
+\[
+ f_\pm(x)=\tfrac12 u(v\cdot x)^2\ \pm\ \tfrac16 w(v\cdot x)^3 .
+\]
+A smooth cutoff outside the event keeps the graph spacelike locally. Both changes have zero value and gradient at the event. Their second derivative changes the extrinsic curvature by \(u vv^T\), up to an overall convention for the normal. Their opposite third derivatives change \(\nabla_i K_{jk}\) by opposite multiples of \(v_i v_j v_k\).
+
+\sub{Twelve directions supply six independent axes}
+Let \(n_A\) be the four rows \((+++),(+--),(-+-),(--+)\) divided by \(\sqrt3\). The normalized differences \(n_A-n_B\) give \(v=(e_i\pm e_j)/\sqrt2\), \(i<j\), up to orientation. The projectors \(vv^T\) span symmetric matrices. Pair sums give diagonal sums, differences give the three shears. On the actual cubic clock profile at signed distances \(\pm r\),
+\[
+ u={f(r)+f(-r)-2f(0)\over r^2},\qquad
+ w=3\,{f(r)-f(-r)\over r^3}
+\]
+for the plus profile with its linear part removed. Opposite readings distinguish a common change of tilt gradient from a change of its derivative.
+
+
+
+\section{The lapse fixes a whole function}
+Consider a smooth pure geometric density
+\[
+ N\sqrt h\,F(K,\C),\qquad \C=R^{(3)}_{ij}-\tfrac12 R^{(3)}h_{ij},
+ \qquad B(K)=\cof K .
+\]
+On this domain use orthonormal spatial matrices, \(K\) symmetric, \(\sqrt h=\sqrt{\det h}\). The arguments include all components of spatial curvature in three dimensions. There are no derivatives of these arguments, preferred material axes, independent connection or explicit lapse dependence in \(F\). The coefficient tensors have at least tetrahedral symmetry. Assume a connected local domain allowing the comparisons below, including contraction to \(K=0\).
+
+\sub{The datum kept fixed}
+The Gauss equation for a timelike normal says that
+\[
+ W=\C-B(K)
+\]
+is determined by ambient curvature projected at the event and its normal. In flat spacetime \(R^{(3)}_{ij}=(K^2)_{ij}-\Tr(K)K_{ij}\), hence \(\C=B(K)\), fixing the sign. Varying the second derivative of the clock graph at fixed event and normal changes \(K\) while holding \(W\) fixed.
+
+Since the normal rate scales as \(1/N\), the lapse response is \(F-K:F_K\), with colon denoting the trace pairing. Its derivatives at fixed \(W\) vanish in all six directions of Section 2. Their span gives
+\[
+ \boxed{\quad F(K,\C)-K:F_K(K,\C)=f(\C-B(K)).\quad}
+\]
+At zero rate \(f(\C)=F(0,\C)\). This result is already more restrictive than evaluating a constraint only on solutions.
+
+\sub{Integrate exactly}
+Along \(tK\) at fixed \(\C\), \(B(tK)=t^2 B(K)\). Integrating the resulting scalar differential equation gives
+\[
+ F=f(\C)+A(\C):K+
+ \int_0^1 {f(\C)-f(\C-t^2 B(K))\over t^2}\,\dd t .
+\]
+The integrand extends continuously to zero. The undetermined linear term is \(A(\C)=F_K(0,\C)\). No polynomial truncation or reversal symmetry has been used.
+
+
+\section{Why the nonlinear freedom disappears}
+The tangential response, apart from a common normalization, is \(\nabla_i F_K^{ij}\). Put \(\mathcal P(K,W)=F_K(K,W+B(K))\), differentiating \(F\) at fixed curvature before substitution. When only the third clock derivative changes, \(K\), \(W\) and the first spatial derivative of \(W\) at the event are unchanged. The latter uses ambient curvature, its derivative and the first derivative of the normal, all fixed. The change of the response therefore requires
+\[
+ D_K\mathcal P(K,W)[vv^T]\,v=0
+\]
+for each edge. Taking opposite values of \(K\) separates the even and odd parts of the original \(F\).
+
+\sub{The even part}
+Write \(X=vv^T,\ U=D B_K[X]\). For the integral in Section 3 the momentum is
+\[
+ \mathcal P_{\rm even}=(DB_K)^*
+ \int_0^1 f'\big(W+(1-t^2) B(K)\big)\,\dd t .
+\]
+Differentiate in direction \(X\) at fixed \(W\), then contract with \(X\). The derivative of the prefactor contributes \(D^2 B[X,X]=2\cof X=0\). The only remaining condition is
+\[
+ 0=\int_0^1(1-t^2) f''\big(W+(1-t^2)B(K)\big)[U,U]\,\dd t .
+\]
+Set \(K=\epsilon K_0\), divide by \(\epsilon^2\) and take \(\epsilon\) to zero. The weight integrates to \(2/3\), giving \(f''(W)[U_0,U_0]=0\) for \(U_0=DB_{K_0}[X]\).
+
+\sub{Exactly which directions were tested}
+For \(v=e_3\) the upper two-by-two block of \(U_0\) is
+\(\left(\begin{smallmatrix}K_{22}&-K_{12}\\-K_{12}&K_{11}\end{smallmatrix}\right)\), with all remaining entries zero. In general \(U_0\) covers every symmetric matrix killing \(v\). Thus the quadratic form \(Q(Y)=f''(W)[Y,Y]\) vanishes on each of six three-dimensional subspaces. The next step uses the precise arrangement of those six subspaces.
+\note{The subscript “even” on the momentum refers to the contribution from the even action. That momentum itself is odd in \(K\). The \(A(\C):K\) contribution has the opposite parity.}
+
+
+\section{All twenty-one coefficients are visible}
+The quartic polynomial \(Q(zz^T)\) vanishes on all six planes \(v\cdot z=0\). It is divisible by six distinct linear factors, so it vanishes identically. Quadratic forms on symmetric three-by-three matrices have dimension 21. Restriction to \(zz^T\) reaches every ternary quartic, since every monomial of degree four splits into two degree-two monomials. The target dimension is 15. The kernel therefore consists of the six independent cofactor entries,
+\[
+ Q(Y)=L:\cof Y .
+\]
+For \(Y=I-vv^T\) the cofactor is \(vv^T\). Hence \(v^TLv=0\) on all six axes. Their projectors span the space, forcing \(L=0\), and therefore \(f''=0\). Tetrahedral symmetry fixes the remaining constant linear coefficient to a scalar. Write
+\[
+ f(W)=c_0-2c_1\Tr W .
+\]
+This conclusion holds pointwise throughout the specified domain. Five axes cannot certify the same general Hessian by the longitudinal cubic test alone. A nonzero \(L\) perpendicular to the five projectors gives a missed quadratic form.
+
+\sub{The odd action}
+For \(A(\C):K\), the full three-component tangential condition gives \(DA_\C[Y]v=0\) whenever \(Yv=0\). If \(u\) is perpendicular to two distinct edge axes, \(DA_\C[uu^T]\) must therefore be proportional to \(uu^T\). These common perpendiculars give the three matching axes and the four contact directions. The seven projectors span dimension six, with exactly one dependence,
+\[
+ \sum_A n_A n_A^T=\tfrac43\sum_i e_i e_i^T .
+\]
+All coefficients are nonzero, so all seven eigenvalues agree. Thus \(DA_\C=b(\C)I\) as a map on symmetric matrices. Commuting mixed partials makes \(b\) constant. The integration constant is tetrahedrally invariant, so \(A=b\C+d I\).
+\boxx{Time reversal was not imposed in this derivation. The full tangential comparison leaves only two odd terms, both of which become boundary terms.}
+
+
+\section{The same coefficient has to appear twice}
+Insert \(f=c_0-2c_1\Tr W\) into the exact integral. The even part is \(c_0-2c_1\Tr(\C+B(K))\). The two odd terms integrate to boundaries because, up to spatial divergences,
+\[
+ N\sqrt h\,\Tr K=\partial_t\sqrt h,\qquad
+ N\sqrt h\,\C:K=-\tfrac12\partial_t(\sqrt h\,R^{(3)}).
+\]
+The second identity follows by varying the spatial curvature integral with respect to the covariant metric. With compactly supported variations or fixed boundary data, the bulk result is
+\[
+ \boxed{\quad S_g=\int \dd t\,\dd^3x\,N\sqrt h
+ \left[c_0+c_1\left(R^{(3)}+\Tr K^2-(\Tr K)^2\right)\right].\quad}
+\]
+Positive shear fixes the sign of \(c_1\). Set \(c_1=1/(2\kappa)\), \(c_0=-2\Lambda c_1\). This is the Einstein bulk action in its spatial decomposition. The six-axis clock test fixes the relative normalization of curvature and kinetic energy. The scale and the vacuum term are free.
+
+\sub{How much evidence was needed}
+In the quadratic kinetic class the argument is shorter. Tetrahedral sign flips and cyclic permutations leave
+\[
+ A\sum_iK_{ii}^2+2B\sum_{i<j}K_{ii}K_{jj}+2C\sum_{i<j}K_{ij}^2 .
+\]
+The second directional derivative along \(vv^T\) is \(2A\) for \(v=e_1\) and \(6A+12B+12C\) for \(v=(1,1,1)\). The two flat graph tests already give \(A=0,\ B=-C\).
+
+\sub{Why flat clocks alone cannot settle the general case}
+Add \(\gamma\|\C-\cof K\|^2\). This term and its first variation vanish on every slice of flat spacetime, yet it changes dynamics elsewhere. Tests on arbitrary backgrounds are doing indispensable work in the nonlinear theorem.
+\note{The argument uses independent local lapse and shift variations, and the stated density class. Higher spatial derivatives, an additional field selecting a foliation or different local records would require new tests.}
+
+
+\section{How much can a missed direction hide?}
+The six axis test can be inverted without assuming exact agreement. Use the Frobenius inner product on symmetric matrices and the induced Hilbert–Schmidt norm on operators. Put \(p_v=I-vv^T\), \(P_v Y=p_v Yp_v\). For a Hessian \(H=f''(W)\) the available quadratic forms are the restrictions \(P_v H P_v\).
+
+\sub{A finite bound}
+In the orthonormal basis of three diagonal matrices and three normalized symmetric off-diagonals, \(P_v\) is a six-dimensional orthogonal projector. The squared restriction operator on the 21 independent entries is \(H\mapsto\sum_v P_v H P_v\). Its exact characteristic polynomial has the following roots, with their multiplicities.
+\tab{Xrrrrrrrr}{\textbf{Value}&\(1/2\)&1&\(r_-\)&\(5/4\)&\(7/4\)&2&\(r_+\)&\(3,13/4\)\\\midrule
+Multiplicity&2&3&2&3&3&2&2&\(3,1\)}
+Here \(r_\pm=(27\pm\sqrt{73})/16\). Thus
+\[
+ \boxed{\quad \tfrac12\|H\|^2\ \le\ \sum_v\|P_v H P_v\|^2
+ \ \le\ \tfrac{13}4\|H\|^2 .\quad}
+\]
+The second-derivative clock signal in Section 4 includes a factor \(2/3\). Remove it when forming these restrictions. The bounds concern the reconstructed local derivatives, before measurement or differentiation noise.
+
+\sub{Two more consistency checks}
+The six projectors \(vv^T\) have frame eigenvalues \(1/2,1,2\) with multiplicities \(2,3,1\). For the odd coefficient let \(O=DA_\C\) and map \(Y\) to \(O(P_vY)v\). The combined map has rank 35 out of 36. The single null direction is the scalar identity. Its smallest positive squared singular value lies between \(81/725\) and \(20/179\). Therefore the sum of squared output-map norms bounds the squared distance of \(O\) to the scalar line from below by one tenth.
+\note{The scripts \texttt{edges.py} and \texttt{condition.py} use exact matrices. The rank test and stability estimates concern the clock response class. Estimating third derivatives from noisy physical clocks would require a separate error analysis.}
+
+
+\clearpage\section{Does a strong background change the law?}
+\lede{The common clock test becomes more selective if it must work for all small disturbances in every admissible background.}
+
+Use local orthonormal electric and magnetic density coordinates \(D,B\). Let a \(C^3\) Hamiltonian density have Hessian \(\left(\begin{smallmatrix}P&C\\ C^T&Q\end{smallmatrix}\right)\) with \(P>0\). Freeze the background. For increments \(d,b\) let \(h_2\) be the quadratic energy given by half this Hessian form. In the Maxwell curl bracket, integrate the gradients of two smearings \(N,M\) by parts. The coefficient of their antisymmetric first derivative is \(\partial_d h_2\times\partial_b h_2\), with orientation fixed by the vacuum. Require this quadratic theory by itself to produce the geometric shift \(d\times b\) on the Gauss sector. Thus at each point
+\[
+ (Pd+Cb)\times(C^Td+Qb)=d\times b\qquad\hbox{for all }d,b .
+\]
+This hypothesis goes beyond applying a shift test only to the full nonlinear energy. Point values of divergence-free increments are unrestricted.
+
+Set \(b=0\). The map \(C^TP^{-1}\) preserves every line and hence is scalar, so \(C^T=\lambda P\). For all \(\lambda\) the remaining identity is
+\[
+ Pd\times (Q-\lambda^2P)b=d\times b .
+\]
+Taking \(d=b\) here always gives \(Q=\mu P\). Hence \((\mu-\lambda^2)\det(P)P^{-1}=I\). Each block is a scalar matrix, with the two-by-two scalar matrix of determinant one.
+
+Differentiate any diagonal block entry in a component of another spatial index. Symmetry of third derivatives moves the derivative onto a zero cross-index entry. Any derivative can use such a distinct index. The three scalars are constant on a connected flux domain.
+\boxx{With no preferred vectors, the affine terms reduce to a constant. Completing the square leaves \((a|D+\xi B|^2+a^{-1}|B|^2)/2\), \(a>0\). This is Maxwell with a normalization and constant phase shift. The strong increment test is the decisive input.}
+
+
+\section{A spinor measurement of the four responses}
+For the selected action with \(\Lambda=0\), variation in lapse and shift gives \(2G_{00},2G_{0i}\) in a local orthonormal frame after removing \(c_1\) and spatial volume. Indeed \(\delta g_{00}=-2\delta N\), \(\delta g_{0i}=\delta\beta_i\) and the covariant metric derivative is \(-\sqrt{-g}G^{\mu\nu}\). Here \(G\) denotes the Einstein tensor. We give a second readout using Pauli matrices \(\so\).
+The six unit edge directions \(v=(e_i\pm e_j)/\sqrt2,\ i<j\), obey \(\sum vv^T=2I_3\). They give an isometric rewriting of a spinor, with rows \(G_{6,v}=\sigma_v/\sqrt6\), \(\sigma_v=v\cdot\so\). Use the spacetime curvature on the spatial plane whose oriented unit normal is \(v\). Its spin generator is
+\[
+ L_v=\tfrac12(b_v-\im\omega_v)\cdot\so,\qquad
+ R(v)=\begin{pmatrix}0&b_v^T\\ b_v&[\omega_v]_\times\end{pmatrix}.
+\]
+Here \([w]_\times x=w\times x\). Stack the six loop differences \(L_v/\sqrt6\) into \(Z\). Opposite quadratures select \(\operatorname{Im}_H A=(A-A^\dagger)/(2\im)\). Taking the overlap with the retained reply puts the Pauli matrix on the left,
+\[
+ \begin{aligned}
+ 12\operatorname{Im}_H(G_6^\dagger Z)
+ &=\sum_v[-v\cdot\omega_v I+(v\times b_v)\cdot\so]\\
+ &=2\Ein_{00}I+2\Ein_{0i}\sigma_i ,
+ \end{aligned}
+\]
+where \(\Ein_{\mu\nu}=\Ric_{\mu\nu}-g_{\mu\nu}R/2\) in the adapted orthonormal frame.
+
+\sub{Derivation}
+For planes \(23,31,12\), collect the three rotation and boost columns into \(\Omega,B\). The scalar is \(-2\Tr\Omega=2\sum_{i<j}R_{ijij}=2\Ein_{00}\). The vector has entries \(2\epsilon_{rka} B_{ak}=2\sum_a R^a{}_{0ar}=2\Ein_{0r}\). Pair symmetry makes \(\Omega\) symmetric and the cyclic identity gives \(\Tr B=0\). The unused Hermitian part of \(G_6^\dagger Z\) therefore vanishes at leading order.
+
+Pair the result with \(\delta N I+\delta\beta\cdot\so\) by half the trace. It gives the response to one lapse and three shift variations. This calculation uses the retained spinor and the loop generator directly. The action calculation below obtains the same four numbers independently.
+\sub{How to read the overlap}
+With \(A=G_6^\dagger Z\), a normalized input \(\chi\) and two arms \(G_6\chi,Z\chi\), an opposite quarter phase gives an intensity difference proportional to \(\chi^\dagger\operatorname{Im}_H A\chi\). Four independent spinor preparations recover the whole Hermitian matrix. A scaled amplitude requires a retained bypass and an explicit gain calibration.
+
+
+\section*{Sources and reproducibility}
+For the deformation-algebra approach see \href{https://doi.org/10.1016/0003-4916(76)90112-3}{Hojman, Kuchař and Teitelboim (1976)}. Compare \arx{gr-qc/0012089}{Barbour, Foster and Ó Murchadha}, \arx{1611.08878}{Düll et al.} and \arx{1608.08236}{Gomes and Shyam}. Here equality of local Euler responses on arbitrary smooth histories is an input. The six-axis computation is a finite linear test of that input.
+The accompanying \texttt{replay} directory contains the calculation files. Run each Python script from that directory with Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and SymPy 1.14.0. Lean files use 4.35.0. The concluding \texttt{\#print axioms} commands identify the checked declarations. Scope is given by their hypotheses.
+\end{document}

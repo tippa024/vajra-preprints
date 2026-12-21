@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\newcommand{\tab}[2]{\par{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{5pt}\fontsize{10.6}{13.4}\selectfont\begin{tabularx}{\linewidth}{@{}#1@{}}\toprule #2\\\bottomrule\end{tabularx}\par}}
+\newcommand{\Tr}{\operatorname{tr}}\newcommand{\dd}{\mathrm d}\newcommand{\im}{\mathrm i}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2\ (\texttt{#1})}}
+\newcommand{\cof}{\operatorname{cof}}\newcommand{\sm}{\operatorname{Sym}}
+\newcommand{\sg}{\mathcal S}\newcommand{\HH}{\mathcal H}\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}\newcommand{\K}{\mathcal K}\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathbb R}\newcommand{\CP}{\mathbb C}\newcommand{\UU}{\mathcal U}
+\newcommand{\lie}{\mathcal L}\newcommand{\M}{\mathcal M}\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\epsilon}
+
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Ein}{\mathsf G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\so}{\boldsymbol\sigma}
+\newcommand{\dg}{\mathfrak g}
+\newcommand{\nf}{\mathsf n}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{010}
+\newcommand{\articletitle}{Which Figures Can a Vibration Draw?}
+\hypersetup{pdftitle={Which Figures Can a Vibration Draw?},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 21 DECEMBER 2026\hfill DRAFT\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large Quadratic reconstruction and isotropic shear transmission\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}Six time-averaged powers recover a spatial ellipse but lose its sense of circulation. A delayed vector correlation restores the missing sign. For six coherently prepared axes we ask that a shear measured and re-emitted by the same detectors return without distortion. Within the cyclic family the only solutions, up to symmetry, are the six axes of an icosahedron. The corresponding sixth harmonic is an attractor of a normalized intensity map.\end{abstract}
+
+\section{What six powers leave undecided}
+\lede{Two sources can sing at one frequency and give two different figures. The missing data are which modes they excite, their relative phase and what the receiver keeps.}
+
+Take a triply degenerate oscillator. Use a complex response \(z=a+\im b\in\mathbb C^3\) and real displacement \(x(t)=\operatorname{Re}(z e^{-\im\omega t})\). Ask a quadratic receiver to accumulate a full cycle. Six edge readings give
+\[
+ Y=2\langle xx^T\rangle=aa^T+bb^T,\qquad y_e=d_e^TYd_e ,
+ \qquad d_e=(e_i\pm e_j)/\sqrt2.
+\]
+Writing \(s_{ij}=y_{ij,+}+y_{ij,-}\), one recovers \(2Y_{ij}=y_{ij,+}-y_{ij,-}\) and \(2Y_{ii}=s_{ij}+s_{ik}-s_{jk}\). A single coherent tone forces \(\det Y=0\). It writes a line or an ellipse. Independent tones over a common period add their matrices and can write a full-rank figure.
+
+\sub{A vector measurement of orientation}
+For this cross-correlation the two quadratures contribute \(\cos^2\omega t+\sin^2\omega t=1\), so no factor of two is needed. Time reversal sends \(b\) to \(-b\) and leaves all six readings fixed. A quarter-cycle comparison adds
+\[
+ L=\langle x(t)\times x(t+\pi/(2\omega))\rangle=a\times b,
+ \qquad \cof Y=LL^T .
+\]
+The last equality follows by taking the two-column minors of \([a,b]\). A three-component signed readout fixes the missing orientation. The identity is an internal consistency check independent of drive strength.
+
+
+
+
+\section{A six-link preparation}
+Put one bit on each link in order \(01,02,03,12,13,23\). Let \(n_e\) count occupation, \(X_e\) flip it, \(N_i=\sum_{e\ni i}n_e\), and \(B\) be incidence with \(+1\) at the lower endpoint. Use the dimensionless generator
+\[
+ H=D+gV,\quad D=\sum_i(N_i-1)^2,\quad
+ V=\sum_{e<f}(B^TB)_{ef}X_eX_f .
+\]
+In the odd sector there are two orthonormal triplets \(U_\pm\) with \(DU_\pm=2U_\pm,\ VU_\pm=\pm4U_\pm\). Their splitting is \(8g\). In suitable bases \(8(U_+^T n_{0k}U_-)_{ij}=\epsilon_{kij}\), with opposite sign on the opposite link. Thus the alternating tensor is measurable as a transition between two vibrations.
+
+Let \(t_i\), \(i=0,1,2,3\), be the rows \(+++,+--,-+-,--+\) in units of one. For unit vectors \(a,b\) the state \((U_-a+e^{-\im\chi}U_+b)/\sqrt2\) gives the excursion from the phase mean
+\[
+ 8\delta N_i=\operatorname{Re}\!\left[e^{\im\chi}t_i\cdot(b^*\times a)\right].
+\]
+With \(a=\hat z\), taking \(b=\hat x\) yields a standing contrast. Choosing \(b=(\hat x\pm\im\hat y)/\sqrt2\) gives opposite rotations at the same frequency. Their oriented areas distinguish what their spectra conceal.
+
+\sub{Reading the sense of motion}
+There is an inversion that does not require observing the link wavefunction. Set \(y_i=8\delta N_i\). Since \(t^Tt=4I\), the measured displacement \(v(\chi)=t^Ty(\chi)/4\) is exactly the real part of \(e^{\im\chi}(b^*\times a)\). Write \(v=A\cos\chi+B\sin\chi\). The signed normal to its ellipse is
+\[
+ v(\chi)\times v(\chi+\pi/2)=A\times B .
+\]
+It is independent of the phase at which recording began. Exchanging the order reverses it. This is a reason to keep both quadratures of a return even when the powers at the two frequencies are already known.
+
+
+
+
+\section{Equal gain on all shears}
+For each edge \(ij\) prepare \(a=(t_i+t_j)/2,\ d=(t_i-t_j)/\sqrt8\) and \(b=(a\times d+\im d)/\sqrt2\). The excursion multiplied by \(8\sqrt2\) reads the projection along each detector row of \(d\cos\chi-(a\times d)\sin\chi\). These six preparations give the axes \((0,A,\pm B)\) and cyclic permutations, where \(A=\cos(\pi/4-\chi)\), \(B=\sin(\pi/4-\chi)\).
+
+For a unit axis \(v\) let \(Q_v=vv^T-I/3\). Send a traceless symmetric signal \(T\) back through the channels that measured it. The map \(\sum_v Q_v\Tr(Q_vT)\) has two gains. Put \(u=\sin2\chi\). The three opposite-pair differences have gain \(1-u^2\) and the two independent pair means have gain \((1+3u^2)/2\). These follow by diagonalizing the Gram matrix with entries \((v\cdot w)^2-1/3\). A single normalization can reproduce every shear only at
+\[
+ u^2=1/5,\qquad \text{gain}=4/5,\qquad
+ A/B=(1+\sqrt5)/2\quad\text{at the first positive crossing}.
+\]
+The twelve tips form an icosahedron. Its axes differ from the six spatial edge axes.
+
+\sub{How a receiver can keep this shape}
+For unoriented axes the first tetrahedral harmonic sensitive to interchange of two coordinate axes occurs at degree six. With normalized sphere measure its invariant plane has orthonormal basis
+\[
+ p=-\tfrac{\sqrt{104}}3\sum_{a=x,y,z}P_6(a),\quad
+ q=-\sqrt{\tfrac{15015}{32}}(x^2-y^2)(y^2-z^2)(z^2-x^2),
+\]
+with \(P_6\) the Legendre polynomial. Project the intensity of \(Xp+Yq\) back into degree six. Since \(\langle pq^2\rangle=11\langle p^3\rangle=40\sqrt{26}/323\) and odd powers of \(q\) cancel, \(r=Y/X\) obeys
+\[
+ r'=\frac{22r}{1+11r^2},\qquad |r_*|=\sqrt{21/11}.
+\]
+For finite nonzero \(r\) the slope in \(\log|r|\) has norm below one. On the interval centered at \(\log|r_*|\) reaching the initial value it is uniformly contractive. The limit matches the six-axis pattern since \(q(0,A,B)/p(0,A,B)=\pm\sqrt{21/11}\) at equal gain.
+
+
+\section{What the limiting harmonic represents}
+For \(A/B=\varphi=(1+\sqrt5)/2\), the normalized cyclic permutations of \((0,\pm\varphi,\pm1)\) have five nearest neighbours per vertex at inner product \(1/\sqrt5\). The corresponding edges bound twenty equilateral triangles. Changing the sign of the parameter interchanges two coordinates. For an explicit harmonic check, average \(P_6(u\cdot v)\) over the six axes \(v\). The resulting tetrahedrally invariant harmonic lies in the span of \(p,q\). Indeed invariance under two sign flips makes its degree-six monomials even in all coordinates. Cyclic symmetrization gives four orbits in degree six and two in degree four, leaving two harmonic dimensions. The addition theorem gives the ratio of coefficients as \(\sum q(v)/\sum p(v)\). Thus the fixed rays above are precisely the two patterns. All integrals can be obtained from
+\[
+ \langle x^{2i}y^{2j}z^{2k}\rangle=
+ {(2i-1)!!(2j-1)!!(2k-1)!!\over (2i+2j+2k+1)!!}.
+\]
+Both coordinate axes in coefficient space require separate treatment. If \(X=0\) the next output has \(Y'=0\). If \(Y=0\) it remains zero. A single excitation never fills three-dimensional space in the quadratic experiment. The solid is the arrangement across six preparations.
+
+
+\section{A global ambiguity}
+Four contacts can supply three independent directions. Commuting translations in the resulting cover can only generate abelian periods. The binary icosahedral group \(2I\) of order 120 is nonabelian. A physical space \(S^3_a/2I\) therefore needs its own global gluing rule. Internal reproduction of an icosahedral pattern does not choose the topology of the sky.
+
+\sub{Two clocks on a proposed quotient}
+Take a round spatial three-sphere of radius \(a\) represented by unit quaternions. The frame \(X_j(q)=q e_j/a\), for imaginary quaternion units \(e_j\), descends under any free finite left quotient. In its natural orientation \([X_i,X_j]=(2/a)\epsilon_{ijk}X_k\), hence \(\operatorname{curl}X_j=-2X_j/a\). For \(c=1\) and \(\theta=2t/a\),
+\[
+ E=E_0(\cos\theta\,X_1+\sin\theta\,X_2),\qquad
+ B=E_0(\sin\theta\,X_1-\cos\theta\,X_2)
+\]
+satisfy source-free Maxwell equations on the static product geometry. Both field invariants vanish. The period \(\pi a\) is shared by many quotients and the amplitude remains free.
+
+\sub{A scale-free discriminator}
+For \(2I\) the largest real part of a nonidentity element is \(\cos(\pi/5)\). The shortest return has length \(L_{\min}=\pi a/5\). To count scalar harmonics, set \(U_0=1,\ U_1=2x,\ U_{k+1}=2xU_k-U_{k-1}\). The left multiplicity is the average of \(U_k(\operatorname{Re}g)\) over \(2I\), and the right multiplicity is \(k+1\). The first positive surviving degree is 12. With \(\lambda_k=k(k+2)/a^2\) and first positive eigenvalue \(\lambda_\star\),
+\[
+ \boxed{ L_{\min}\sqrt{\lambda_\star}=\pi\sqrt{168}/5
+ \simeq8.14394,\qquad \text{multiplicity}=13. }
+\]
+The next degrees through 30 are 20, 24 and 30. A scalar standing mode, a shortest geodesic and a circulating Maxwell field require distinct measurements.
+
+\section*{Sources and reproducibility}
+For invariant scalar harmonics see \arx{gr-qc/0410094}{Kramer}. The global calculation assumes a round quotient. The six directions in the laboratory require only Euclidean three-space.
+The accompanying \texttt{replay} directory contains the calculation files. Run each Python script from that directory with Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and SymPy 1.14.0. Lean files use 4.35.0. The concluding \texttt{\#print axioms} commands identify the checked declarations. Scope is given by their hypotheses.
+\end{document}
