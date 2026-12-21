@@ -28,7 +28,7 @@ def run(args, cwd):
 
 
 def check_index():
-    for number in range(1, 5):
+    for number in range(1, 12):
         paths = list((base/"preprints").glob(f"{number:03d}-*"))
         check(len(paths) == 1, f"Missing or ambiguous article {number}")
         root = paths[0]
@@ -48,7 +48,8 @@ def check_index():
             if "://" in target or target.startswith("#"):
                 continue
             check((path.parent/target.split("#")[0]).exists(), f"Broken link in {path}: {target}")
-    print("PASS: four preprint records, titles, local links and citations", flush=True)
+    print(run([sys.executable, "-B", "lean/check_series.py", "--reports"], base))
+    print("PASS: eleven preprint records, titles, local links and citations", flush=True)
 
 
 def check_lean():

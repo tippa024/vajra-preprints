@@ -1,0 +1,213 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\newcommand{\tab}[2]{\par{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{5pt}\fontsize{10.6}{13.4}\selectfont\begin{tabularx}{\linewidth}{@{}#1@{}}\toprule #2\\\bottomrule\end{tabularx}\par}}
+\newcommand{\Tr}{\operatorname{tr}}\newcommand{\dd}{\mathrm d}\newcommand{\im}{\mathrm i}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2\ (\texttt{#1})}}
+\newcommand{\cof}{\operatorname{cof}}\newcommand{\sm}{\operatorname{Sym}}
+\newcommand{\sg}{\mathcal S}\newcommand{\HH}{\mathcal H}\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}\newcommand{\K}{\mathcal K}\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathbb R}\newcommand{\CP}{\mathbb C}\newcommand{\UU}{\mathcal U}
+\newcommand{\lie}{\mathcal L}\newcommand{\M}{\mathcal M}\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\epsilon}
+
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Ein}{\mathsf G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\so}{\boldsymbol\sigma}
+\newcommand{\dg}{\mathfrak g}
+\newcommand{\nf}{\mathsf n}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+\newcommand{\plot}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{010}
+\newcommand{\articletitle}{Which Figures Can a Vibration Draw?}
+\hypersetup{pdftitle={Which Figures Can a Vibration Draw?},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom\frenchspacing
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 21 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large Quadratic reconstruction and isotropic shear transmission\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+A single tone draws at most an ellipse. Six preparations at the same frequency can transmit every traceless strain with equal gain. We prove that six is minimal for positive weights, and that at this minimum both the axes and the weights are forced. The axes join opposite vertices of a regular icosahedron. A six-link Hamiltonian realizes the configuration at a specified phase. A different operation, projection of squared intensity onto degree six, selects the same two orientations within a tetrahedrally invariant plane.
+\end{abstract}
+
+\section{Six powers and a missing sign}
+The two motions \((\cos t,\sin t,0)\) and \((\cos t,-\sin t,0)\) give identical power along every line. For a single tone
+\[
+ x(t)=a\cos\omega t+b\sin\omega t,\qquad Y=2\langle xx^T\rangle=aa^T+bb^T ,
+\]
+where \(\omega>0\) and the average covers a period. On \(d_{ij,\pm}=(e_i\pm e_j)/\sqrt2\) measure \(y_{ij,\pm}=d_{ij,\pm}^TYd_{ij,\pm}\). Write \(s_{ij}=y_{ij,+}+y_{ij,-}\). For distinct \(i,j,k\),
+\[
+ 2Y_{ij}=y_{ij,+}-y_{ij,-},\qquad 2Y_{ii}=s_{ij}+s_{ik}-s_{jk}.
+\]
+A positive semidefinite matrix occurs precisely when its rank is at most two, by factoring it as \([a,b][a,b]^T\). At rank two the two positive eigenvalues are the squared semiaxes. Any other rank-two factor differs on the right by an orthogonal matrix. Its rotation part shifts time origin. Its reflection reverses circulation. At rank one the path is a segment and the sign is immaterial. Distinct harmonics averaged over a common period add their matrices, so two tones suffice for rank three.
+
+One delayed measurement resolves the ambiguity. At every \(t\),
+\[
+ L=x(t)\times x(t+\pi/(2\omega))=a\times b,\qquad
+ \boxed{\cof Y=LL^T}.
+\]
+The first identity follows by expanding the two quadratures and the second by taking two-row minors of \([a,b]\). Once \(Y\) is known, the sign of one nonzero component suffices. This is also a consistency test on any proposed single-tone readout.
+
+\section{The fewest directions that transmit a shear}
+Let \(\mathcal T\) be the five-dimensional space of traceless symmetric real \(3\times3\) matrices with Frobenius product. An axis \(v\) of unit length gives \(Q_v=vv^T-I/3\). On input \(T\in\mathcal T\) the reading is \(v^TTv=Q_v:T\). Use the same axis for output. With \(w_i>0\), \(W=\sum_i w_i\), write
+\[
+ \mathcal F T=\sum_{i=1}^m w_i Q_i(Q_i:T),\qquad Q_i=Q_{v_i}.
+\]
+
+\textbf{Theorem 1.} If \(\mathcal F=\lambda I_{\mathcal T}\) with \(\lambda>0\), then \(m\ge6\). Equality holds precisely for equal weights on the six axes of a regular icosahedron, up to orthogonal transformations, permutation and choices of signs. The gain is \(2W/15\).
+
+\textit{Proof.} Taking the operator trace gives \(5\lambda=2W/3\). The tensor identity
+\[
+ \sum_i w_i(Q_i)_{ab}(Q_i)_{cd}
+ =\lambda\left[\tfrac12(\delta_{ac}\delta_{bd}+\delta_{ad}\delta_{bc})
+ -\tfrac13\delta_{ab}\delta_{cd}\right]
+\]
+has a second contraction. Set \(b=c\) and sum. Then
+\(\sum_i w_i Q_i^2=5\lambda I/3\). Since \(Q_i^2=Q_i/3+2I/9\), this gives \(\sum_i w_iQ_i=0\). At least six vectors are needed to span five dimensions with a dependence.
+
+At six, the column map with columns \(\sqrt{w_i}Q_i\) has kernel spanned by \(s=(\sqrt{w_i})\). Its Gram matrix must be \(\lambda(I-ss^T/W)\). The diagonal yields \(2w_i/3=\lambda(1-w_i/W)\), so \(w_i=W/6\). Off the diagonal,
+\[
+ (v_i\cdot v_j)^2-\tfrac13=-\lambda/W=-2/15 .
+\]
+Orient the last five axes toward the first. Their tips have height \(1/\sqrt5\). Normalized projections on the perpendicular plane have pairwise cosines \((\pm\sqrt5-1)/4\). These give separations \(72^\circ\) or \(144^\circ\). Fixing one projection leaves exactly four distinct positions for the others. This is a regular pentagon. Adjoining all antipodes gives the two poles and two staggered pentagons of the icosahedron. Conversely those lines give exactly the Gram matrix above, proving the claim. \(\square\)
+
+\sub{A sharp loss measurement}
+At fixed \(W\) the least gain cannot exceed \(2W/15\), since this is the mean eigenvalue. Equality forces the preceding scalar operator. For six equally weighted directions, define \(\epsilon=\|\mathcal F-4I/5\|_{\rm op}\) with unit weights. Even when no rotation of a reference solid is fitted, \(\epsilon\) is the largest absolute gain error over unit shears. This criterion compares detector arrangements directly.
+
+The equality configuration is the classical tight antipodal spherical design. The proof uses the transmit-and-receive identity alone. The six directions used to read \(Y\) in Section 1 are sufficient for inversion but need not transmit a shear without applying a matrix inverse.
+
+\section{Six links at one frequency}
+
+Put one bit on each link in order \(01,02,03,12,13,23\). Let \(n_e\) count occupation, \(X_e\) flip it, \(N_i=\sum_{e\ni i}n_e\), and \(B\) be incidence with \(+1\) at the lower endpoint and \(-1\) at the upper. Use the dimensionless generator
+\[
+ H=D+gV,\quad D=\sum_i(N_i-1)^2,\quad
+ V=\sum_{e<f}(B^TB)_{ef}X_eX_f .
+\]
+For real \(g>0\), in the odd-occupation sector there are two orthonormal triplets \(U_\pm\) with \(DU_\pm=2U_\pm,\ VU_\pm=\pm4U_\pm\). Their splitting is \(8g\). Here is an explicit certificate. Index rows by binary words \(m=\sum_{j=0}^5 n_j 2^j\) in the displayed edge order. The nonzero rows of \(\sqrt8[U_-,U_+]\) are shown below. Signs denote unit entries.
+\begin{center}\small
+\begin{tabular}{rcc@{\qquad}rcc@{\qquad}rcc}
+\toprule
+\(m\)&lower&upper&\(m\)&lower&upper&\(m\)&lower&upper\\\midrule
+1&\(\mathtt{0-+}\)&\(\mathtt{0++}\)&16&\(\mathtt{+0+}\)&\(\mathtt{+0-}\)&35&\(\mathtt{00+}\)&\(\mathtt{00-}\)\\
+2&\(\mathtt{+0-}\)&\(\mathtt{+0+}\)&19&\(\mathtt{00-}\)&\(\mathtt{00-}\)&37&\(\mathtt{0+0}\)&\(\mathtt{0+0}\)\\
+4&\(\mathtt{-+0}\)&\(\mathtt{++0}\)&22&\(\mathtt{-00}\)&\(\mathtt{+00}\)&41&\(\mathtt{0-0}\)&\(\mathtt{0-0}\)\\
+8&\(\mathtt{--0}\)&\(\mathtt{+-0}\)&26&\(\mathtt{-00}\)&\(\mathtt{+00}\)&44&\(\mathtt{0+0}\)&\(\mathtt{0-0}\)\\
+13&\(\mathtt{0+0}\)&\(\mathtt{0-0}\)&28&\(\mathtt{+00}\)&\(\mathtt{+00}\)&49&\(\mathtt{00-}\)&\(\mathtt{00+}\)\\
+14&\(\mathtt{+00}\)&\(\mathtt{+00}\)&32&\(\mathtt{0--}\)&\(\mathtt{0+-}\)&50&\(\mathtt{00+}\)&\(\mathtt{00+}\)\\\bottomrule
+\end{tabular}
+\end{center}
+Index the three axes by \(1,2,3\) with \(\epsilon_{123}=1\). For each row, \(D\) is diagonal and \(X_e X_f\) reads the row with bits \(e,f\) toggled. This verifies the assertions by multiplication, including vanishing on omitted rows. In this basis \(8(U_+^T n_{0k}U_-)_{ij}=\epsilon_{kij}\), with opposite sign on the opposite link. Thus the alternating tensor is measurable as a transition between two vibrations.
+
+Let \(t_i\), \(i=0,1,2,3\), be the rows \(+++,+--,-+-,--+\) in units of one. For unit vectors \(a,b\in\mathbb C^3\) the state \((U_-a+e^{-\im\chi}U_+b)/\sqrt2\) gives the excursion from the phase mean, with \(b^*\) denoting entrywise conjugation,
+\[
+ 8\delta N_i=\operatorname{Re}\!\left[e^{\im\chi}t_i\cdot(b^*\times a)\right].
+\]
+With \(a=\hat z\), taking \(b=\hat x\) yields a standing contrast. Choosing \(b=(\hat x\pm\im\hat y)/\sqrt2\) gives opposite rotations at the same frequency. Their oriented areas distinguish what their spectra conceal.
+
+\sub{Reading the sense of motion}
+Set \(y_i=8\delta N_i\). Since \(t^Tt=4I\), the measured displacement \(v(\chi)=t^Ty(\chi)/4\) is exactly the real part of \(e^{\im\chi}(b^*\times a)\). Write \(v=A\cos\chi+B\sin\chi\). The signed normal to its ellipse is
+\[
+ v(\chi)\times v(\chi+\pi/2)=A\times B .
+\]
+It is independent of the phase at which recording began. Exchanging the order reverses it. The two triplets give a beat phase \(\chi=8gt+\chi_0\) in units \(\hbar=1\).
+
+
+
+
+\section{The phase that gives equal gains}
+
+For each edge \(ij\) prepare \(a=(t_i+t_j)/2,\ d=(t_i-t_j)/\sqrt8\) and \(b=(a\times d+\im d)/\sqrt2\). The excursion multiplied by \(8\sqrt2\) reads the projection along each detector row of \(d\cos\chi-(a\times d)\sin\chi\). These six preparations give the axes \((0,A,\pm B)\) and cyclic permutations, where \(A=\cos(\pi/4-\chi)\), \(B=\sin(\pi/4-\chi)\).
+
+For a unit axis \(v\) let \(Q_v=vv^T-I/3\). Send a traceless symmetric signal \(T\) back through the channels that measured it. The map \(\sum_v Q_v\Tr(Q_vT)\) has two gains. Put \(u=\sin2\chi\). The Gram matrix has diagonal \(2/3\). For distinct axes its entry is \(u^2-1/3\) within a pair having the same zero coordinate, and \((1-u^2)/4-1/3\) between pairs. Diagonalizing by differences and sums gives
+\[
+ \begin{array}{lcc}
+ &\text{multiplicity}&\text{eigenvalue}\\ \hline
+ \text{within-pair differences}&3&1-u^2\\
+ \text{contrasts of pair means}&2&(1+3u^2)/2\\
+ \text{common mean}&1&0
+ \end{array}
+\]
+The five gains of \(\mathcal F\) are the first two rows, including zeroes by continuity. Thus
+\[
+ \epsilon=\tfrac32 |u^2-1/5|,\qquad
+ \sin^2(2\chi)=1/5\quad\Longleftrightarrow\quad\mathcal F=\tfrac45 I .
+\]
+At the first positive solution \(A/B=(1+\sqrt5)/2\). At zero phase the gains are \(1\) and \(1/2\). For a small timing error \(\delta\chi\) from any solution one gets \(\epsilon=(12/5)|\delta\chi|+O(\delta\chi^2)\). Every preparation uses the same splitting. The phase fixes the figure.
+
+\plot{axes}
+\note{\textbf{Figure 1.} The two shear gains first meet at \(\chi=\tfrac12\arcsin(1/\sqrt5)\). Each of the six lines through the centre joins two opposite vertices.}
+
+\section{Selection by squared intensity}
+
+For unoriented axes the first tetrahedral harmonic sensitive to interchange of two coordinate axes occurs at degree six. With normalized sphere measure its invariant plane has orthonormal basis
+\[
+ p=-\tfrac{\sqrt{104}}3\sum_{a=x,y,z}P_6(a),\quad
+ q=-\sqrt{\tfrac{15015}{32}}(x^2-y^2)(y^2-z^2)(z^2-x^2),
+\]
+with \(P_6\) the Legendre polynomial. The Laplacian of \(q\) is alternating in \(x^2,y^2,z^2\) and has degree four. It vanishes because a nonzero alternating polynomial must contain all three differences. For real coefficients project the square of \(Xp+Yq\) back into degree six. Since \(\langle pq^2\rangle=11\langle p^3\rangle=40\sqrt{26}/323\) and odd powers of \(q\) cancel, \(r=Y/X\) obeys
+\[
+ r'=\frac{22r}{1+11r^2},\qquad |r_*|=\sqrt{21/11}.
+\]
+The projected coefficients are proportional to \((X^2+11Y^2,22XY)\). For \(XY\ne0\), with \(s=\log|r|\), the update derivative is \((1-11e^{2s})/(1+11e^{2s})\), strictly inside \((-1,1)\). On the interval centered at \(\log|r_*|\) reaching the initial value it is uniformly contractive by compactness. The mean value theorem gives invariance of that interval, hence convergence. The limit matches the six-axis pattern since \(q(0,A,B)/p(0,A,B)=\pm\sqrt{21/11}\) at equal gain.
+
+
+\section{What the limiting harmonic represents}
+For \(A/B=\varphi=(1+\sqrt5)/2\), the normalized cyclic permutations of \((0,\pm\varphi,\pm1)\) have five nearest neighbours per vertex at inner product \(1/\sqrt5\). The corresponding edges bound twenty equilateral triangles. Changing the sign of \(u\) interchanges two coordinates. For an explicit harmonic check, average \(P_6(u\cdot v)\) over the six axes \(v\). The resulting tetrahedrally invariant harmonic lies in the span of \(p,q\). Indeed invariance under two sign flips makes its degree-six monomials even in all coordinates. Cyclic symmetrization gives four orbits in degree six and two in degree four, leaving two harmonic dimensions. The addition theorem gives the ratio of coefficients as \(\sum q(v)/\sum p(v)\). Thus the two nonzero finite fixed ratios above are precisely the two patterns. All integrals can be obtained from
+\[
+ \langle x^{2i}y^{2j}z^{2k}\rangle=
+ \frac{(2i-1)!!(2j-1)!!(2k-1)!!}{(2i+2j+2k+1)!!}.
+\]
+Both coordinate axes in coefficient space require separate treatment. If \(X=0\) the next output has \(Y'=0\). If \(Y=0\) it remains zero. A single excitation never fills three-dimensional space in the quadratic experiment. The solid is the arrangement across six preparations.
+
+
+\appendix
+\section{A global ambiguity}
+
+Four contacts can supply three independent directions. Commuting translations in the resulting cover can only generate abelian periods. The binary icosahedral group \(2I\) of order 120 is nonabelian. A physical space \(S^3_a/2I\) therefore needs its own global gluing rule. Internal reproduction of an icosahedral pattern does not choose the topology of the sky.
+
+\sub{Two clocks on a proposed quotient}
+Take a round spatial three-sphere of radius \(a\) represented by unit quaternions. The frame \(X_j(q)=q e_j/a\), for imaginary quaternion units \(e_j\), descends under any free finite left quotient. In its natural orientation \([X_i,X_j]=(2/a)\epsilon_{ijk}X_k\), hence \(\operatorname{curl}X_j=-2X_j/a\). For \(c=1\) and \(\theta=2t/a\),
+\[
+ E=E_0(\cos\theta\,X_1+\sin\theta\,X_2),\qquad
+ B=E_0(\sin\theta\,X_1-\cos\theta\,X_2)
+\]
+satisfy source-free Maxwell equations on the static product geometry. Both field invariants vanish. The period \(\pi a\) is shared by many quotients and the amplitude remains free.
+
+\sub{A scale-free discriminator}
+The largest real part among nonidentity elements of \(2I\) is \(\cos(\pi/5)\). The shortest return has length \(L_{\min}=\pi a/5\). To count scalar harmonics, set \(U_0=1,\ U_1=2x,\ U_{k+1}=2xU_k-U_{k-1}\). The 120 values of \(2\operatorname{Re}g\) consist of 30 zeroes and four pairs of values, \(\pm2\), \(\pm1\), \(\pm\varphi\) and \(\pm\varphi^{-1}\) with respective counts \(1,20,12,12\) per sign, where \(\varphi=(1+\sqrt5)/2\). These follow by lifting the identity, the 15 half-turns, 20 rotations of order three and 24 rotations of order five. The left multiplicity is the average of \(U_k(\operatorname{Re}g)\) over \(2I\), and the right multiplicity is \(k+1\). The first positive surviving degree is 12. With \(\lambda_k=k(k+2)/a^2\) and first positive eigenvalue \(\lambda_\star\),
+\[
+ \boxed{ L_{\min}\sqrt{\lambda_\star}=\pi\sqrt{168}/5
+ \simeq8.14394,\qquad \text{multiplicity}=13. }
+\]
+The next degrees through 30 are 20, 24 and 30. A scalar standing mode, a shortest geodesic and a circulating Maxwell field require distinct measurements.
+
+\section*{References and calculation files}
+P. Delsarte, J. M. Goethals and J. J. Seidel, \href{https://doi.org/10.1007/BF03187604}{Spherical codes and designs}, \emph{Geometriae Dedicata} 6 (1977), 363–388. For the round quotient see \arx{gr-qc/0410094}{P. Kramer, Invariant operator due to F. Klein quantizes H. Poincaré's dodecahedral 3-manifold}.
+
+In \texttt{replay}, \texttt{Origin.lean} checks the two triplets and all six transition matrices by integer arithmetic. The program \texttt{detectors.py} compares the printed rows with the Lean matrix and tests the detector signs. \texttt{ellipse.py}, \texttt{origin.py} and \texttt{quotient.py} check the readout, moments and shear spectrum, and the group average respectively. The minimality and convergence arguments are analytical.
+\end{document}

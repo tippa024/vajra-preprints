@@ -1,0 +1,7 @@
+'Preprint.Clock.pairUnique' does not depend on any axioms
+'Preprint.Clock.axesUnique' does not depend on any axioms
+'Preprint.Clock.isotropic' does not depend on any axioms
+'Preprint.Clock.fiveMissOne' does not depend on any axioms
+'Preprint.Clock.pairZero' does not depend on any axioms
+'Preprint.Clock.sumTriangle' does not depend on any axioms
+'Preprint.Clock.hessianZero' does not depend on any axioms

@@ -1,6 +1,6 @@
 # Vajra Institute · Result index
 
-All four papers are version 1, dated 14 December 2026. Section numbers refer to their own PDFs.
+Each paper is version 1. Papers 001–004 appeared on 14 December 2026 and 005–011 on 21 December 2026. Section numbers refer to their own PDFs.
 
 | Preprint | Main result | Where to start | Materials |
 | --- | --- | --- | --- |
@@ -8,10 +8,19 @@ All four papers are version 1, dated 14 December 2026. Section numbers refer to 
 | 002 · [Fast Transitions Force Slow Memory](preprints/002-memory/paper.pdf) | A lower bound on the thermal energy response of smooth profiles from a uniform fixed-band measurement. | §2 for the theorem, §4 for disorder, §5 for the instability | [Source](preprints/002-memory/paper.tex) · [Replay](preprints/002-memory/replay/) · [Cite](preprints/002-memory/cite.bib) |
 | 003 · [The Price of Reading an Invisible Current](preprints/003-current/paper.pdf) | Sharp asymptotic work–delay cost of reading the direction of a filled interval in the stated family of fermion rings. | §2 for the protocol, §5 for the constant, §6 for two bands | [Source](preprints/003-current/paper.tex) · [Replay](preprints/003-current/replay/) · [Cite](preprints/003-current/cite.bib) |
 | 004 · [When Balance Invents the Bit](preprints/004-balance/paper.pdf) | Signed-pair balance forces binary storage and quadratic response. Zero excess channel rank forces the tetrahedron. | §2 for the bit, §3 for the shape, §4 for error bounds | [Source](preprints/004-balance/paper.tex) · [Replay](preprints/004-balance/replay/) · [Cite](preprints/004-balance/cite.bib) |
+| 005 · [The Law That Fools Every Lapse Test](preprints/005-lapse/paper.pdf) | Six shift directions remove the nonlinear freedom left by a lapse comparison in the specified curvature class. | §1 for the rival action, §§4–7 for rigidity, §8 for electrodynamics | [Guide](preprints/005-lapse/) · [Source](preprints/005-lapse/paper.tex) · [Replay](preprints/005-lapse/replay/) · [Cite](preprints/005-lapse/cite.bib) |
+| 006 · [Gravity and Light in a Six-Mode Plane](preprints/006-plane/paper.pdf) | A local canonical chart for six shape coordinates and three phase–flux pairs on a complex Grassmannian. | §§5–6 for the construction and obstruction, §§8–9 for evolution | [Guide](preprints/006-plane/) · [Source](preprints/006-plane/paper.tex) · [Replay](preprints/006-plane/replay/) · [Cite](preprints/006-plane/cite.bib) |
+| 007 · [One Record per Corner](preprints/007-corner/paper.pdf) | Local reconstruction of a metric connection and a fourth-order grid estimate for smooth periodic reduced evolution. | §§2–4 for the links, §§7–8 for convergence, §§9–11 for radiation | [Guide](preprints/007-corner/) · [Source](preprints/007-corner/paper.tex) · [Replay](preprints/007-corner/replay/) · [Cite](preprints/007-corner/cite.bib) |
+| 008 · [One Angle in Three Apparatuses](preprints/008-angle/paper.pdf) | Switch protection and area inversion select 1/d. With the stated Maxwell density, flat synchronization selects d = 3 for d > 1. | §§2–3 for the switch, §5 for dimension, §§7–8 for detuning | [Guide](preprints/008-angle/) · [Source](preprints/008-angle/paper.tex) · [Replay](preprints/008-angle/replay/) · [Cite](preprints/008-angle/cite.bib) |
+| 009 · [Finding the Lunar Nodes Underground](preprints/009-nodes/paper.pdf) | A synthetic node inversion and two exact obstructions to simultaneous quarterly improvement in reduced lunar ranges. | §§1–3 for the geometry, §§4–5 for the range test | [Guide](preprints/009-nodes/) · [Source](preprints/009-nodes/paper.tex) · [Replay](preprints/009-nodes/replay/) · [Cite](preprints/009-nodes/cite.bib) |
+| 010 · [Which Figures Can a Vibration Draw?](preprints/010-figures/paper.pdf) | Sharp six-axis bound, equality configuration, phase realization and degree-six recurrence. | §2 for minimality, §§3–4 for the detector, §5 for convergence | [Guide](preprints/010-figures/) · [Source](preprints/010-figures/paper.tex) · [Replay](preprints/010-figures/replay/) · [Cite](preprints/010-figures/cite.bib) |
+| 011 · [A Click Cannot Determine a Stiffness](preprints/011-stiffness/paper.pdf) | Stiffness distinguishes equal pulse channels. A finite-chain recoil bound yields a directional test at fourth order. | §§1–2 for the readouts, §§3–4 for chain recoil, appendices for controls | [Guide](preprints/011-stiffness/) · [Source](preprints/011-stiffness/paper.tex) · [Replay](preprints/011-stiffness/replay/) · [Cite](preprints/011-stiffness/cite.bib) |
 
-## Two routes through the collection
+## Routes through the collection
 
-- **From the bit to the network.** Read 004, then 001. At zero excess the two response families complement each other. On a larger three-way network, 001 quantifies what local cancellation can no longer hide.
-- **From a measurement to a bound.** Read 002, then 003. The first uses an equilibrium spectrum to constrain a timescale. The second makes a hidden current observable at a quantified cost. The two results have different hypotheses.
+- **From a link to a network** · 004, 001 and 007. Binary counters, cancellation at junctions and transport between vertices.
+- **From a measurement to a bound** · 002, 003 and 011. Absorption, current direction and the response hidden by discrete pulses.
+- **From a clock to an evolution** · 005, 006 and 007. The density, a local canonical chart and a grid evolution have separate hypotheses.
+- **From directions to observables** · 008, 010 and 009. Calibration, shear transmission and orbital geometry.
 
 [Lean coverage](lean/README.md) · [Verification](VERIFY.md) · [History](HISTORY.md)

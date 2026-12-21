@@ -1,0 +1,2 @@
+'Preprint.Tide.coplanarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Tide.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

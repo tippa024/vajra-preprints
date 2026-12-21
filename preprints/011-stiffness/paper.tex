@@ -1,0 +1,332 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\newcommand{\tab}[2]{\par{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{5pt}\fontsize{10.6}{13.4}\selectfont\begin{tabularx}{\linewidth}{@{}#1@{}}\toprule #2\\\bottomrule\end{tabularx}\par}}
+\newcommand{\Tr}{\operatorname{tr}}\newcommand{\dd}{\mathrm d}\newcommand{\im}{\mathrm i}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2\ (\texttt{#1})}}
+\newcommand{\cof}{\operatorname{cof}}\newcommand{\sm}{\operatorname{Sym}}
+\newcommand{\sg}{\mathcal S}\newcommand{\HH}{\mathcal H}\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}\newcommand{\K}{\mathcal K}\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathbb R}\newcommand{\CP}{\mathbb C}\newcommand{\UU}{\mathcal U}
+\newcommand{\lie}{\mathcal L}\newcommand{\M}{\mathcal M}\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\epsilon}
+
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Ein}{\mathsf G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\so}{\boldsymbol\sigma}
+\newcommand{\dg}{\mathfrak g}
+\newcommand{\nf}{\mathsf n}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+\newcommand{\plot}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{011}
+\newcommand{\articletitle}{A Click Cannot Determine a Stiffness}
+\hypersetup{pdftitle={A Click Cannot Determine a Stiffness},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom\frenchspacing
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 21 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large Identification by continuous response and recoil\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+A qubit channel is unchanged by adding a complete turn to either of two pulses. The curvature of a rotating-frame energy resolves the turn. Two other measurements admit similar ambiguities. A ring with thirteen allowed charge configurations gives an arrival probability difference of 2.03137 percentage points between preparations with identical flux populations. For a mobile chain of arbitrary finite length we calculate the quadratic and quartic energy coefficients. For three or more particles internal relaxation makes the quartic coefficient more negative. A six-direction realization and a charged cubic lattice with matched rest energy and inertial mass have opposite signs of diagonal recoil.
+\end{abstract}
+
+\section{An invisible turn}
+Increase one integrated coupling \(g_bD\) by \(2\pi\hbar\). Every experiment on the endpoint channel gives the same distribution, including experiments with an entangled reference. With repeated turns the ratio of the two stiffnesses becomes arbitrarily large.
+
+Let \(b=0,1\) label the qubit basis. Attach a flag prepared in state zero. On the ordered pair \((|b,0\rangle,|1-b,1\rangle)\) take the Hamiltonian \(\Delta_b Y/2\), where \(X,Y,Z\) denote Pauli matrices. In time \(\tau>0\) the pair rotates through the amplitude angle \(\theta_b=\tau\Delta_b/(2\hbar)=g_b D/\hbar>0\), fixing the convention for gain \(g_b\) and scale \(D\). Tracing out the flag gives a real two-angle channel [1] with Kraus operators
+\[
+ A=\begin{pmatrix}\cos\theta_0&0\\0&\cos\theta_1\end{pmatrix},
+\quad B=\begin{pmatrix}0&\sin\theta_1\\\sin\theta_0&0\end{pmatrix},\qquad
+ \theta_b=g_bD/\hbar .
+\]
+Indeed \(A^\dagger A+B^\dagger B=I\). Put \(p_b=\sin^2\theta_b\). The population matrix has eigenvalues \(1,\rho=1-p_0-p_1\). For the normalized Choi state, partial transpose gives two blocks. Twice these blocks have diagonals \((1-p_0,1-p_1)\) and \((p_0,p_1)\), with respective off-diagonals \(\sin\theta_0\sin\theta_1\) and \(\cos\theta_0\cos\theta_1\). Their determinants are \(\rho,-\rho\) and traces \(1+\rho,1-\rho\). Thus the four eigenvalues after restoring normalization are \(1/2,1/2,\rho/2,-\rho/2\). The negativity [2] is \(|\rho|/2\).
+
+\sub{A measurement resolving the turn}
+In a second run rotate each Hamiltonian by conjugation with \(e^{-\im\omega t X/2}\). The co-rotating generator is \((\Delta_bY-\hbar\omega X)/2\). Define stiffness by the negative curvature of its lower energy at rest. Then
+\[
+ R_b=-\left.\frac{\dd^2}{\dd\omega^2}
+ \left[-\tfrac12\sqrt{\Delta_b^2+\hbar^2\omega^2}\right]\right|_0
+ =\frac{\hbar^2}{2\Delta_b},\qquad
+ p_b=\sin^2\!\left(\frac{\hbar\tau}{4R_b}\right).
+\]
+For any nonnegative integer \(n\), \(g_b\mapsto g_b+2\pi n\hbar/D\) leaves both Kraus matrices fixed. The stiffness is multiplied by \(\theta_b/(\theta_b+2\pi n)\). On the restricted branch \(0<\theta_b\le\pi/2\), a switch probability alone identifies \(R_b\). The ambiguity concerns the allowed implementations.
+
+\section{Phase information in a moving source}
+Suppose the dynamics are known but only flux populations are recorded. Let \(T\) be the forward shift on six sites with unit-modulus edge weights of total phase \(\Phi\). In any polynomial in \(L=(T+T^\dagger)/4\), walks from site zero to site three have signed displacement \(3+6w\). In a uniform gauge each reflected pair contributes a factor \(2\cos[(w+1/2)\Phi]\). At \(\Phi=\pi\) the arrival amplitude vanishes at every polynomial degree.
+
+\sub{A finite dynamical flux}
+Now let \(E_j\in\{-1,0,1\}\) on the edge \(j\to j+1\). A positive particle at \(x\) and a fixed negative charge at zero require \(E_j-E_{j-1}=\delta_{jx}-\delta_{j0}\). At zero there are three uniform fluxes. Elsewhere the arc from zero to \(x\) has flux one lower than its complement, giving two choices at each of five sites. A forward hop lowers the traversed flux. These hops unwrap the states into a path of thirteen vertices. Index this path from uniform \(+1\) to uniform \(-1\) or in reverse. We use the latter convention.
+
+Choose a tridiagonal \(L\) with \(L_{j,j+1}=L_{j+1,j}=\sqrt2/5\) and diagonal \(3/5\) at \(j=0,6,12\), \(2/5\) elsewhere. The positive vector \(v_j=2^{-|j-6|/2}\) satisfies \(Lv=v\). Conjugation by its diagonal matrix gives a stochastic matrix, hence \(\|L\|=1\) by symmetry. The weights in \(L\) specify the experiment. Gauss balance fixes only the allowed states.
+
+\sub{A unitary implementation}
+Put \(D_L=(I-L^2)^{1/2}\) and let \(P\) select the first of three registers. For a real angle \(\epsilon\) set \(c=\cos\epsilon,\ s=\sin\epsilon\) and
+\[
+ S=\begin{pmatrix}L&D_L\\ D_L&-L\end{pmatrix},\quad
+ U=\frac{I+\im\sqrt8\,S}{3},\quad
+ W=(I\oplus(-U))
+ \begin{pmatrix}cI&-\im sI&0\\-\im sI&cI&0\\0&0&I\end{pmatrix}.
+\]
+Since \(S^2=I\), \(W\) is unitary. The retained amplitude \(PW^nP^\dagger=f_n(L)\) has a scalar recurrence. On an eigenvalue \(l\) of \(L\), let \(u=(1+\im\sqrt8\,l)/3\). The three-dimensional block has trace \(t=c-cu-\bar u\) and determinant one. Cayley--Hamilton gives
+\[
+ f_0=1,\quad f_1=c,\quad f_2=c^2+s^2u,\qquad
+ f_n=tf_{n-1}-\bar t f_{n-2}+f_{n-3}.
+\]
+Let \(C\) be the retained amplitude from columns \(0,6\) to rows \(3,9\) at tick 384 and angle \(\epsilon=0.25\). For input \((|-1\rangle+e^{\im\chi}|0\rangle)/\sqrt2\) and \(H=C^\dagger C\) indexed from one, summing over final flux gives
+\[
+ \begin{aligned}
+ P(\chi)&=\tfrac12\Tr H+\operatorname{Re}(e^{\im\chi}H_{12})\\
+ &=0.30148647+0.21044292\cos\chi+0.01015684\sin\chi .
+ \end{aligned}
+\]
+Here the two input kets label uniform fluxes, each with the particle at zero. \(P(\chi)\) is the joint probability of retention and arrival, with no division by retention probability. Direct matrix powering and the recurrence agree to \(10^{-11}\) in norm. With the stated basis phase,
+\[
+ P(\pi/2)-P(-\pi/2)=-2\operatorname{Im}H_{12}=0.02031367 .
+\]
+The cosine term is invisible in this comparison. Dephasing the initial flux in this basis preserves both populations and eliminates both harmonics. Rephasing the two basis vectors also changes the convention for \(\chi\). The sign refers to a calibrated preparation.
+
+\section{The recoil of an ordered chain}
+We next keep the quadratic energy response and ask which feature of motion can still distinguish two devices. Let \(k\ge1\) ordered particles have \(k-1\) binary gaps. A forward move of particle \(j\) adds one to the gap on its left and subtracts one on its right, omitting absent gaps. A move is allowed if the result is a bit string. The reverse move undoes it.
+
+For a lattice step \(a\) and momentum \(p\), set \(Q=ap/\hbar\). With positive rates \(r_j\) in energy units and \(\sum_j w_j=1\), define
+\[
+ (L(Q)\phi)(b)=\sum_{j,\sigma\ {\rm allowed}}r_j
+ [\phi(b)-e^{\im\sigma w_jQ}\phi(b+\sigma\delta_j)] ,
+\]
+where \(\sigma=\pm1\), and \(\delta_j\) is the forward increment. Two weight choices differ by conjugation by a diagonal phase linear in the bits. Indeed the map \(u\mapsto(u\cdot\delta_j)_j\) spans the zero-sum hyperplane by successive differences. A translation of the whole chain carries phase \(e^{\im Q}\).
+
+\sub{Proposition 1}
+Let \(d_j\) count the gaps incident on \(j\), and put
+\[
+ A=\sum_j 2^{d_j}/r_j,\qquad w_j=\frac{2^{d_j}}{A r_j}.
+\]
+For the band \(\lambda\) through zero, with normalized constant vector \(\psi\) at \(Q=0\), write \(F=L''(0)\psi\) and \(G=L(0)^+\) for the pseudoinverse. Then
+\[
+ \boxed{\quad \lambda(Q)=\frac{Q^2}{A}-\frac{\chi_k Q^4}{12 A}+O(Q^6),
+ \qquad \chi_k=\sum_j w_j^3+3 A\langle F,GF\rangle\ \ge\ k^{-2}.\quad}
+\]
+For \(k\ge3\) the relaxation term is strictly positive.
+
+\sub{Proof}
+At zero twist the graph is connected. A leftmost one can be shifted to the left boundary and removed. Thus zero is simple and the band is analytic near zero. Complex conjugation makes it even. For an interior hop, the forward indicator minus the reverse indicator is the right bit minus the left bit. At the ends the differences are twice the first bit minus one and one minus twice the last bit. Multiplication by \(2^{d_j}\) makes their sum vanish pointwise. Thus \(L'(0)\psi=0\). For \(k=1\) the two self-translations cancel directly.
+
+Under the uniform law the fraction of states admitting a given signed move is \(2^{-d_j}\). Therefore
+\[
+ \tfrac12\langle\psi,L''(0)\psi\rangle=1/A,\qquad
+ \tfrac1{24}\langle\psi,L^{(4)}(0)\psi\rangle=-\frac{\sum_jw_j^3}{12A}.
+\]
+Normalize the eigenvector to overlap one with \(\psi\). Its first correction is \(-Q^2GF/2\). Projecting the fourth-order equation on \(\psi\) adds \(-\langle F,GF\rangle/4\). Jensen's inequality supplies the bound. For \(k\ge3\) each interior hop contributes positively to \(F\) where the adjacent bits differ, and zero on the all-zero string. The endpoint contribution is constant. Thus \(F\) has nonzero projection off \(\psi\). \(\square\)
+
+\sub{A mass calibration}
+The inertial mass is \(M=\hbar^2 A/(2a^2)\). For rest mass \(m_0\) per particle and binding energy \(B\) per tie, prescribe \(\mu_j=m_0-Bd_j/(2c_{\rm light}^2)>0\). The local choice \(r_j=2^{d_j}\hbar^2/(2a^2\mu_j)\) gives \(M=\sum\mu_j=km_0-(k-1)B/c_{\rm light}^2\) at every length. This is a calibration of rates to a prescribed rest energy. Removing \(2^{d_j}\) multiplies the contribution of each interior particle by four.
+
+
+For contrast, prescribe an XXZ-type droplet dispersion [4] as in \texttt{recoil.py}, with \(t,\gamma>0\),
+\[
+ E_k(Q)-E_k(0)=2t\,\frac{\sinh\gamma}{\sinh(k\gamma)}(1-\cos Q).
+\]
+Its curvature relative to \(1/k\) of the single-particle value is \(k\sinh\gamma/\sinh(k\gamma)\), exponentially small at fixed binding. The binary gap constraint and rates change the Hamiltonian. Changing the distribution of the twist alone cannot change this ratio.
+
+\section{Equal masses with opposite directional errors}
+Specify a three-dimensional realization by six independent copies of the gap variables. The copies share one translation coordinate. Use the sum of the six commuting operators
+\[
+ H_{\rm g}(p)=\tfrac12\sum_e L_e(a\,d_e\cdot p/\hbar),\qquad
+ d_e=(e_i\pm e_j)/\sqrt2,\quad i<j .
+\]
+For an explicit lattice take translations generated by the \(a\,d_e\) and place the full twist in each copy on particle one. The preceding diagonal changes of basis distribute it internally. Each \(L_e\) acts on its own tensor factor. This choice of realization is essential. A single chain with direction-changing internal states can have cross terms.
+Since \(\sum_e d_e d_e^T=2I\), the lowest band near the origin has isotropic mass \(M\) and expansion
+\[
+ E_{\rm g}(p)=\frac{|p|^2}{2M}
+ -\frac{a^2\chi_k}{48 M\hbar^2}\sum_e(d_e\cdot p)^4+O(|p|^6).
+\]
+For a unit vector \(n\), the sum of fourth powers is \((3-\sum n_i^4)/2\). It is one on an axis and \(4/3\) on the body diagonal. For one particle \(\chi_1=1\). For two with equal rates \(\chi_2=1/4\).
+
+\sub{A competing dispersion}
+Use dimensionless units \(a=\hbar=1\). For Hermitian, mutually anticommuting \(\alpha_1,\alpha_2,\alpha_3,\beta\) squaring to identity, take \(m>0\) and
+\[
+ H_{\rm c}(p)=\tfrac13\sum_i\alpha_i\sin p_i+\beta(m+r^2/4),\qquad
+ r=\tfrac13\sum_i(1-\cos p_i).
+\]
+A charged realization is given in Appendix B. The positive band attains \(m\) only at the origin modulo periods. Squaring gives
+\[
+ E_{\rm c}^2=m^2+\tfrac19|p|^2+\tfrac{m}{72}|p|^4
+ -\tfrac1{27}\sum_i p_i^4+O(|p|^6).
+\]
+Choose \(M=9m\), and add \(m\) to the gap band to match the rest energy. With axes aligned, let \(\Delta E\) denote the diagonal energy minus the axial energy at equal momentum norm. Then
+\[
+ \boxed{\quad\Delta E_{\rm g}=-\frac{\chi_k |p|^4}{144M}+O(|p|^6),
+ \qquad\Delta E_{\rm c}=\frac{|p|^4}{81m}+O(|p|^6).\quad}
+\]
+A direction-independent quartic counterterm leaves both signs intact. This test discriminates the two finite regulators at fixed scale. It does not single out a unique microscopic model.
+\appendix
+\section{Repeated discrimination}
+A receiver can return to the same occupation statistics and answer a new challenge differently. The following experiment tests that capacity. Its inherited pulse times and fresh targets are supplied.
+
+Use \(H_b=xX+bZ\) with a fair hidden bit \(b=0,1\) and Pauli matrices \(X,Y,Z\). For \(m=2\) choose \(8<d<8.5\) solving \(\tan(\pi d)/d=\tan(m\pi/d)\). Set
+\[
+ x=(d^2-1)^{-1/2},\quad w=m\pi/\sqrt{1+x^2},\quad
+ u=e^{-\im xwX/2}|0\rangle,\quad v=u^* .
+\]
+The preparations give the same readings against every real symmetric observable. Their expectations of \(-Y\) are \(\pm s\), \(s=\sin(xw)=0.676323422\). After evolution for \(w+\pi/x\), optimal equal-prior discrimination of the two possible outputs succeeds with probability \(1/2+D\) on \(u\) and \(1/2\) on \(v\), where \(D=s\cos(xw)|\sin(\pi d)|\sqrt{1-d^{-2}}=0.490640019\).
+
+
+To see this, set \(q=xw\), \(p=\pi d\) and \(U_b=e^{-\im(w+\pi/x)H_b}\). The root exists by continuity on the open interval and the opposite endpoint limits, with \(d\simeq8.45924\). Up to phase,
+\[
+ U_0^\dagger U_1=e^{\im qX}\bigl[\cos p\,I-\im\sin p\,(X+Z/x)/d\bigr].
+\]
+This cancels the \(X\) coefficient. The Pauli vector lies along the axis \((0,\sin q,\cos q)\) of \(v\), with magnitude \(|\sin p|\sqrt{1-d^{-2}}\). The Bloch vector of \(u\) reverses the middle component. The two-state advantage on a pure input \(h\) is \(\tfrac12\sqrt{1-|\langle h,U_0^\dagger U_1h\rangle|^2}\), by diagonalizing the difference of its two output projectors. This gives both values. The measurement optimized for \(u\) also scores \(1/2\) on \(v\).
+
+\sub{A third continuation changes the answer}
+Measure the writer. Use its positive and negative \(-Y\) alternatives to control \(e^{-\im wH_0}\) and \(e^{-\im wH_1}\) on a fresh \(v\). They write \(u\) and \(v\) respectively. Remove the writer. Along one line the score gap falls as \(Ds^n\). Three descendants share the writer's sign and are independent only conditional on that sign.
+
+At each leaf give a fresh challenge. After scoring, vote positive with probability \(1/(1+D)\) on success and zero on failure. The signed mean on \(u\) is \(t_0=D/(1+D)\), reversed on \(v\). A majority of three signs has mean \((3t-t^3)/2\) under conditional independence. Thus
+\[
+ t_{n+1}=s(3t_n-t_n^3)/2,\qquad
+ D t_\infty=D\sqrt{3-2/s}=0.101546.
+\]
+The map is increasing on \([0,1]\) and crosses the identity from above at the positive fixed point since \(s>2/3\). Iteration from \(t_0\) therefore converges to it. Preparing \(u\) or \(v\) according to the final sign gives the stated limiting score gap. The tree, scoring and reset costs remain part of the experiment.
+
+
+\section{A finite velocity algebra}
+Use an eight-dimensional space \(D\oplus T_+\oplus T_-\) with dimensions \(2,3,3\), transforming as spin one half, one and one. Write \(\sigma_i,\tau_i\) for independent Pauli matrices.
+Write \(E_{ij}\) for matrix units. In the triplet basis \(J=\tau_z\otimes I_3\), with \(J=0\) on \(D\). Define, for cyclic \(i,j,k\),
+\[
+ K_i=\tfrac12[\tau_z\otimes(E_{jk}+E_{kj})
+       +\im\tau_x\otimes(E_{jk}-E_{kj})].
+\]
+The forward block \((\tau_z+\im\tau_x)/2\) squares to zero. Thus \(K_iK_j=0\) for \(i\ne j\), and the three \(K_i^2\) partition the triplets. Act on changes from \(D\) to these triplets. Identify the dual doublet with a doublet using the invariant alternating form of \(SU(2)\). The spin-one-half inclusion, by covariance of the Pauli matrices, is \(G\chi=(\sigma_i\chi)_i/\sqrt3\). Put \(\mathcal G=I_2\otimes G\). Pauli multiplication gives
+\[
+ \mathcal G^\dagger(K_i\otimes I_2)\mathcal G=-\alpha_i/3,\quad
+ \alpha_i=\tau_x\otimes\sigma_i,\qquad
+ \mathcal G^\dagger(J\otimes I_2)\mathcal G=\beta=\tau_z\otimes I_2 .
+\]
+With the intermediate projection \(\mathcal G\mathcal G^\dagger\), the compressed product for distinct axes is \(\alpha_i\alpha_j/9\). Reversing the order reverses its sign. Indeed \(\{\alpha_i,\alpha_j\}=2\delta_{ij}I,\ \{\alpha_i,\beta\}=0\). The chirality operator is \(-\im\alpha_1\alpha_2\alpha_3=\tau_x\otimes I_2\). Definite chirality superposes the two frequency signs.
+
+\sub{One freely moving direction fixes the relative charge}
+A scalar under internal rotations commuting with \(J\) assigns weights \(c_0,c_+,c_-\) to the three spaces. On the two embedded doublets it acts by a scalar plus \((c_+-c_-)\beta/2\). Commutation with transport in a single direction requires \((c_+-c_-)\beta\alpha_i=0\). Invertibility of \(\beta\alpha_i\) forces \(c_+=c_-\). The constant case gives zero transition charges. Otherwise subtract \(c_0\) and normalize the triplet value to one. Then
+\[
+ \boxed{\quad Q=J^2,\qquad q(a\longrightarrow b)=Q_b-Q_a .\quad}
+\]
+Among all 64 changes, 40 are neutral and 12 have each electric sign. A flip of the frequency sign can leave electric charge unchanged. Reversing a charged transition reverses its charge.
+
+
+\sub{Selection of the doublets}
+Take a nonzero invariant sector of \((T_+\oplus T_-)\otimes D^*\) with both internal rotations and \(J\) preserved. Compress \(K_i\otimes I_2\) to velocities \(V_i\) there. Require a positive gap \(m\), no terms linear in \(k\) in the squared eigenvalues of \(m\beta+\sum k_iV_i\), and nonsingular axial velocities. The linear perturbation of the square along axis \(i\) is \(m\{\beta,V_i\}\), Hermitian with zero spectrum. Hence \(\{\beta,V_i\}=0\), so the two signs of \(\beta\) have equal dimension. Each \(K_i\otimes I_2\) has rank four. Each full sign space decomposes as \(1\otimes\tfrac12=\tfrac12\oplus\tfrac32\) in spin labels. Equal dimensions and the rank bound permit at most two components per sign. Only the two doublets fit. The construction fixes neither a mass nor a species.
+
+\sub{A dynamical link field}
+In a finite quantum link model [3], retain three electric readings per oriented link \(E=-1,0,1\). Let \(U_e\) lower flux by one, stopping at the bottom. Then \([E,U_e]=-U_e\). Use a shift \(T_i\) carrying this transfer, \(C_i=(T_i+T_i^\dagger)/2,\ S_i=(T_i-T_i^\dagger)/(2\im)\), and \(R=I-\sum_i C_i/3\). One Hermitian coupled generator is
+\[
+ H=\tfrac13\sum_i\alpha_i S_i+\beta(m+R^2/4)
+     +a\sum_e E_e^2+b\sum_\square(2I-U_\square-U_\square^\dagger).
+\]
+Here \(U_\square\) is the ordered product, using the adjoint against orientation. The electric cost uses \(2I-U_e^\dagger U_e-U_e U_e^\dagger=E_e^2\). The second cost sums over elementary squares. Each positive hop changes particle number and outgoing flux together. Thus \(G_x=(\operatorname{div} E)_x-n_x+\delta_{x0}\) commutes with \(H\) for one positive carrier and a fixed negative source at the origin. Freezing links to scalar unit amplitudes with \(T_i=e^{\im p_i}\) and dropping field costs gives the dispersion of Section 4.
+
+On a single open twelve-link cube, 429 allowed position-flux configurations give 1,716 amplitudes with spin. Start at the source corner with zero flux and the first basis spinor, orient edges toward increasing coordinates, and evolve by \(e^{-\im tH}\). For \(m=.2,\ a=.1\) at time six, raising \(b\) from zero to .1 changed the probability of being away from the origin from .542813 to .480122. The plaquette coupling therefore changes the particle marginal.
+\section{Where fractional charge can enter}
+A full spatial rotation on the original eight amplitudes acts as \(-e^{\im\pi Q}\). On transitions the common minus cancels. Consequently \((-1)^{2s}=(-1)^q\) holds for every local irreducible change and every finite tensor product of them. In units of the primitive charge the original algebra excludes a neutral spinor, an odd-charge vector and any fractional charge.
+
+\sub{A conditional route to three colours}
+Introduce an independent internal target consisting of one lepton line and \(N>1\) colours. Give two source rows readings \(B=0,1\). Require three binary projectors \(R_i\) to annihilate the lepton line and to have a colour-blind mean \(xP_C\), where \(P_C\) projects onto colour. A transition reads the target mean minus its source. The two lepton charges are \(0,-1\) and the two colour charges \(x,x-1\).
+
+Assume left-handed weak doublets, right-handed singlets and \(q=T_3+Y\). Vanishing of the mixed weak and hypercharge anomaly gives
+\[
+ N(x-\tfrac12)-\tfrac12=0,\qquad
+ x=\frac{N+1}{2N},\qquad \sum_i\operatorname{rank}R_i=\tfrac32(N+1).
+\]
+Integrality makes \(N\) odd. The average of the three pairwise rank sums is \(N+1\). Some pair has rank sum greater than \(N\), so its images intersect nontrivially. On its common unit vector the total response is at least two, so \(3x\ge2\). Hence \(N\le3\), leaving \(N=3,\ x=2/3\).
+
+\sub{Realization and a control}
+Let each pulse omit a different colour. In a full cycle each colour responds twice and the source of reading one three times. In electron units the resulting charges are \(0,-1,2/3,-1/3\). Five pulses accepting three consecutive labels cyclically on five colours instead give \(x=3/5\), also anomaly-compatible.
+
+
+\sub{Colour singlets}
+Place three anticommuting constituents in one orbital with three colours, two flavours and two spin states. There are \(\binom{12}{3}=220\) states. The antisymmetric colour singlet leaves the symmetric cube of four spin-flavour labels, of dimension \(\binom63=20\). It splits into four states with spin and isospin \(1/2\) and sixteen with both \(3/2\).
+
+The spin and isospin decomposition follows by lowering the unique state of maximal spin and isospin. The symmetric subspace left over has four weights \((\pm1/2,\pm1/2)\), each once.
+For \(uud\), the identical up pair has spin one. In the slot with the down flavour last, the proton's spin-up candidate is
+\[
+ \sqrt{2/3}\,|\uparrow\uparrow\downarrow\rangle-
+ \frac{|\uparrow\downarrow\uparrow\rangle+|\downarrow\uparrow\uparrow\rangle}{\sqrt6}.
+\]
+Symmetrize over flavour positions. The up and down polarizations are \(4/3,-1/3\), reversed for the neutron. The charges are \(+1,0\). This reuses the same coupling of spin one with a doublet that selected the moving spinor.
+
+\sub{A joint prediction that fails}
+Add the constituent masses and take only their one-body magnetic moments \(q_i/(2m_i)\). For \(z=m_d/m_u\) this gives
+\[
+ \frac{m_n}{m_p}=\frac{1+2z}{2+z},
+ \qquad \frac{\mu_p}{\mu_n}=-\frac{8z+1}{2z+4}.
+\]
+The \href{https://physics.nist.gov/cuu/pdf/all.pdf}{CODATA 2022} mass ratio \(1.00137842\) requires \(z>1\), forcing the moment ratio below \(-1.5\). The tabulated ratio [5] is approximately \(-1.459898\). The incompatibility follows directly from \(\mu_p/\mu_n+3/2=-5(z-1)/(2z+4)\).
+
+\section{A mass threshold on a prescribed slice}
+Use \(G_N=c=4\pi\epsilon_0=1\) and zero cosmological constant. Let a smooth compactly supported coordinate rest density \(\rho\ge0\) have integral one, charge density \(q\rho\), and zero momentum and magnetic field. With \(-\Delta H=4\pi\rho,\ H_\infty=0\), prescribe electric flux density \(-q\nabla H\). On a time-symmetric slice \(h_{ij}=u^4\delta_{ij}\) the constraint is
+\[
+ -\Delta u=\frac{2\pi\rho}{u}+\frac{q^2|\nabla H|^2}{4u^3},
+ \qquad u=1+\frac{M}{2r}+O(r^{-2}).
+\]
+At \(|q|=1\), \(b=\sqrt{1+H}\) solves it exactly and has mass one. Subtract from any regular positive solution. With \(D=|\nabla H|^2\),
+\[
+ (-\Delta+V)(u-b)=\frac{(q^2-1)D}{4u^3},\quad
+ V=\frac{2\pi\rho}{ub}+\frac{D(u^2+ub+b^2)}{4u^3b^3}.
+\]
+Solve \((-\Delta+V)z_R=0\) on balls with boundary value one. The maximum principle gives \(0<z_R\le1\) and monotone decrease with radius. Also \(1-z_R\le(-\Delta)^{-1}V=O(1/r)\) by comparison with the Newton potential, since \(V=O(r^{-4})\). Interior elliptic estimates and the strong maximum principle give a positive limit \(z\) tending to one. Rescaling exterior annuli gives \(\nabla z=O(r^{-2})\), and likewise for \(u-b\). Multiply the difference equation by \(z\), subtract its adjoint pairing and use the surface flux \(2\pi(M-1)\). Thus
+\[
+ \boxed{\qquad M-1=\frac{q^2-1}{8\pi}\int\frac{z|\nabla H|^2}{u^3}\,\dd^3x .\qquad}
+\]
+The sign is independent of shape for these matched profiles. This comparison assumes a regular solution on all of Euclidean three-space with the stated asymptotics.
+
+\section{A test of permanent area energy}
+
+Independent channels with even direction measure \(P\) give a count proportional to \(\int|u\cdot n|\,\dd P(n)\). For six equiprobable face diagonals this equals \(\sqrt2/3\) on an axis and \(1/2\) on a face diagonal. This count is anisotropic. A constant count, by spherical harmonic projection, forces the second and fourth angular harmonics to vanish because the corresponding Legendre integrals against \(|x|\) are \(1/4,-1/24\).
+
+If frozen interfaces of constant tension sample a measure with constant count, a simple shear \(\gamma\) scales an area element by \(\sqrt{1-2\gamma n_x n_y+\gamma^2n_x^2}\). The moments \(\langle n_x^2\rangle=1/3\) and \(\langle n_x^2n_y^2\rangle=1/15\) then fix the coefficient of \(\gamma^2/2\). Thus the shear modulus satisfies \(\mu/\epsilon=1/3-1/15=4/15\). Fixed comoving patches have energy proportional to the square of the scale factor. Energy conservation gives \(p=-2\epsilon/3\), unlike radiation's \(+\epsilon/3\).
+
+\sub{A cosmological rejection}
+For a closed expanding Friedmann branch put \(r=1+z,\ g=H^2/(H_0^2r)\). Here \(g=\Omega_{\rm area}+\Omega_m r^2+\Omega_r r^3+\Omega_\Lambda/r+\Omega_k r\). Closed spatial geometry gives \(D_M\le\int_0^z H^{-1}\dd z\) in light-speed units. Permanent area energy with nonnegative matter, radiation and vacuum gives convex \(g\). If \(g(r_b)=0\) for \(r_b>r\), convexity implies \(g^\prime(v)\le-g(v)/(r_b-v)<0\) for \(1\le v\le r\). With \(D_H=1/H\),
+\[
+ \frac{D_M}{D_H}\le\int_1^r\sqrt{r/v}\,\dd v=2(r-\sqrt r).
+\]
+At \(z=2.33\) the ceiling is \(3.0103\). With a common acoustic ruler, DESI's central ratio \(38.99/8.632=4.5169\) contradicts this simple bounce. The observed distance pair in ruler units is \(38.99\pm0.53,\ 8.632\pm0.101\) with correlation \(-0.431\) [6]. This control assumes a separate expansion law, independent of the finite models.
+
+
+\section*{References and calculations}
+\small\raggedright
+[1] M. M. Wolf and D. Pérez-García, \arx{quant-ph/0607070}{Quantum capacities of channels with small environment}.
+
+[2] G. Vidal and R. F. Werner, \arx{quant-ph/0102117}{A computable measure of entanglement}. We use negativity normalized as half the excess trace norm.
+
+[3] S. Chandrasekharan and U.-J. Wiese, \arx{hep-lat/9609042}{Quantum link models}. Appendix B specifies the finite-link normalization.
+
+[4] B. Nachtergaele and S. Starr, \arx{math-ph/0009002}{Droplet states in the XXZ Heisenberg chain}. The binary gaps in Section 3 impose a separate finite constraint.
+
+[5] NIST, \href{https://physics.nist.gov/cuu/pdf/all.pdf}{2022 CODATA recommended values}, mass and magnetic moment ratios.
+
+[6] DESI Collaboration, \arx{2503.14739}{DESI DR2 Results I}, Eq.~(14).
+
+Run the Python files in \texttt{replay} individually with NumPy, SciPy and SymPy. The direct unitary check, channel spectrum and tree iteration are in \texttt{ring.py}. The gap expansion is tested in \texttt{mobile.py}. The coupled cube is in \texttt{cube.py}. The remaining scripts give auxiliary comparisons. \texttt{Spin.lean} and \texttt{Matter.lean} check finite identities under their stated hypotheses. The analytic band expansion and continuum arguments are proved above.
+\end{document}

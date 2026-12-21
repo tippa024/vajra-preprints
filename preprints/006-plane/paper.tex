@@ -1,0 +1,318 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\newcommand{\tab}[2]{\par{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{5pt}\fontsize{10.6}{13.4}\selectfont\begin{tabularx}{\linewidth}{@{}#1@{}}\toprule #2\\\bottomrule\end{tabularx}\par}}
+\newcommand{\Tr}{\operatorname{tr}}\newcommand{\dd}{\mathrm d}\newcommand{\im}{\mathrm i}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2\ (\texttt{#1})}}
+\newcommand{\cof}{\operatorname{cof}}\newcommand{\sm}{\operatorname{Sym}}
+\newcommand{\sg}{\mathcal S}\newcommand{\HH}{\mathcal H}\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}\newcommand{\K}{\mathcal K}\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathbb R}\newcommand{\CP}{\mathbb C}\newcommand{\UU}{\mathcal U}
+\newcommand{\lie}{\mathcal L}\newcommand{\M}{\mathcal M}\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\epsilon}
+
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Ein}{\mathsf G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\so}{\boldsymbol\sigma}
+\newcommand{\dg}{\mathfrak g}
+\newcommand{\nf}{\mathsf n}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+\newcommand{\plot}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{006}
+\newcommand{\articletitle}{Gravity and Light in a Six-Mode Plane}
+\hypersetup{pdftitle={Gravity and Light in a Six-Mode Plane},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom\frenchspacing
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 21 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large Canonical coordinates on a Grassmannian\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+A compression of a three-plane in \(\mathbb C^6\) gives six candidate metric entries. Fix three phases and three fluxes. The reduced Poisson brackets vanish at a symmetric plane. One of them grows as \(5t^2/2+O(t^3)\) along an explicit curve. We evaluate the same compression at a momentum midpoint. The resulting six functions commute on an open set, retain the phase and flux pairs and have central Jacobian determinant \(-\sqrt2/8\). A homogeneous Einstein--Maxwell flow gives a reversible test of the chart.
+\end{abstract}
+
+\section{The symplectic form}
+Let \(\sg=2P-I\) for a rank-three orthogonal projector \(P\) on \(\mathbb C^6\). The orbit \(U(6)/(U(3)\times U(3))\) has real dimension 18. We require canonical coordinates in which three specified matrix phases remain angles and six other positions determine a positive spatial metric. The construction is local and precedes imposing field constraints.
+
+Use the open set where the upper three rows of an orthonormal frame for the plane are invertible. Right multiplication by a unitary makes that block positive by polar decomposition. With \(I-Z^\dagger Z>0\), write
+\[
+ V=\binom{\sqrt{I-Z^\dagger Z}}{Z},\qquad
+ Z=(q+\im p)/2,\qquad \sg=2VV^\dagger-I_6 .
+\]
+The real matrices \(q,p\) have nine entries each. With twice the occupied phase, cyclicity of trace gives exactly
+\[
+ 2\im\Tr(V^\dagger\dd V)=\im\Tr(Z^\dagger\dd Z-\dd Z^\dagger Z)
+  =\tfrac12(p:\dd q-q:\dd p).
+\]
+The trace of the square-root block times its differential is \(-\dd\Tr(Z^\dagger Z)/2\). Up to an exact differential the one-form is \(p:\dd q\), where \(A:B=\Tr(A^TB)\). For a frame with columns \(v_j\), differentiation of \((v_1\wedge v_2\wedge v_3)^{\otimes 2}\) gives the coefficient two. This fixes the symplectic scale. The phase experiment below uses one determinant copy. We use \(\omega=-\dd(p:\dd q)\). On Hermitian matrices with trace pairing this gives
+\[
+ \{f,g\}=-\im\Tr(\sg[\nabla f,\nabla g]).
+\]
+Indeed for Hermitian \(H\) the left action \(\dot V=-\im HV\) preserves the one-form on frames and pairs with it to give \(2\Tr(PH)\). Its projected Hamiltonian is \(\Tr(\sg H)\) up to a constant. The velocities \(-\im[H,\sg]\) span the tangent space, proving the formula.
+\section{The determinant phase}
+To specify a reference involution \(J\), let \(V\) in this section denote half the four sign rows \(+++,+--,-+-,--+\). For a real symmetric rate \(K_o\) put \(Y=VK_oV^T\).
+Order the six edges as \(02,03,01,12,23,31\). Let \(D_e=\operatorname{diag}(1,1,1,1,1,-1)\) fix their phase convention and \(*\) be the Hodge star on the oriented four-port space. For a matrix \(B\), the \(ab,cd\) entry of \(\Lambda^2 B\) is \(B_{ac}B_{bd}-B_{ad}B_{bc}\). In the exact edge basis below,
+\[
+ J=D_e[I-2\Lambda^2(VV^T)]D_e .
+\]
+This formula identifies the negative triplet with the oriented areas of the three contrasts. Its positive partner is the dual space. The isometry \(U_+\) with row \(ab\) equal to \((D_e)_{ab,ab}(V_b-V_a)/2\) spans that partner. In the orthonormal frame formed by \(\mathbf1/2\) and the three columns of \(V\), the Hodge star interchanges the common-leg areas with the three contrast areas. On the latter, the second exterior power is the cofactor matrix in complementary-pair order. Thus
+\[
+ B_+(K_o)=D_e *(\Lambda^2Y)*D_e,\qquad
+ U_+^\dagger B_+(K_o)U_+=\cof K_o,\qquad JB_+=B_+ .
+\]
+Here \(B_+(K_o)\) is an edge operator, acting on antisymmetric pairs. The basis and the check on every quadratic coefficient are given in the script \texttt{line.py}.
+
+\sub{A repeatable phase, with no discarded route}
+Use the occupied plane state \(\Xi_+=u_1\wedge u_2\wedge u_3\), the exterior product of the columns of \(U_+\). Any unitary acting inside its plane multiplies this state by its determinant. For the unitary below the exact response is
+\[
+ \boxed{\quad \Lambda^3(e^{2\im tB_+(K_o)})\Xi_+
+ =e^{-\im t[\Tr K_o^2-(\Tr K_o)^2]}\Xi_+ .\quad}
+\]
+Transport from \(R_nU_+\) to \(R_{n+1}U_+\) by \(R_{n+1}e^{2\im tB_+}R_n^\dagger\). A reference with the same transport and zero rate isolates the accumulated phase. A change of basis inside the occupied plane cancels between the two histories.
+\note{A single global phase is invisible. The measurable quantity is a phase difference. The comparison rule tracks a given moving plane. The transport of that plane needs its own evolution, constructed below for a homogeneous sector.}
+
+
+\section{Minimal tensor power}
+The matrices \(\cof K_o\) for symmetric \(K_o\) span all real symmetric matrices. For example \(\cof(I-nn^T)=nn^T\) for unit \(n\). Their imaginary multiples and commutators generate \(\mathfrak u(3)\). A ray in a product of fundamental triplets that must survive every such comparison must carry a one-dimensional representation.
+
+The centre of \(SU(3)\) acts on \(m\) fundamental factors by \(e^{2\pi\im m/3}\). A one-dimensional representation of \(SU(3)\) is trivial, so \(3\mid m\). At \(m=3\) diagonal phases require each index once and two-index rotations force antisymmetry. The unique line is the occupied determinant. This is a statement about the three directions in this comparison, without any identification with particle colour.
+
+The minimality statement ranges over positive tensor powers of the defining representation.
+
+
+\section{Three phases and three fluxes}
+
+In the basis of Section 2 let \(\sg\) be the signed return with \(\sg^2=I_6\) and trace zero. Its positive projector is \(\mathcal P=(I+\sg)/2\). Label the first three rows by \(\ell_i\) and the last three by \(h_i\). For \(i=1,2,3\) let \(\Pi_i\) indicate the edges incident on \(i\). Define
+\[
+ c_i=\sg_{h_i\ell_i},\qquad
+ A_i=-\arg(c_i/J_{h_i\ell_i}),\qquad E_i=\Tr(\sg\Pi_i).
+\]
+ Conjugation by \(e^{-\im\sum\alpha_i\Pi_i}\) sends \(A\) to \(A+\alpha\). The angle gradients have disjoint supports, and the \(\Pi_i\) commute, so these are three canonical pairs.
+
+\sub{Move to zero electric reading, retaining the original number}
+For each pair define \(z=(\sg_{hh}-\sg_{\ell\ell})/2\), \(r^2=z^2+|c|^2\) and
+\[
+ d=\tfrac12\left[\arccos((z-E_i)/r)-\arccos(z/r)\right],\quad
+ R_i=\begin{pmatrix}
+ \cos d&\sin d\,\bar c/|c|\\
+ -\sin d\,c/|c|&\cos d
+ \end{pmatrix}_{\ell,h}.
+\]
+Conjugate by the three disjoint rotations. Each changes \(z\) to \(z-E_i\), preserves \(r\) and the phase of \(c\), and fixes the other two fluxes. This is the Hamiltonian flow of \(A_i\) for time equal to the initial \(E_i\). In the \(\ell,h\) block the generator is
+\[
+ -\im\nabla A_i=\frac1{2|c|^2}
+ \begin{pmatrix}0&\bar c\\-c&0\end{pmatrix}.
+\]
+Hence \(\dot z=-1\) and the argument of \(c\) is constant. Integration of the angular speed \(1/(2\sqrt{r^2-z^2})\) gives \(d\). This determines the transformation of every off-block entry as well. At \(J\), \(E_i=z=0\) and \((c_1,c_2,c_3)=(1,1,-1)/2\) for all three pairs. Both inverse cosines therefore stay on regular branches in a neighbourhood.
+\boxx{Store the six original phase and flux readings. The zero-flux representative serves only to read the twelve remaining coordinates. All formulas are local where the indicated branches and pivots are regular.}
+
+
+\section{An explicit canonical chart}
+On the zero-flux representative split the positive projector into low and high blocks. When its low block is positive definite, put
+\[
+ W=\mathcal P_{h\ell}\mathcal P_{\ell\ell}^{-1/2},\quad
+ V_W=\begin{pmatrix}(I-W^\dagger W)^{1/2}\\ W\end{pmatrix},
+ \qquad \mathcal P=V_W V_W^\dagger .
+\]
+The six edges carry three binary incidence weights. For the chosen order the low weights are \(l_i=e_{i+1}\) cyclically, the high weights \(l_i+e_i\). Thus the entry \(W_{ij}\) has weight \(w_{ij}=e_i+l_i-l_j\), and \(w_{ii}=e_i\). Direct substitution yields
+\[
+ E=-\mathbf1+2\sum_{ij} w_{ij}|W_{ij}|^2,\qquad
+ W^0=\tfrac12\begin{pmatrix}1&0&-1\\-1&1&0\\0&1&-1\end{pmatrix}.
+\]
+Here \(W^0\) is the centred value in the listed edge phases. Remove the diagonal angles by \(\theta_i=-\arg(W_{ii}/W^0_{ii})\), \(Y_{ij}=e^{\im w_{ij}\cdot\theta}W_{ij}\). Each diagonal is real with its original sign. At zero flux
+\[
+ |Y_{ii}|^2=\tfrac12-\sum_{j\ne k}w_{jk,i}|Y_{jk}|^2 .
+\]
+
+\sub{Why the six remaining entries are canonical}
+The two-copy plane one-form is \(2\im\Tr(V_W^\dagger\dd V_W)\). Using the trace derivative of \(I-W^\dagger W\) gives
+\[
+ \im\Tr(W^\dagger\dd W-\dd W^\dagger W)
+ =\sum_i(E_i+1)\dd\theta_i+
+ \im\sum_{i\ne j}(\bar Y_{ij}\dd Y_{ij}-Y_{ij}\dd\bar Y_{ij}).
+\]
+At \(E=0\) the first term is locally exact. Hence the six off-diagonal entries give six canonical pairs. They are invariant under all three phase rotations. The Hamiltonian vector fields of \(A_i,E_i\) commute since their brackets are constants. Thus extending these functions by the flows of Section 4 makes them constant on the six-dimensional flow orbits. On \(A=E=0\) their Hamiltonian vectors are tangent to that slice. Their brackets equal those of the restricted symplectic form there. Transport by the flows gives the same brackets throughout the patch.
+\note{No global angle chart is claimed. The square roots, diagonal entries and phases must remain inside this patch. The reference uses a chosen origin and edge ordering.}
+
+
+\section{A bracket invisible at the centre}
+On the six off-diagonal entries choose
+\[
+ x=2\operatorname{Im}(Y-Y^0),\qquad p=-2\operatorname{Re}(Y-Y^0),\qquad Y^0=W^0 .
+\]
+This is a quarter turn of canonical coordinates. In this chart the operation on off-diagonal entries \(Y_{ij}\mapsto2Y^0_{ij}-\bar Y_{ij}\) keeps \(x\) and reverses \(p\). The midpoint of the two readings has \(p=0\). Store the actual momentum separately.
+
+\sub{An exact counterexample}
+On the slice \(A=E=0\) consider the symmetric filter
+\[
+ F(\sg)=I+\operatorname{Re}(U^\dagger\sg U),\quad
+ U=L_e^\dagger u,\quad u=\binom{I_3}{I_3}/\sqrt2,
+\]
+where the unitary \(L_e\) diagonalizes \(J\), positive triplet first,
+\[
+2 L_e=\begin{pmatrix}
+ 1&1&0&1&0&1\\0&1&1&-1&1&0\\1&0&1&0&-1&-1\\
+ -\im&\im&0&\im&0&-\im\\0&-\im&\im&\im&\im&0\\\im&0&-\im&0&\im&-\im
+ \end{pmatrix}.
+\]
+Use the Dirac bracket for the constraints \(A=E=0\). Put \(T_{ij}=\partial F_{ij}/\partial\sg\), so \(T_{11}=U_1U_1^\dagger\), \(T_{12}=(U_1U_2^\dagger+U_2U_1^\dagger)/2\) for columns \(U_i\). Projection to the slice gives
+\[
+ \{f,g\}_0=\{f,g\}+\sum_i
+  (\{f,A_i\}\{E_i,g\}-\{f,E_i\}\{A_i,g\}).
+\]
+Indeed the right side kills the six normal covectors and agrees with the bracket of invariant extensions. Let \(Bv=(1,1,1)^T\times v\) and
+\[
+ O=(I+tB)(I-tB)^{-1},\qquad
+ D=\diag(O,I_3),\qquad \sg(t)=DJD^T .
+\]
+The low block of \(J\) commutes with \(O\), so \(E=0\). Each \(c_i/J_{h_i\ell_i}=(1-2t-3t^2)/(1+3t^2)\) is positive near zero. Substituting the gradients above and those of Section 4 gives
+\[
+ \boxed{\ \{F_{11},F_{12}\}_0(\sg(t))=
+ \frac{t^2(9t^2-3t-5)}{2(t+1)(3t-1)(3t^2+1)}\ } .
+\]
+At \(J\) a first-order variation in \(p\) keeps the frame real and the involution tangent off-diagonal in its real eigenspaces. In \(L_e\) coordinates that off-diagonal block is purely imaginary. Its compression has zero real part. Thus all the reduced brackets vanish there. The displayed obstruction occurs arbitrarily close to \(J\).
+
+\sub{The midpoint}
+Set only the off-diagonal entries to \(Y^0_{ij}+\im x_{ij}/2\). Recompute each diagonal by Section 5 and form \(\sg_Y=2V_YV_Y^\dagger-I\). With \(D_\alpha=\exp(-\im\sum\alpha_i\Pi_i)\) set
+\[
+ \sg_0=D_{-A(\sg_Y)}\sg_Y D_{-A(\sg_Y)}^\dagger,\qquad
+ a_*(x)=F(\sg_0),\qquad p_a=(Da_*)^{-T}p .
+\]
+
+Now \(a_*\) is a function of six commuting coordinates. The inverse-transpose rule preserves \(p\cdot \dd x=p_a:\dd a_*\). On the slice \(A=E=0\) at \(p=0\) the two filters agree. The midpoint is taken in canonical coordinates before compression.
+
+\sub{Local invertibility is an exact calculation}
+Use row-major order for the off-diagonal entries and orthonormal symmetric order \(11,22,33,12,13,23\) on the output. Differentiation of the upper square root \(P_W\) uses \(P_W\delta P_W+\delta P_W P_W=-\delta W^\dagger W-W^\dagger\delta W\). At the centre \(P_W=I/2+\mathbf1\mathbf1^T/6\). For a unit variation of \(x_{ij}\), \(i\ne j\), the derivative of \(Y\) is \(\im e_i e_j^T/2\), since diagonal changes are quadratic. To include the change of section set
+\[
+ \delta A_k=-\operatorname{Im}\!\left(\frac{(\delta\sg_Y)_{h_k\ell_k}}{J_{h_k\ell_k}}\right),
+ \quad \delta\sg_0=\delta\sg_Y+\im\left[\sum_k\delta A_k\Pi_k,J\right].
+\] With \(D_s=\diag(1,1,1,\sqrt2,\sqrt2,\sqrt2)\), the result is
+\[
+ 18 D_s^{-1}Da_*(0)=
+ \begin{pmatrix}
+ -13&5&5&-4&13&4\\
+ -13&-4&5&-13&4&-5\\
+ -4&5&-4&-13&13&-5\\
+ -4&-4&-4&5&-5&4\\
+ 5&-4&-4&5&4&4\\
+ 5&-4&-4&-4&-5&4
+ \end{pmatrix}.
+\]
+Thus
+\[
+ \boxed{\quad\det Da_*(0)=-\sqrt2/8\ne0 .\quad}
+\]
+Because \(a_*(0)=I\), the inverse function theorem gives a local chart with positive filter. The exact derivative and the restricted bracket above are evaluated in \texttt{pivot.py}. For \(C=a_*^2\) the canonical momentum \(\Pi\) solves \(a_*\Pi+\Pi a_*=p_a\). This equation is uniquely solvable for positive \(a_*\).
+\note{In \texttt{standing.py} a symmetric five-point derivative with step \(2\times10^{-4}\) tests 32 noncentral planes. In the \(L_e\) basis each initial real coordinate in Section 1 has independent normal input of standard deviation 0.04 (seed 720). The maximum absolute discrepancy across the \(18\times18\) bracket matrices was \(5.85\times10^{-11}\) or less. For \(J_n=\left(\begin{smallmatrix}0&I_n\\-I_n&0\end{smallmatrix}\right)\), the test compares the pushed-forward \(J_9\) with \(J_3\oplus J_6\) in order \(A,E,a_*,p_a\).}
+
+
+\section{Inverse and Hamiltonian}
+Write \(C=a_*^2=h/\sqrt{\det h}\), so \(h=C/\det C\). For the momentum \(\Pi\) conjugate to \(C\), put \(Y_c=a_*\Pi a_*\). For completeness let \(\pi\) be the symmetric momentum of \(h\), \(M=h^{1/2}\pi h^{1/2}\). From \(\Pi:\dd C=\pi:\dd h\) one obtains \(Y_c=M-\Tr(M)I\), using \(\dd h=(\dd C-C\Tr(C^{-1}\dd C))/\det C\). Thus
+\[
+ \Tr M^2-\tfrac12(\Tr M)^2=\Tr Y_c^2-\tfrac38(\Tr Y_c)^2.
+\]
+Work locally on the branches fixed above. For brevity write \(a=a_*\).
+
+\sub{Read}
+Extract \(A,E\), move to the zero-flux representative, remove its diagonal phases and read \(x,p\). Obtain \(a,p_a\) from the midpoint derivative. This gives a full 18-dimensional state. 
+
+\sub{Advance}
+Evolve the six metric pairs and three electromagnetic pairs by a specified canonical map. Set \(v=\sqrt{\det h}\) and \(Q_-(Y)=\Tr Y^2-3(\Tr Y)^2/8\). With lapse \(N\), coupling \(\kappa>0\) and cosmological constant \(\Lambda\), choose the normal Hamiltonian
+\[
+ H[N]=\int N\left[
+ \frac{2\kappa}{v} Q_-(a\Pi a)
+ -\frac{v}{2\kappa}(R^{(3)}-2\Lambda)
+ +\tfrac12(D^T C D+B^T C B)\right]\dd^3x .
+\]
+Use the shift and Gauss constraints as well. \(D\) is the continuum flux density associated with the edge reading \(E\), and \(B\) is the curl of the phase field. Identifying these densities requires the cell volumes and face areas of a chosen mesh.
+
+\sub{Reconstruct}
+Locally solve \(a_*(x')=a'\). Form \(p'=(Da_*)^T p'_a\), then
+\[
+ Y'_{ij}=Y^0_{ij}+\tfrac12(-p'_{ij}+\im x'_{ij}),\qquad i\ne j .
+\]
+Use the diagonal formula, rebuild the projector and shift its old angles to the requested \(A'\). Apply the meridian rotations with target \(z+E'_i\). The result \(\sg'\) satisfies \((\sg')^2=I,\ \Tr \sg'=0\) by construction. It can enter the same comparison again.
+\boxx{Read, advance and reconstruct form a closed local recurrence once the canonical advance is given. In 1,000 tests of the coordinate round trip up to \(x,p\) (seed 4482, standard deviation 0.08), the largest entry error was \(1.08\times10^{-14}\). The next calculation includes the nonlinear standing metric and a nontrivial advance.}
+
+
+\section{A field changes the shape that carries it}
+Take a spatially homogeneous diagonal cell with unit coordinate volume, zero spatial curvature and \(\Lambda=0\). Its three logarithmic lengths are \(q_i\), with \(h_{ii}=e^{2q_i}\) and \(v=e^{\sum q_i}\). Keep one electric flux \(D\ne0\) along axis one, no magnetic flux and \(2\kappa=1\). It is a homogeneous Bianchi I sector, allowing unequal transverse rates.
+
+Before setting the lapse, the gravity and electric parts of the first-order Lagrangian after eliminating gravitational momentum are
+\[
+ L=\frac{v}{N}\dot q^T G\dot q+D\dot A_1
+             -\frac{N}{2v}D^2 e^{2q_1},\qquad
+ G=I-\mathbf1\mathbf1^T .
+\]
+Vary \(N\) first. In the time coordinate \(N=v\), primes denoting its derivative, the constraint and equations are
+\[
+ q'^TG q'+\tfrac12D^2 e^{2q_1}=0,\qquad
+ D'=0,\qquad A_1'=D e^{2q_1},
+\]
+\[
+ q_1''=-D^2 e^{2q_1}/4,\qquad
+ q_2''=q_3''=+D^2e^{2q_1}/4 .
+\]
+The gauge-fixed Hamiltonian is \(v\) times the unit-lapse constraint. The extra term from varying \(v\) vanishes on that constraint. The opposite signs follow from \(G^{-1}=I-\mathbf1\mathbf1^T/2\). The field drives the three lengths differently. The first length changes the next rate of phase advance. No trajectory of \(h\) has been supplied to these equations.
+
+\sub{The exact advance uses only the state at hand}
+Define \(k^2=(q_1')^2+D^2 e^{2q_1}/4\), \(r=e^{-q_1}\), \(u=r'\). Differentiation gives \(k'=0\) and \(r''=k^2r\). For interval \(\delta\) the update is
+\[
+ \binom{r_+}{u_+}=
+ \begin{pmatrix}\cosh k\delta&\sinh(k\delta)/k\\
+ k\sinh(k\delta)&\cosh k\delta\end{pmatrix}\binom r u .
+\]
+Advance \(q_2+q_1,\ q_3+q_1\) linearly at their stored rates. Recover \(q_{1+}'=-u_+/r_+\) and add \(4(q_1'-q_{1+}')/D\) to \(A_1\). This exact canonical flow supplies the middle operation of Section 7. It uses the selected continuum dynamics restricted to one homogeneous sector.
+
+
+\section{Evolve the plane, then read it again}
+Set \(D=0.036,\ k=D/2,\ q(0)=0,\ q'(0)=k(0,3/2,2/3)\). The two transverse factors have product one, ensuring the lapse constraint. Initialize all phase angles at zero. The filter and its conjugate momentum on this sector are
+\[
+ a_i=e^{q_i-\sum q_j/2},\qquad
+ (p_a)_i=2(q_i'+\sum_j q_j')/a_i.
+\]
+They follow by substituting \(q_i=\log a_i-\sum_j\log a_j\) into the canonical one-form. After every interval of 0.05, encode the state into the plane and read the next step from the plane alone. For comparison the exact solution is
+\[
+ q(t)=kt(0,3/2,2/3)+\log\cosh(kt)(-1,1,1),\qquad
+ A_1(t)=2\tanh(kt).
+\]
+\plot{shape}
+\note{The transverse directions expand at different rates. The electric direction starts at rest and contracts. The right panel enlarges that contraction. Time is measured in the lapse \(N=v\).}
+
+\tab{Xrrrr}{\textbf{Time}&\(q_1\)&\(q_2\)&\(q_3\)&\(A_1\)\\\midrule
+0&0&0&0&0\\
+2.50&\(-0.001012\)&0.068512&0.031012&0.089939\\
+5.00&\(-0.004045\)&0.139045&0.064045&0.179516}
+The largest logarithmic length error was below \(7.12\times10^{-14}\). The constraint residual was below \(2.0\times10^{-15}\). One long step and a hundred short steps differed by \(7.31\times10^{-14}\) in the plane. Reversing all hundred steps returned to the starting plane within \(1.28\times10^{-13}\).
+\note{These numbers test the reversible encoding and a reduced dynamical solution. A homogeneous model has no spatially propagating gravitational wave. }
+
+\section*{Sources and reproducibility}
+For bracket reduction see \href{https://doi.org/10.4153/CJM-1950-012-1}{P. A. M. Dirac, \emph{Generalized Hamiltonian Dynamics}, Can. J. Math. 2 (1950), 129–148}. For the gravitational conventions see \arx{gr-qc/0703035}{É. Gourgoulhon, \emph{3+1 Formalism and Bases of Numerical Relativity}}.
+
+\texttt{pivot.py} verifies the obstruction and Jacobian symbolically. Use \texttt{line.py} for the determinant, \texttt{inverse.py} and \texttt{standing.py} for the chart, and \texttt{cosmos.py} for the homogeneous solution. The separate splitting experiment in \texttt{joined.py} uses a symmetric electric kick and gravitational drift. Its time error is independent of chart roundoff.
+The accompanying \texttt{replay} directory contains the calculation files. Run each Python script from that directory with Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and SymPy 1.14.0.
+\end{document}

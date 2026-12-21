@@ -1,0 +1,7 @@
+'Preprint.Spin.clifford' depends on axioms: [propext, Quot.sound]
+'Preprint.Spin.mass' depends on axioms: [propext, Quot.sound]
+'Preprint.Spin.isometry' depends on axioms: [propext]
+'Preprint.Spin.compression' depends on axioms: [propext, Quot.sound]
+'Preprint.Spin.charge' depends on axioms: [propext, Quot.sound]
+'Preprint.Spin.parity' does not depend on any axioms
+'Preprint.Spin.spectrum' does not depend on any axioms

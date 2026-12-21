@@ -1,0 +1,5 @@
+'Preprint.Matter.somePair' depends on axioms: [propext, Quot.sound]
+'Preprint.Matter.colours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Matter.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Matter.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Matter.axisDiagonal' does not depend on any axioms

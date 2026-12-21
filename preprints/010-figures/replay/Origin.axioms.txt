@@ -1,0 +1,5 @@
+'Preprint.Origin.gram' does not depend on any axioms
+'Preprint.Origin.defect' depends on axioms: [propext]
+'Preprint.Origin.exchange' depends on axioms: [propext]
+'Preprint.Origin.alternating' depends on axioms: [propext, Quot.sound]
+'Preprint.Origin.fisher' depends on axioms: [propext]

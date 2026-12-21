@@ -1,0 +1,5 @@
+'Preprint.Recovery.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Recovery.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Recovery.centred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Recovery.normIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Recovery.areaStep' depends on axioms: [propext, Classical.choice, Quot.sound]

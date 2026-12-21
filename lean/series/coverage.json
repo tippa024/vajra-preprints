@@ -1,0 +1,102 @@
+{
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "files": {
+    "preprints/005-lapse/replay/Clock.lean": [
+      "Preprint.Clock.pairUnique",
+      "Preprint.Clock.axesUnique",
+      "Preprint.Clock.isotropic",
+      "Preprint.Clock.fiveMissOne",
+      "Preprint.Clock.pairZero",
+      "Preprint.Clock.sumTriangle",
+      "Preprint.Clock.hessianZero"
+    ],
+    "preprints/006-plane/replay/Pivot.lean": [
+      "Preprint.Pivot.bothInverses",
+      "Preprint.Pivot.determinant"
+    ],
+    "preprints/007-corner/replay/Corner.lean": [
+      "Preprint.Corner.tailSwap",
+      "Preprint.Corner.regroup",
+      "Preprint.Corner.mixedCorner",
+      "Preprint.Corner.polarization",
+      "Preprint.Corner.calibrationUnique",
+      "Preprint.Corner.unpolarize",
+      "Preprint.Corner.calibrationExists"
+    ],
+    "preprints/008-angle/replay/Areas.lean": [
+      "Preprint.Areas.nullGram",
+      "Preprint.Areas.projections",
+      "Preprint.Areas.spectra",
+      "Preprint.Areas.areaInverse",
+      "Preprint.Areas.distribute",
+      "Preprint.Areas.recoveryDefect",
+      "Preprint.Areas.fullRecovery",
+      "Preprint.Areas.areaFrame",
+      "Preprint.Areas.sectorReadout",
+      "Preprint.Areas.detuning",
+      "Preprint.Areas.observerAgreement",
+      "Preprint.Areas.sameCoefficient",
+      "Preprint.Areas.edgeFrame",
+      "Preprint.Areas.spinorRead"
+    ],
+    "preprints/008-angle/replay/Recovery.lean": [
+      "Preprint.Recovery.flat",
+      "Preprint.Recovery.success",
+      "Preprint.Recovery.centred",
+      "Preprint.Recovery.normIdentity",
+      "Preprint.Recovery.areaStep"
+    ],
+    "preprints/008-angle/replay/Renewal.lean": [
+      "Preprint.Renewal.residual",
+      "Preprint.Renewal.recenter",
+      "Preprint.Renewal.angleUnique",
+      "Preprint.Renewal.weights",
+      "Preprint.Renewal.commonKinetic",
+      "Preprint.Renewal.inverse",
+      "Preprint.Renewal.rates",
+      "Preprint.Renewal.dimension",
+      "Preprint.Renewal.signedArm",
+      "Preprint.Renewal.noContrast",
+      "Preprint.Renewal.rival"
+    ],
+    "preprints/008-angle/replay/Selection.lean": [
+      "Preprint.Selection.sumWeights",
+      "Preprint.Selection.swapIdentity",
+      "Preprint.Selection.positive",
+      "Preprint.Selection.boundTerm",
+      "Preprint.Selection.powerBound",
+      "Preprint.Selection.interval",
+      "Preprint.Selection.fisherSpectrum",
+      "Preprint.Selection.sharedLeg",
+      "Preprint.Selection.equalRatio"
+    ],
+    "preprints/009-nodes/replay/Tide.lean": [
+      "Preprint.Tide.coplanarity",
+      "Preprint.Tide.certificate"
+    ],
+    "preprints/010-figures/replay/Origin.lean": [
+      "Preprint.Origin.gram",
+      "Preprint.Origin.defect",
+      "Preprint.Origin.exchange",
+      "Preprint.Origin.alternating",
+      "Preprint.Origin.fisher"
+    ],
+    "preprints/011-stiffness/replay/Matter.lean": [
+      "Preprint.Matter.somePair",
+      "Preprint.Matter.colours",
+      "Preprint.Matter.moments",
+      "Preprint.Matter.opposite",
+      "Preprint.Matter.axisDiagonal"
+    ],
+    "preprints/011-stiffness/replay/Spin.lean": [
+      "Preprint.Spin.clifford",
+      "Preprint.Spin.mass",
+      "Preprint.Spin.isometry",
+      "Preprint.Spin.compression",
+      "Preprint.Spin.charge",
+      "Preprint.Spin.parity",
+      "Preprint.Spin.spectrum"
+    ]
+  }
+}

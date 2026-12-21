@@ -1,0 +1,293 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\newcommand{\tab}[2]{\par{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{5pt}\fontsize{10.6}{13.4}\selectfont\begin{tabularx}{\linewidth}{@{}#1@{}}\toprule #2\\\bottomrule\end{tabularx}\par}}
+\newcommand{\Tr}{\operatorname{tr}}\newcommand{\dd}{\mathrm d}\newcommand{\im}{\mathrm i}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2\ (\texttt{#1})}}
+\newcommand{\cof}{\operatorname{cof}}\newcommand{\sm}{\operatorname{Sym}}
+\newcommand{\sg}{\mathcal S}\newcommand{\HH}{\mathcal H}\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}\newcommand{\K}{\mathcal K}\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathbb R}\newcommand{\CP}{\mathbb C}\newcommand{\UU}{\mathcal U}
+\newcommand{\lie}{\mathcal L}\newcommand{\M}{\mathcal M}\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\epsilon}
+
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Ein}{\mathsf G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\so}{\boldsymbol\sigma}
+\newcommand{\dg}{\mathfrak g}
+\newcommand{\nf}{\mathsf n}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+\newcommand{\plot}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{005}
+\newcommand{\articletitle}{The Law That Fools Every Lapse Test}
+\hypersetup{pdftitle={The Law That Fools Every Lapse Test},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom\frenchspacing
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 21 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large Rigidity from six changes of simultaneity\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+A curvature correction passes every comparison of lapse responses at a fixed event and normal. Two opposite cubic changes of simultaneity detect it in the shift. For a smooth density of intrinsic and extrinsic curvature in three spatial dimensions we classify the actions that pass both tests on arbitrary metric histories. Six axes suffice. The surviving terms are the Einstein bulk density, a constant times volume and two divergences. A restriction operator on the 21 Hessian coefficients has squared singular values between \(1/2\) and \(13/4\). A separate test on electromagnetic increments distinguishes Maxwell from Born--Infeld even where both pass the full flux test.
+\end{abstract}
+
+\section{A counterfeit action}
+In signature \((-+++)\) let \(h\) be the spatial metric, \(N>0\) the lapse, \(\beta\) the shift and \(2NK=\dot h-\lie_\beta h\). Use orthonormal components on the slice, with \(R^\rho{}_{\sigma\mu\nu}\) defined by the commutator \([\nabla_\mu,\nabla_\nu]\) on vectors. Write
+\[
+ r={}^{(3)}R,\qquad q=\Tr K^2-(\Tr K)^2,\qquad S=K-I\Tr K .
+\]
+In the density \(N\sqrt{\det h}\,F\) replace the Einstein term \(r+q\) by
+\[
+ F_\alpha=r+q+\alpha(r^2+2rq-q^2/3).
+\]
+The Euler derivative in \(N\), divided by \(\sqrt{\det h}\), is
+\[
+ F_\alpha-K:\partial_K F_\alpha=(r-q)+\alpha(r-q)^2 .
+\]
+Here \(X:Y=\Tr(X^TY)\). The Gauss equation gives \(r-q=2\Ein(n,n)\) for unit future normal \(n\) and spacetime Einstein tensor \(\Ein\). Every slice through the event with that normal gives the same reading. This tests agreement between slices. An absolute measurement at known curvature can still distinguish the two laws.
+
+\sub{A change of the third derivative}
+The normalized shift derivative is \(j=2\Div[(1+2\alpha(r-q/3))S]\). In Gaussian normal coordinates based on a slice, with spatial normal coordinates at the event, compare graphs \(t=\tau+f_\pm(x)\) with
+\[
+ f_\pm(x)=\tfrac12 u(v\cdot x)^2\ \pm\ \tfrac16 w(v\cdot x)^3,\qquad |v|=1 .
+\]
+The normal and \(K\) coincide between the two graphs at the origin. Their differences satisfy \(\Delta\nabla_iK_{jk}=2w v_i v_j v_k\) and \(\Delta\partial_i(r-q)=0\), since \(n\) and its first tangential derivatives agree. Thus \(\Delta\partial_i r=\Delta\partial_i q=4w v_i(v^TSv)\). The two terms of \(\Delta\Div S\) cancel. Only the derivative of its coefficient remains,
+\[
+ \boxed{\quad v\cdot(j_+-j_-)=\frac{32}{3}\alpha w\,(v^TSv)^2 .\quad}
+\]
+For \(\alpha w\ne0\), at least one of the six axes below detects the correction whenever \(S\ne0\).
+
+\section{What the six comparisons determine}
+Let \(n_A\) be the four rows \((+++),(+--),(-+-),(--+)\) divided by \(\sqrt3\). The normalized differences give the unoriented axes
+\[
+ \mathcal V=\{(e_i\pm e_j)/\sqrt2:i<j\},\qquad X_v=vv^T .
+\]
+The \(X_v\) form a basis of \(\sm_3\). Pair sums give the three diagonal sums and pair differences give the three shears.
+
+\sub{Density class}
+Use the intrinsic Einstein tensor \(\C={}^{(3)}\Ric-rI/2\) and \(B(K)=\cof K\). In three dimensions \(\C\) is equivalent to the full intrinsic curvature tensor. Consider
+\[
+ S_F=\int N\sqrt{\det h}\,F(K,\C)\,\dd^3x\,\dd t .
+\]
+There are no derivatives of these arguments, independent connections, explicit lapse or shift terms, or additional dynamical fields. The same smooth function is used at every event. It suffices that \(F\) be invariant under simultaneous conjugation by proper tetrahedral rotations. For this weaker symmetry use a specified spatial frame in the density, fixed during lapse and shift variation. Match the frame and its first intrinsic covariant derivative between the two cubic probes. In particular both frames may be parallel at the event. A rotational scalar needs no frame prescription.
+
+Take the full matrix domain or, with Frobenius norms, the open patch
+\[
+ \|K\|<k_*,\qquad \|\C\|+\|B(K)\|<c_*,\qquad k_*,c_*>0 .
+\]
+Use compactly supported variations. Since \(\delta K=-K\delta N/N-\operatorname{sym}(\nabla\delta\beta)/N\) at fixed \(h,\dot h\), the two Euler derivatives per unit spatial volume are
+\[
+ L=F-K:F_K,\qquad j^b=\nabla_a F_K^{ab}.
+\]
+
+\sub{Theorem}
+On every smooth metric history in this domain, impose the following comparisons for every \(v\in\mathcal V\).
+\begin{enumerate}
+\item \(L\) is unchanged from the base slice under a sufficiently small quadratic graph in direction \(v\).
+\item All three components of \(j\) agree between the two opposite cubic graphs of Section 1. It suffices to use \(u=0\).
+\end{enumerate}
+Then, and conversely, for constants \(c_0,c_1,b,d\),
+\[
+ \boxed{\quad F=c_0+c_1(r+q)+b\,\C:K+d\,\Tr K .\quad}
+\]
+The comparison ranges over all background jets. Six refers to the number of directions in one frame. The number of tested histories is infinite.
+
+\sub{Why these jets are available}
+At the origin, a graph with \(f=\nabla f=0\) changes \(K\) by its Hessian, since the future normal has spatial part \(\nabla f\) to first order. The induced metric and its first derivatives there are unchanged. At equal Hessian the difference of the covariant derivatives of \(K\) is exactly the difference of the third derivatives of \(f\). A cutoff permits small spacelike graphs. Any symmetric \(\C\) is realized at one point by the quadratic normal-coordinate metric with the corresponding three-dimensional curvature, and the first normal derivative of that metric can independently be prescribed as \(2K\). No constraints on the metric history have been used.
+
+\section{All densities passing the lapse test}
+Write \(I\) for a spatial identity matrix and \(\sm_3\) for real symmetric three-by-three matrices. The Gauss equation fixes \(W=\C-B(K)\) by the ambient curvature and the normal. For the sign, in flat spacetime \({}^{(3)}\Ric=K^2-K\Tr K\), giving \(\C=B(K)\). Varying the clock Hessian changes \(K\) at fixed \(W\). By the first test the derivatives of \(L(K,W+B(K))\) vanish along the basis \(X_v\).
+
+Two different radial paths will be needed. At fixed \(W\) send \(K\) to \(tK\), so \(\C\) becomes \(\C-(1-t^2)B(K)\). This stays in the patch for \(0\le t\le1\) by the triangle inequality and \(B(tK)=t^2B(K)\). The second path sends \(K\) to \(tK\) at fixed \(\C\), also inside the patch. The first gives
+\[
+ F(K,\C)-K:F_K(K,\C)=f(\C-B(K)),\qquad f(\C)=F(0,\C).
+\]
+Along the second path the derivative of \((F(tK,\C)-f(\C))/t\) is \((f(\C)-f(\C-t^2B(K)))/t^2\). Integration gives the general solution
+\[
+ F=f(\C)+A(\C):K+
+ \int_0^1\frac{f(\C)-f(\C-t^2 B(K))}{t^2}\,\dd t ,
+ \qquad A(\C)=F_K(0,\C).
+\]
+Both the difference quotient and the integrand extend smoothly to \(t=0\). In particular any smooth \(f\) is allowed at this stage.
+
+\section{The shift tests a Hessian}
+Set \(\mathcal P(K,W)=F_K(K,W+B(K))\), differentiating at fixed intrinsic curvature \emph{before} substitution. For the cubic comparison \(K,W,\nabla W\) agree at the event. Indeed \(\nabla W\) uses the ambient curvature, its derivative and the first derivative of the normal. The frame contributions likewise agree. Hence \(\Delta j=2w D_K\mathcal P(K,W)[X_v]v\). The second test gives
+\[
+ D_K\mathcal P(K,W)[X_v]v=0 .
+\]
+Compare this equation at \(K\) and \(-K\) for the same \(W\). The derivative coming from the even part of \(F\) is even in \(K\), and that from \(A(\C):K\) is odd. They vanish separately.
+
+\sub{Even part}
+Write \(X=X_v,\ U=DB_K[X]\). The momentum from the integral in Section 3 equals
+\[
+ (DB_K)^*\int_0^1 f'\big(W+(1-t^2)B(K)\big)\,\dd t .
+\]
+Differentiate at fixed \(W\) in direction \(X\), then pair with \(X\). The derivative of the prefactor drops out since \(D^2 B[X,X]=2\cof X=0\). Thus
+\[
+ 0=\int_0^1(1-t^2) f''\big(W+(1-t^2)B(K)\big)[U,U]\,\dd t .
+\]
+At any \(\|W\|<c_*\), set \(K=\epsilon K_0\) with \(K_0\) arbitrary. Then \(U=\epsilon U_0\), \(U_0=DB_{K_0}[X]\). Dividing by \(\epsilon^2\) and taking the limit gives \(\tfrac23 f''(W)[U_0,U_0]=0\).
+
+For \(v=e_3\) the only possibly nonzero block of \(U_0\) is the upper block
+\(\left(\begin{smallmatrix}(K_0)_{22}&-(K_0)_{12}\\-(K_0)_{12}&(K_0)_{11}\end{smallmatrix}\right)\).
+By changing basis, the range for each \(v\) is \(\mathcal S_v=\{Y\in\sm_3:Yv=0\}\). The quadratic form \(Q(Y)=f''(W)[Y,Y]\) vanishes on all six such spaces.
+
+\clearpage
+\section{Twenty-one coefficients}
+The quartic \(Q(zz^T)\) vanishes on all six planes \(v\cdot z=0\). Six distinct linear factors divide it, so it vanishes identically. Quadratic forms on \(\sm_3\) have dimension 21. Restriction to \(zz^T\) reaches every ternary quartic since every degree-four monomial splits into two degree-two monomials. The target dimension is 15. The kernel consists exactly of the six cofactor entries,
+\[
+ Q(Y)=L_0:\cof Y,\qquad L_0\in\sm_3 .
+\]
+Indeed they vanish on rank one and are linearly independent since \(\cof(I-vv^T)=vv^T\) for any unit \(v\). Taking \(Y=I-X_v\in\mathcal S_v\) gives \(v^TL_0v=0\) on our six axes. Their projectors span, so \(L_0=0\). Polarization gives \(f''=0\). The constant linear coefficient is scalar by tetrahedral symmetry. Thus \(f(W)=c_0-2c_1\Tr W\).
+
+With only five of these axes the quartic argument still applies, but a one-dimensional kernel remains. Choose \(L_0\) perpendicular to the five projectors. For \(Yv=0\), \(\cof Y\) is proportional to \(vv^T\), so all five restrictions vanish. This sharpness statement concerns unrestricted Hessians and the longitudinal linear test only.
+
+\sub{Odd part}
+The remaining momentum is \(A(W+B(K))\). At any fixed \(\C\), take \(K=\epsilon K_0,\ W=\C-\epsilon^2B(K_0)\) in the already differentiated identity. Divide by \(\epsilon\). The same range calculation gives \(DA_\C[Y]v=0\) whenever \(Yv=0\).
+
+If a unit vector \(u\) is perpendicular to two distinct tested axes, \(DA_\C[uu^T]\) kills both and must be proportional to \(uu^T\). The common perpendiculars give the three coordinate axes and the four \(n_A\). Their seven projectors span dimension six, since the four sign rows give three independent off-diagonal contrasts. Their only relation up to scale is
+\[
+ \sum_A n_A n_A^T=\tfrac43\sum_i e_i e_i^T .
+\]
+Every coefficient is nonzero. Applying \(DA_\C\) to the relation shows that all seven eigenvalues agree. Hence \(DA_\C=b(\C)\Id\) on \(\sm_3\). In any two distinct components \(i,j\) of this six-space, \(\partial_j b=\partial_i\partial_j A_i=0\). Thus \(b\) is constant. Tetrahedral invariance of the integration constant gives \(A=b\C+dI\).
+
+\section{The bulk action}
+The even part of the integral solution is \(c_0-2c_1\Tr(\C+B(K))=c_0+c_1(r+q)\). The odd terms integrate to boundaries. Up to spatial divergences,
+\[
+ N\sqrt{\det h}\,\Tr K=\partial_t\sqrt{\det h},\qquad
+ N\sqrt{\det h}\,\C:K=-\tfrac12\partial_t(\sqrt{\det h}\,r).
+\]
+The second identity follows from the metric variation of the spatial curvature integral and \(\nabla_a\C^{ab}=0\). Conversely the odd terms have zero bulk response. Gauss and Codazzi give \(L=c_0+2c_1\Ein(n,n)\) and \(j_i=2c_1\Ein(n,e_i)\). Both agree on every pair of slices with the same event, normal and frame. This proves the theorem.
+
+For \(c_1>0\), taking \(c_1=1/(2\kappa)\), \(c_0=-2\Lambda c_1\) gives the Einstein bulk action in its spatial decomposition. The tests leave the sign and scale free, including \(c_1=0\). If only flat ambient histories are tested, \(\gamma\|W\|^2\) and its first variation vanish on every such history for any \(\gamma\). Curved backgrounds are essential.
+
+\clearpage
+\section{Conditioning of the six restrictions}
+Use the Frobenius inner product on \(\sm_3\), and the induced Hilbert--Schmidt norm on operators. Put \(p_v=I-X_v,\ P_v Y=p_v Yp_v\). Thus \(P_v\) is the orthogonal projection onto \(\mathcal S_v\). For the self-adjoint Hessian \(H=f''(W)\) the measurements recovered by polarization in Section 4 are \(P_v H P_v\), after dividing the limiting signal by \(2/3\).
+
+\sub{Even part}
+The normal operator on the 21-dimensional space of Hessians is \(\mathcal J(H)=\sum_v P_v H P_v\). Its spectrum with multiplicities is
+\tab{Xrrrrrrrrr}{Eigenvalue&\(1/2\)&1&\(r_-\)&\(5/4\)&\(7/4\)&2&\(r_+\)&3&\(13/4\)\\\midrule
+Multiplicity&2&3&2&3&3&2&2&3&1}
+where \(r_\pm=(27\pm\sqrt{73})/16\). Consequently
+\[
+ \boxed{\quad \tfrac12\|H\|^2\ \le\ \sum_v\|P_v H P_v\|^2
+ \ \le\ \tfrac{13}4\|H\|^2 .\quad}
+\]
+For a direct determinant calculation take the orthonormal basis of \(\sm_m\) consisting of \(E_{ii}\) and \((E_{ij}+E_{ji})/\sqrt2\) for \(i<j\). Denote it by \(U_\alpha^{(m)}\). Form the matrix
+\[
+ R_m(A)_{\alpha\beta}=U_\alpha^{(m)}: A U_\beta^{(m)} A^T .
+\]
+Then \(\mathcal J\) has matrix \(\sum_v R_6(R_3(p_v))\). Factoring its characteristic polynomial gives the table. For the lapse test the six vectors \(X_v\) have frame eigenvalues \(1/2,1,2\) with multiplicities \(2,3,1\).
+
+\sub{Odd part}
+For \(O=DA_\C\) the restricted operators are \(Y\mapsto O(P_vY)v\). Let \(A_v\) have columns \(U_\alpha^{(3)}v\). In row-major order on \(O\) their combined normal matrix is
+\[
+ \mathcal T=\sum_v (A_v^T A_v)\otimes R_3(p_v).
+\]
+The kernel is the scalar line by Section 5. The first positive eigenvalue lies in \((81/725,20/179)\). In particular
+\[
+ \sum_v\|Y\mapsto O(P_vY)v\|^2\ge\tfrac1{10}\min_b\|O-b\Id\|^2 .
+\]
+For an explicit certificate the characteristic polynomial is proportional to
+\[
+ x(4x-5)(4x^2-9x+4)\,p_3(x)^3p_4(x)^2p_5(x)^3,
+\]
+\[
+ \begin{aligned}
+ p_3(x)&=64x^3-184x^2+160x-43,\\
+ p_4(x)&=64x^4-272x^3+400x^2-233x+42,\\
+ p_5(x)&=64x^5-328x^4+620x^3-519x^2+176x-14 .
+ \end{aligned}
+\]
+Rational root isolation gives only the simple zero on \([0,81/725]\) and one distinct root in the stated interval, from \(p_5\). These bounds apply to reconstructed derivatives. They do not bound errors in the estimation of third derivatives from timing data.
+
+\clearpage
+\section{A stronger test for electrodynamics}
+The geometric result concerned a pure metric density. For an independent comparison consider a local \(C^3\) electromagnetic Hamiltonian \(\mathcal H(D,B)\) on a connected rotationally invariant open flux domain. Assume the Hamiltonian is a rotation scalar. Its only arguments are the electric and magnetic densities in an orthonormal frame. Freeze a background and write
+\[
+ \mathcal H''=\begin{pmatrix}P&C\\ C^T&Q\end{pmatrix},\qquad
+ P>0,\qquad h_2(d,b)=\tfrac12(d,b)^T\mathcal H''(d,b).
+\]
+For the quadratic fluctuations use \(b=\operatorname{curl}a\) with \(d\) conjugate to \(a\). With \(H_2[N]=\int N h_2\), the potential derivative is \(\operatorname{curl}(N\partial_b h_2)\). The canonical bracket therefore gives
+\[
+ \{H_2[N],H_2[M]\}
+ =\int (N\nabla M-M\nabla N)\cdot(\partial_d h_2\times\partial_b h_2).
+\]
+Require the coefficient to equal the geometric momentum \(d\times b\) for every frozen background and every increment. Divergence-free increments have arbitrary point values. This assumes
+\[
+ (Pd+Cb)\times(C^Td+Qb)=d\times b\qquad\text{for all }d,b .
+\]
+
+\sub{Classification}
+Set \(b=0\). The map \(C^TP^{-1}\) preserves every line and hence is scalar, giving \(C^T=\lambda P\). Setting \(d=0\) removes the pure magnetic term. The mixed part reads
+\[
+ Pd\times (Q-\lambda^2P)b=d\times b .
+\]
+Taking \(d=b\) gives \(Q=\mu P\) by the same line argument. The transformation law of the cross product gives \((\mu-\lambda^2)\det(P)P^{-1}=I\). Each block is scalar, with the two-by-two matrix of scalars of determinant one.
+
+Differentiate a diagonal block coefficient with respect to any flux component. Represent the coefficient by an entry with spatial index different from the derivative index. Symmetry of third derivatives moves the derivative onto an identically zero cross-index entry. Hence the three scalars are constant. With rotational invariance the affine remainder has no linear terms. Completing the square gives exactly
+\[
+ \mathcal H=\mathcal H_0+\tfrac12\left(a|D+\xi B|^2+a^{-1}|B|^2\right),
+ \qquad a>0 .
+\]
+All these densities pass by substitution. The parameters amount to an electric normalization and a constant momentum shift proportional to \(B\).
+
+\sub{An obstruction to weakening the hypothesis}
+For the Born--Infeld Hamiltonian \(H=\sqrt{1+|D|^2+|B|^2+|D\times B|^2}\) the full identity \(H_D\times H_B=D\times B\) follows directly. The determinant of the coefficient matrix of \(D,B\) in the two numerators is \(H^2\). Yet at \(D=u e_1,\ B=0\), writing \(s=\sqrt{1+u^2}\), the blocks are
+\[
+ P=\diag(s^{-3},s^{-1},s^{-1}),\qquad
+ Q=\diag(s^{-1},s,s),\qquad C=0 .
+\]
+The increments \(d=e_1,\ b=e_2\) give \(s^{-2}e_3\) instead of \(e_3\) whenever \(u\ne0\). The full nonlinear flux test alone cannot select Maxwell.
+
+\clearpage
+\section{Four responses from a spinor overlap}
+Take \(c_1=1,c_0=0\). The four geometric responses of Section 6 admit a direct algebraic readout. Let \(\so\) be the Pauli matrices. For one representative of each of the six axes put \(\sigma_v=v\cdot\so\). The stacked matrix with blocks \(G_{6,v}=\sigma_v/\sqrt6\) is isometric.
+
+In an oriented orthonormal frame put \(R(v)^\mu{}_\nu=\epsilon_{ijk}v_i R^\mu{}_{\nu jk}/2\). Decompose it in the vector and left spin representations using \([w]_\times x=w\times x\),
+\[
+ R(v)=\begin{pmatrix}0&b_v^T\\ b_v&[\omega_v]_\times\end{pmatrix},
+ \quad L_v=\tfrac12(b_v-\im\omega_v)\cdot\so,\qquad Z_v=L_v/\sqrt6 .
+\]
+Stack the \(Z_v\) into \(Z\). With \(\operatorname{Im}_H A=(A-A^\dagger)/(2\im)\), Pauli multiplication gives
+\[
+ \begin{aligned}
+ 12\operatorname{Im}_H(G_6^\dagger Z)
+ &=\sum_v[-v\cdot\omega_v I+(v\times b_v)\cdot\so]\\
+ &=2\Ein_{00}I+2\Ein_{0i}\sigma_i .
+ \end{aligned}
+\]
+Indeed let \(\omega_v=\Omega v,\ b_v=Bv\). Since \(\sum_v vv^T=2I\), the scalar is \(-2\Tr\Omega=2\sum_{i<j}R_{ijij}=2\Ein_{00}\). The vector has entries \(2\epsilon_{rka}B_{ak}=2\sum_a R^a{}_{0ar}=2\Ein_{0r}\). The identity is independent of the representative chosen on each axis.
+
+For a unit spinor \(\chi\) form \(I_\pm=\|G_6\chi\pm\im Z\chi\|^2\). Then \(I_--I_+=4\chi^\dagger\operatorname{Im}_H(G_6^\dagger Z)\chi\). Four linearly independent input projectors determine this Hermitian matrix. This uses calibrated curvature amplitudes. It gives no prescription for a finite-loop apparatus.
+
+\section*{Related work and verification}
+The reconstruction by \href{https://doi.org/10.1016/0003-4916(76)90112-3}{Hojman, Kuchař and Teitelboim, Ann. Phys. 96 (1976), 88--135} uses the algebra of hypersurface deformations. Compare \arx{gr-qc/0012089}{Barbour, Foster and Ó Murchadha}, \arx{1611.08878}{Düll et al.} and \arx{1608.08236}{Gomes and Shyam}. Here the hypothesis is equality of first responses on different slicings of the same off-shell history. For the full nonlinear electromagnetic condition compare \arx{2007.09092}{Bandos et al.}, Eq.~(5)
+
+Run \texttt{edges.py} and \texttt{condition.py} in \texttt{replay} with Python 3.12 and SymPy 1.14. The former checks the polynomial responses, the two ranks and the Born--Infeld control. The latter checks the exact normal matrices. In \texttt{Clock.lean} (Lean 4.35), \texttt{hessianZero} proves linear elimination given the restricted component equations. The passage from clock variations to those equations is analytical.
+\end{document}

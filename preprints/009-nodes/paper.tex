@@ -1,0 +1,175 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\newcommand{\tab}[2]{\par{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{5pt}\fontsize{10.6}{13.4}\selectfont\begin{tabularx}{\linewidth}{@{}#1@{}}\toprule #2\\\bottomrule\end{tabularx}\par}}
+\newcommand{\Tr}{\operatorname{tr}}\newcommand{\dd}{\mathrm d}\newcommand{\im}{\mathrm i}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2\ (\texttt{#1})}}
+\newcommand{\cof}{\operatorname{cof}}\newcommand{\sm}{\operatorname{Sym}}
+\newcommand{\sg}{\mathcal S}\newcommand{\HH}{\mathcal H}\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}\newcommand{\K}{\mathcal K}\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathbb R}\newcommand{\CP}{\mathbb C}\newcommand{\UU}{\mathcal U}
+\newcommand{\lie}{\mathcal L}\newcommand{\M}{\mathcal M}\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\epsilon}
+
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Ein}{\mathsf G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\so}{\boldsymbol\sigma}
+\newcommand{\dg}{\mathfrak g}
+\newcommand{\nf}{\mathsf n}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+\newcommand{\plot}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{009}
+\newcommand{\articletitle}{Finding the Lunar Nodes Underground}
+\hypersetup{pdftitle={Finding the Lunar Nodes Underground},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom\frenchspacing
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 21 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large Ordered gravity gradients and an orbital force test\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+A gravity gradient cannot distinguish the Moon from its antipode. Two ordered gradients recover the ascending node in the short-time limit, given the solar axis. We derive the inversion and test its conditioning in a synthetic year. We then ask whether a force tied to the nodal axis improves 17,478 reduced lunar laser ranges. With 48 nuisance columns one combination of four linear responses improves every evaluation quarter. With 60 or 64 columns every nonzero combination worsens at least one quarter. Five vectors certify each obstruction.
+\end{abstract}
+
+\section{Orienting an unoriented orbit}
+Work in geocentric inertial axes. Let \(s,n\) be unit vectors toward Sun and Moon, and \(b,a\) the respective values of \(GM/r^3\). Assume both are positive. The two-source tidal tensor and two derived matrices are
+\[
+ T=a(3nn^T-I)+b(3ss^T-I),\qquad
+ H=(T-\lambda_{\min}(T)I)/3,\qquad P=I-ss^T .
+\]
+An eigenvector normal to both sources attains the lower bound \(-a-b\). Thus \(H=a nn^T+bss^T\), and
+\[
+ L=\frac{HPH}{\Tr(HP)}=a nn^T,\qquad \Tr(HP)=a[1-(n\cdot s)^2].
+\]
+Neither source strength is needed for the inversion. The divisor vanishes at alignment. Given the solar axis at each epoch, form \(L_-,L_+\) at times \(t\pm\delta\). With \([v]_\times x=v\times x\) and \(\operatorname{ax}([v]_\times)=v\), direct multiplication gives
+\[
+ \operatorname{ax}([L_+,L_-])
+ =a_+a_-(n_-\cdot n_+)(n_-\times n_+).
+\]
+Either source line may change representative. Interchanging the times reverses the answer. For a smooth orbit this vector is \(2\delta a^2 n\times\dot n+O(\delta^3)\). Its unit direction \(h\) estimates the instantaneous orbital pole to order \(\delta^2\) where \(n\times\dot n\ne0\). For a fixed ecliptic north \(z\) at the central epoch,
+\[
+ R=(z\times h)/|z\times h|,\qquad z\cdot(h\times R)=|z\times h|>0 .
+\]
+Thus \(R\) points to the ascending node. An equatorial orbit in this frame has no distinguished node. Normalizing the two cross products amplifies errors at short separations and low inclinations.
+
+\sub{Which end is occupied}
+In a fixed ecliptic frame all planar sources drop out of the pair \((T_{xz},T_{yz})=3an_z(n_x,n_y)\) for a planar Sun. At either transverse crossing its slope points along \(R\). For a displacement of the receiver in the fixed direction \(R\), a point mass with direction \(n\), distance \(r\) and \(x=n\cdot R\) gives
+\[
+ \partial_R(R^TTR)=a(15x^3-9x)/r .
+\]
+Indeed \(\partial_R r=-x\) and \(\partial_R x=-(1-x^2)/r\). The lunar contribution is \(+6a/r\) at the ascending crossing and \(-6a/r\) at the descending one. The solar term must be included for a total gradient measurement.
+
+\section{Six measurements and a counting limit}
+A linear gradiometer can recover a symmetric \(T\) from \(d^TTd\) along the six directions \(d=(e_i\pm e_j)/\sqrt2\) with \(i<j\). Pair differences give \(2T_{ij}\) and sums give \(T_{ii}+T_{jj}\). Underground operation requires removing the terrestrial field, loading and instrument motion. We use ideal simulated fields throughout this section.
+
+\sub{A positive six-channel model}
+For traceless \(T\) choose \(g=3\times10^{12}\,{\rm s}^2\) and record
+\[
+ \rho=\frac{\exp(gT)}{\Tr\exp(gT)},\qquad
+ p_{ij}^{\pm}=(\rho_{ii}+\rho_{jj})/4\ \pm\ \rho_{ij}/8.
+\]
+The stored order is \(23^-,13^-,12^-,12^+,13^+,23^+\). Each probability is nonnegative by positivity of \(\rho\), and all six sum to one. The inverse reads \(\rho_{kk}=1-2(p_{ij}^++p_{ij}^-)\) for distinct \(i,j,k\), and \(\rho_{ij}=4(p_{ij}^+-p_{ij}^-)\). Subtract the least eigenvalue of \(\log\rho\) from its diagonal and divide by \(3g\) to recover \(H\). This gain specifies a simulator. No instrumental sensitivity was fitted.
+
+Use geocentric DE421 positions at three hours on each side of 00:00 UTC for every day of 2027. Express the inferred pole and the central position--velocity cross product in the same ecliptic frame of date. For multinomial readout, draw independently at the two times, with 15 realizations per day and count. All sampled reconstructions here were positive definite. The following absolute longitude errors are wrapped at \(180^\circ\).
+\tab{lrr}{\textbf{Readout per epoch}&\textbf{Median}&\textbf{95th percentile}\\\midrule
+Exact probabilities&\(0.282''\)&\(0.750''\)\\
+\(10^{14}\) trials&\(32.13''\)&\(460.45''\)\\
+\(10^{10}\) trials&\(0.888^\circ\)&\(11.91^\circ\)\\
+\(10^6\) trials&\(52.12^\circ\)&\(164.21^\circ\)}
+With the same ideal inputs the median difference from a separate Swiss Ephemeris true-node longitude series was \(6.666''\). That comparison includes model and convention differences.
+
+\sub{An hourly receiver}
+An independent simulation used the two shear components in the ecliptic of date, including the Sun's out-of-plane component. Select local minima of squared shear over a four-day radius below 0.16 times its annual median. Fit each shear component by a cubic on thirteen hourly samples centred on the trough. Minimize the squared fitted norm on that interval and read the direction of the derivative there. The median absolute difference from the instantaneous reference longitude at the 27 crossings was \(2.233''\). The summed solar and lunar spatial derivative gave the correct sign in all 27 cases. These numbers concern noiseless inputs.
+
+\section{What the crossing misses}
+An additional tensor \(\eta(3RR^T-I)\) contributes no \(xz,yz\) shear since \(R\perp z\). Consider \(J=s\cdot(Ts\times T^2s)\). For two sources \(T\) preserves the span of \(s,n\), so \(J=0\). Reversing \(s\) reverses \(J\). Adding \(\alpha I+\beta ss^T\) leaves \(J\) unchanged by triangular column operations.
+
+Put \(c=s\cdot n,\ p=s\cdot R,\ t=n\cdot R,\ D=s\cdot(n\times R)\). For the reduced tensor \(T'=3(ann^T+\eta RR^T)\), substitute \(T's=3(acn+\eta pR)\) twice to obtain
+\[
+ J=27a\eta D\,[ac(ct-p)+\eta p(c-pt)] .
+\]
+At either crossing \(D=0\) even for nonzero \(\eta\). Other masses can break coplanarity, so a nonzero determinant does not identify the extra source.
+
+\sub{An odd orbital perturbation}
+The tensor above is even in \(R\). A separate range experiment tests the first regular odd harmonic of a vacuum potential that produces differential acceleration. A linear term gives uniform acceleration. With relative position \(r\), \(x=R\cdot r\) and \(R\) prescribed during differentiation, choose
+\[
+ \Psi=\frac{\kappa_3}{12}(5x^3-3x|r|^2),\qquad
+ \delta a=\nabla_r\Psi=\frac{\kappa_3}{4}[(5x^2-|r|^2)R-2xr].
+\]
+The two cubic terms have equal Laplacians. Measure \(\kappa_3\) in units of \(10^{-33}\,{\rm m}^{-1}{\rm s}^{-2}\). Replace \(R\) by \(R\cos\phi+(z\times R)\sin\phi\). The acceleration contains only angular orders one and three. The four samples at \(\phi=0,\pi/4,\pi/2,3\pi/4\) span these modes since the sampled sine and cosine columns are orthogonal. The same span survives linear propagation and projection.
+
+\section{One coefficient trained on earlier ranges}
+We used 16,117 reduced normal points from April 2006 through 2024 for estimation and 1,361 later points from February 2025 through July 2026 for retrospective evaluation. These later observations had already been examined in related analyses. The four force responses use DE421 directions and a mean ecliptic of date on top of an existing DE440 range reduction. Starting with zero perturbation at a common middle training epoch, integrate the linearized geocentric displacement with Earth--Moon and solar tidal derivatives and leading terrestrial oblateness. Project onto the line of sight in one-way millimetres. The force changes orbital motion only in this calculation.
+
+\sub{Nuisance designs}
+The common 40 columns describe reflector and station corrections, atmospheric effects and reduced dynamical responses. The smallest design adds six periodic libration terms and a constrained pair of angular responses. The 60-column design frees that pair to four columns, adds two long-period sine--cosine pairs, five illumination columns, an infrared indicator and the six periodic terms to the common base. The largest adds two more sine--cosine pairs with periods 1056.13 and 1643 days.
+
+For each design \(A\), iteratively reweight the training residuals with \(\min(1,40\,{\rm mm}/|e|)\), starting at unit weights. Freeze the weights \(W\) after 13 solves. Project both observations and force columns off \(A\) by weighted least squares on the training rows and apply the resulting coefficients to all rows. Denote the residuals by \(e\) and columns by \(B\). For the unrotated column \(b\), set \(\hat h=(b^TWe)/(b^TWb)\) on the training rows. Evaluate the unweighted RMS of \(e\) and \(e-b\hat h\) on later rows.
+\tab{rrrr}{\textbf{Columns}&\(\hat h\)&\textbf{Baseline (mm)}&\textbf{With force (mm)}\\\midrule
+48&\(-17.089\)&24.106&24.011\\
+60&\(-18.089\)&23.269&23.301\\
+64&\(-18.004\)&22.291&22.304}
+The improvement changes sign. Even the smallest baseline change in the table exceeds the gain from the force.
+
+\newpage
+\section{Can every quarter improve?}
+Allow a fixed vector \(h\in\mathbb R^4\) chosen with access to the evaluation data. This larger family contains every single rotated template. In evaluation quarter \(j\), let \(g_j=B_j^Te_j\). The decrease in summed squared error is
+\[
+ \Delta_j(h)=2g_j^Th-\|B_jh\|^2 .
+\]
+\textbf{Proposition.} A fixed vector strictly improves every quarter if and only if \(0\notin\operatorname{conv}\{g_j\}\).
+
+\emph{Proof.} If convex weights sum the gradients to zero, the weighted decrease is nonpositive. Otherwise the nearest point \(g_*\) of their convex hull to zero satisfies \(g_j^Tg_*\ge\|g_*\|^2>0\) by varying toward each vertex. A sufficiently small positive multiple of \(g_*\) improves all finitely many quarters. \(\square\)
+
+\sub{A positive control}
+With 48 columns, \(h=(6.310,0.257,-7.930,9.716)^T\) decreases the seven quarterly sums by \(126.378,23.102,0.859,262.097,0.747,0.961,1.268\) square millimetres in order. This vector is chosen retrospectively. It has no independent forecasting status.
+
+\sub{Two certificates}
+Carathéodory's theorem bounds the necessary witness size by five. Choose 2025 Q1, Q2, Q4 and 2026 Q1, Q2. Form the matrix \(M\) whose columns are \((g_j^T,1)^T\) in this order. Both larger fits have invertible \(M\). The weights \(w=M^{-1}(0,0,0,0,1)^T\) are
+\[
+\begin{array}{c|rrrrr}
+60&.054617&.367241&.066942&.131914&.379286\\
+64&.045859&.364093&.052481&.162233&.375333
+\end{array}
+\]
+The displayed values are rounded. The script verifies positivity and the zero sum of weighted gradients with exact rational arithmetic on the stored binary64 entries.
+
+\sub{A strict margin}
+Write \(M^{-1}=[U\mid w]\). A point \(x\) belongs to this simplex precisely when \(Ux+w\ge0\). Hence it contains the ball about zero of radius
+\[
+ r_*=\min_j w_j/\|U_{j,:}\| .
+\]
+In the stated coefficient units the radii exceed \(0.7307\) and \(0.4228\) square millimetres respectively. For \(h\ne0\), the point \(-r_*h/\|h\|\) lies in the hull. Some quarter therefore has \(\Delta_j(h)\le-2r_*\|h\|<0\). The obstruction survives perturbations of each gradient by less than \(r_*\) in Euclidean norm. Changing nuisance designs can exceed this margin. This test concerns simultaneous improvement in the fixed linear reductions. A pooled decrease remains possible.
+
+\sub{A separate path test}
+An auxiliary straight-segment calculation joined the transmitting station to the estimated reflector, back to the receiving station, and along the station chord. Freezing the geocentric nodal axis during each trip, the projected triangles had zero winding in all 17,478 cases. The minimum model clearance exceeded 213 km. These paths do not probe a phase confined to nonzero winding. No phase measurement enters the range test.
+
+\section*{Sources and reproducibility}
+The reductions use \href{https://polac.obspm.fr/llrdatae2.html}{Paris Observatory Lunar Analysis Center} series OGRA0924 and OAPO0624, and \href{https://edc.dgfi.tum.de/en/satellites/}{EUROLAS Data Center} normal points from Grasse and Apache Point and the contributing ILRS teams. See \href{https://ssd.jpl.nasa.gov/planets/eph_export.html}{JPL planetary and lunar ephemerides}. The synthetic calculation uses Skyfield 1.55 with DE421 and a Swiss Ephemeris comparison using the Moshier option.
+
+Run the three Python scripts from \texttt{replay} with Python 3.12, NumPy 2.3.5 and SymPy 1.14.0. \texttt{geometry.py} tests tensor identities. \texttt{sky.py} decodes the daily probabilities with stored solar axes and rotations, repeats the counting experiment and checks the hourly summary tables. \texttt{witness.py} starts from training cross-products and reduced evaluation arrays in \texttt{scores.npz}. It checks the table, seven gains and two certificates. The original timing reduction, orbital integrations and winding reconstruction are outside this replay.
+\end{document}

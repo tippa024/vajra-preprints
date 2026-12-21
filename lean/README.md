@@ -1,6 +1,6 @@
 # Lean proof index
 
-Use Lean **4.24.0** with its bundled Std. Run `python3 verify.py lean` from the repository root. The [declaration map](coverage.json) is the machine-readable inventory.
+For 001–004 use Lean **4.24.0** with its bundled Std. Run `python3 verify.py lean` from the repository root. The [declaration map](coverage.json) is the machine-readable inventory.
 
 | Paper | Checked in Lean | Proved in the manuscript |
 | --- | --- | --- |
@@ -16,6 +16,20 @@ Use Lean **4.24.0** with its bundled Std. Run `python3 verify.py lean` from the 
 - In 003 `a` is the squared phase amplitude and `S` is the squared signal-to-noise ratio. The proof of `minimum` takes the two trigonometric comparisons as hypotheses.
 - In 004 `f 0` is the first permitted crossing strength squared after normalization. `f L` is the first forbidden one.
 
-The runner compiles all five files and checks each mapped declaration's printed axiom report against `propext`, `Classical.choice` and `Quot.sound`. There is no claim of end-to-end formalization of a paper.
+The original runner compiles these five files and checks each mapped declaration's printed axiom report against `propext`, `Classical.choice` and `Quot.sound`. There is no claim of end-to-end formalization of a paper.
+
+## Per-paper proofs for 005–011
+
+The [second map](series/coverage.json) records 74 declarations in eleven files. Each paper carries its sources and compiler reports in its own replay directory. Run `python3 lean/check_series.py --reports` to inspect the stored inventory. For fresh compilation use the [pinned Lean 4.35.0 setup](../VERIFY.md).
+
+| Paper | Lean files and checked statements | Manuscript arguments |
+| --- | --- | --- |
+| [005](../preprints/005-lapse/) | [Clock](../preprints/005-lapse/replay/Clock.lean) — Axis separation and the Hessian argument, including the missing direction for five axes. | The jet comparison, integration of the lapse equation, odd sector and electromagnetic classification. |
+| [006](../preprints/006-plane/) | [Pivot](../preprints/006-plane/replay/Pivot.lean) — Both inverse products and the determinant of the scaled integer matrix. | Symplectic reduction, the midpoint construction, local inversion and Hamiltonian interpretation. |
+| [007](../preprints/007-corner/) | [Corner](../preprints/007-corner/replay/Corner.lean) — Mixed differences, polarization and calibration identities for the corner construction. | The link fixed point, first variation, reduced evolution and stability estimate. |
+| [008](../preprints/008-angle/) | [Areas](../preprints/008-angle/replay/Areas.lean), [Recovery](../preprints/008-angle/replay/Recovery.lean), [Renewal](../preprints/008-angle/replay/Renewal.lean), [Selection](../preprints/008-angle/replay/Selection.lean) — Area projectors, recovery identities, detuning, dimension factors and routing weights. | Identification of a shared calibration, the observer comparison and the hypotheses relating the devices. |
+| [009](../preprints/009-nodes/) | [Tide](../preprints/009-nodes/replay/Tide.lean) — Polynomial expansion of the coplanarity determinant and the scalar certificate inequality. | Geometric inversion, limiting argument, sensitivity and the interpretation of the reduced fits. |
+| [010](../preprints/010-figures/) | [Origin](../preprints/010-figures/replay/Origin.lean) — Triplet Gram matrix, diagonal cost, exchange eigenvalues, alternating transitions and the split-channel identity. | Sharp weighted minimum, equality geometry, harmonic projection and contraction. |
+| [011](../preprints/011-stiffness/) | [Matter](../preprints/011-stiffness/replay/Matter.lean), [Spin](../preprints/011-stiffness/replay/Spin.lean) — Integer moment inequalities, colour counts, quartic signs, finite velocity matrices and transition charges. | Adiabatic response, source dynamics, the arbitrary-length chain estimate and comparison with external measurements. |
 
 [Verification instructions](../VERIFY.md) · [Result index](../CONTENTS.md)

@@ -1,0 +1,379 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\newcommand{\tab}[2]{\par{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{5pt}\fontsize{10.6}{13.4}\selectfont\begin{tabularx}{\linewidth}{@{}#1@{}}\toprule #2\\\bottomrule\end{tabularx}\par}}
+\newcommand{\Tr}{\operatorname{tr}}\newcommand{\dd}{\mathrm d}\newcommand{\im}{\mathrm i}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2\ (\texttt{#1})}}
+\newcommand{\cof}{\operatorname{cof}}\newcommand{\sm}{\operatorname{Sym}}
+\newcommand{\sg}{\mathcal S}\newcommand{\HH}{\mathcal H}\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}\newcommand{\K}{\mathcal K}\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathbb R}\newcommand{\CP}{\mathbb C}\newcommand{\UU}{\mathcal U}
+\newcommand{\lie}{\mathcal L}\newcommand{\M}{\mathcal M}\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\epsilon}
+
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Ein}{\mathsf G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\so}{\boldsymbol\sigma}
+\newcommand{\dg}{\mathfrak g}
+\newcommand{\nf}{\mathsf n}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+\newcommand{\plot}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{007}
+\newcommand{\articletitle}{One Record per Corner}
+\hypersetup{pdftitle={One Record per Corner},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom\frenchspacing
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 21 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large A local connection and an explicit electrovacuum evolution\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+Two routes to a lattice vertex agree on the displacement and can disagree on the transport. We realize arbitrary vertex metrics by forward differences in a fixed space of signature \((24,24)\). A common mixed displacement and exact metric compatibility determine a unique link near the identity. The resulting loop action has the Einstein--Maxwell first variation in the smooth limit. We turn this spacetime stencil into a spatial evolution scheme by a local solve on quadratic trial fields. For smooth periodic solutions on a fixed time interval, a normal-derivative reduction gives fourth-order convergence in the grid \(L^2\) norm at time step \(h^2\). A separate second-order computation evolves an inhomogeneous electromagnetic wave.
+\end{abstract}
+
+\section{One endpoint, two transports}
+
+Take commuting coordinate steps \(z+A=z+ae_A\) in four dimensions. One vector \(X_z\) per vertex suffices to impose a symmetry. With \(E_z e_A=(X_{z+A}-X_z)/a\),
+\[
+ (E_{z+A}-E_z)e_B=(E_{z+B}-E_z)e_A
+ =\frac{X_{z+A+B}-X_{z+A}-X_{z+B}+X_z}{a}.
+\]
+What survives if transport between tangent spaces must also preserve intervals?
+
+Let \(\eta\) be a fixed nondegenerate symmetric form and \(G_z=E_z^T\eta E_z\) have signature \((-+++)\). Project the neighboring frame onto the present frame,
+\[
+ Q_A^0=G_z^{-1}E_z^T\eta E_{z+A},\qquad
+ N_A=E_{z+A}-E_z Q_A^0 .
+\]
+The projection preserves the symmetry. Its metric defect is exactly a Gram matrix,
+\[
+ (Q_A^0-I)e_B=(Q_B^0-I)e_A,\qquad
+ G_{z+A}-(Q_A^0)^TG_z Q_A^0=N_A^T\eta N_A.
+\]
+For \(E_{z+A}-E_z=O(a)\) and bounded \(E_z,G_z^{-1}\), this defect is \(O(a^2)\). In Section 3 we remove it by imposing both conditions on the corrected links. Symmetry of the correction is a separate requirement. The endpoint identity alone places no restriction on an independently supplied connection.
+
+\section{A finite representation of arbitrary vertex metrics}
+
+\textbf{Proposition 1.} On an affine coordinate lattice, arbitrary real symmetric \(4\times4\) matrices \(G_z\) are forward Gram matrices in one fixed space \(\R^{24,24}\). The formula is local, with a one-step halo at a boundary. It need not give periodic vectors for periodic metrics.
+
+\sub{Proof}
+For the ten positive labels \(d=e_i\) or \(e_i-e_j\), \(i<j\), prescribe signed squared chord lengths \(a^2s_d(z)\) by
+\[
+ s_{e_i}(z)=(G_z)_{ii},\qquad
+ s_{e_i-e_j}(z)=(e_i-e_j)^TG_{z-ae_j}(e_i-e_j),\qquad
+ s_{-d}(z)=s_d(z-ad).
+\]
+Both endpoints assign the same length. Polarization of the four chords at \(z\) and the six joining their tips gives \(G_z\).
+
+Put \(B_{e_i}(x)=x_i\sum_k x_k,\ B_{e_i-e_j}(x)=-x_i x_j\) and \(L_d(x)=d^Tx/(d^Td)\). Then \(B_d(d')=\delta_{dd'}\) on positive labels. With \(x=w-z\), set
+\[
+ P_z(w)=-\tfrac14\sum_d B_d(x)
+ \left[s_d(z)+s_{-d}(z)+\frac{s_d(z)-s_{-d}(z)}a L_d(x)\right].
+\]
+Collect the four linear and ten quadratic monomials and the ten cubics \(B_d(w)L_d(w)\) in \(U(w)\). The cubics are independent by evaluation on the ten labels. Translating them adds terms of degree at most two, so there is a unique \(V_z\in\R^{24}\) with \(P_z(w)-P_z(0)=U(w)^T V_z\). Only \(V_z\) depends on the metric data.
+
+Set \(X_z=(U(z),V_z)\) and \(\eta((U,V),(U,V))=U^TV\). This uses 48 real entries. For \(w=z+ad\), \(P_z(z)=0\) and \(P_z(w)=P_w(z)=-a^2s_d(z)/2\). Thus
+\[
+ (U(w)-U(z))^T(V_w-V_z)=-P_w(z)-P_z(w)=a^2s_d(z).
+\]
+This proves the claim. On compact patches with smooth metric data the divided differences in \(P_z\) extend smoothly to \(a=0\), as do the coefficients and the frames. In 96 sampled stars the maximum entrywise Gram error was below \(5.5\,10^{-14}\).
+
+\section{A discrete metric connection}
+
+Write \(G=G_z,\ G_A=G_{z+A}\). Require four links \(Q_A=I+T_A\) from the adjacent vertices back to \(z\) to satisfy
+\[
+ \boxed{\qquad Q_A^TG Q_A=G_A,\qquad T_Ae_B=T_Be_A .\qquad}
+\]
+There are 40 metric and 24 mixed-displacement equations for 64 unknowns. The second equation compares columns and permits nontrivial loop products.
+
+\textbf{Proposition 2.} For \(G\) in a compact set of nonsingular symmetric matrices and \(\delta=\max_A\|G_A-G\|\) sufficiently small, there is exactly one solution near \(I\). It is smooth in its inputs and \(T=O(\delta)\).
+
+\sub{Proof}
+Write \(S_A=G_A-G-T_A^TGT_A\). Lowering the output index, adding two cyclic metric equations and subtracting the third gives the equivalent fixed-point equation
+\[
+ T_A{}^D{}_B=
+ \tfrac12(G^{-1})^{DC}\big[(S_A)_{BC}+(S_B)_{AC}-(S_C)_{AB}\big].
+\]
+Conversely, symmetry in \(A,B\) and addition of the two equations for interchanged lower metric indices recover both requirements. The map has norm at most \(C(\delta+\|T\|^2)\) and Lipschitz constant at most \(2Cr\) on a ball of radius \(r\), after enlarging \(C\). Take \(r=2C\delta\). For small \(\delta\) iteration from zero converges. Every solution with \(C\|T\|<1/2\) lies in this ball. The implicit function theorem gives smoothness, since the derivative of the right side at \(T=0\) vanishes.
+
+For the smooth frames of Section 1, \(T^0=Q^0-I\) solves the same fixed-point equation up to \(O(a^2)\). The uniform inverse bound gives \(Q_A-Q_A^0=O(a^2)\). At \(a=0.00625\) the example in \texttt{project.py} gave maximum metric defect \(2.51\,10^{-5}\), maximum link correction \(1.54\,10^{-5}\) and final defect \(2.23\,10^{-16}\).
+
+\section{Curvature at a common endpoint}
+
+For smooth sampled \(G\), the first coefficient in \(Q_A=I+a\Gamma_A+O(a^2)\) is
+\[
+ (\Gamma_A)^D{}_B=\tfrac12G^{DC}
+ (\partial_A G_{BC}+\partial_B G_{AC}-\partial_C G_{AB}).
+\]
+This is the Levi-Civita connection in the chosen coordinates. Compare both products from the opposite corner,
+\[
+ X=Q_A(z)Q_B(z+A),\quad Y=Q_B(z)Q_A(z+B),\quad H_{AB}=XY^{-1}.
+\]
+Exactly, \(H_{AB}^T G H_{AB}=G\). Smoothness gives a common second-order single-link coefficient for each direction up to \(O(a)\) at adjacent sites. Those coefficients cancel in the product, leaving
+\[
+ H_{AB}=I+a^2R_{AB}+O(a^3),\qquad
+ R_{AB}=\partial_A\Gamma_B-\partial_B\Gamma_A+[\Gamma_A,\Gamma_B].
+\]
+On ordered pairs \(C<D,\ A<B\) use the six-dimensional matrices
+\[
+ L_{CD,AB}=\frac{[G(H_{AB}-H_{AB}^{-1})]_{CD}}{2a^2},
+ \quad M_{CD,AB}=G_{CA}G_{DB}-G_{CB}G_{DA}.
+\]
+The numerator is skew in \(C,D\) by metric compatibility. Exchanging \(A,B\) inverts \(H\). Hence \(L\) is a bilinear form on bivectors once the six loops have been fixed. Its entries tend to \(R_{CDAB}\), and \(2\Tr(M^{-1}L)\to R\). The factor two restores the ordered-pair contraction. Changing basis in this six-dimensional data space preserves the trace exactly. Constructing different finite loops on a transformed mesh need not preserve it.
+
+\section{A local action}
+
+Let \(A\) now denote an Abelian potential. On the link from \(z\) to \(z+e_i a\) use the phase \(\theta_i(z)=a[A_i(z)+A_i(z+ae_i)]/2\). Write
+\[
+ a^2 f_{ij}=\theta_i(z)+\theta_j(z+ae_i)-\theta_i(z+ae_j)-\theta_j(z)
+\]
+on the branch near zero. Adding endpoint differences to the link phases cancels exactly. Applying a continuum gauge transformation before quadrature gives this property only to the order of the quadrature. For smooth samples \(f_{ij}=F_{ij}+O(a)\) with \(F=\dd A\).
+
+We choose the metric and nodal potential as independent variables and the action
+\[
+ \boxed{\quad S_a=\frac1{2\kappa}\sum_z a^4\sqrt{-\det G_z}
+ \left[2\Tr(M_z^{-1}L_z)-2 f_z^TM_z^{-1}f_z-2\Lambda\right].\quad}
+\]
+Here \(\kappa>0\) and \(\Lambda\) are fixed. The same inverse pairs the six field values, giving \(2 f^T M^{-1}f=F_{\mu\nu}F^{\mu\nu}+O(a)\). We vary the metric through its links, never holding \(Q\) fixed. No independent field equation for the representation of Section 2 is used.
+
+\sub{A phase test for stationarity}
+Let \(Y=(G,A)\) and \(H\) be a compactly supported variation. In units with \(\hbar=1\), a balanced two-arm comparator with phases \(S_\pm=S_a[Y\pm\epsilon H]\) has dark-port amplitude
+\[
+ \tfrac12(e^{\im S_+}-e^{\im S_-})
+ =\im\epsilon e^{\im S_a[Y]}DS_a[Y]H+O(\epsilon^3).
+\]
+Thus a dark-port probability \(o(\epsilon^2)\) for every such insertion is equivalent to the bulk Euler equations of this action. This characterization presupposes the action and coherent comparison. Neither follows from the column symmetry.
+
+\section{First variations on smooth samples}
+
+\textbf{Proposition 3.} Let \(\calE_a(z)=a^{-4}\partial_{Y_z} S_a\), differentiating with respect to independent nodal values. On smooth samples this density has an expansion starting at order zero. The leading coefficient \(\calE\) is the Euler derivative of
+\[
+ S=\frac1{2\kappa}\int\sqrt{-g}\,(R-F_{\mu\nu}F^{\mu\nu}-2\Lambda)\,\dd^4x.
+\]
+Here \(g\) is the smooth metric sampled by \(G\). Uniformly on compact regular sets of quadratic trial polynomials, the expansion also holds after differentiation in the coefficients.
+
+\sub{Proof}
+The density at \(z\) uses the fifteen offsets \(\mathcal T=\{0,e_i,e_i+e_j\ (i\le j)\}\), with \(1\le i,j\le4\). The Euler derivative consequently uses \(\mathcal T-\mathcal T\). The implicit link map is smooth. The curvature term has denominator \(a^2\), as does the squared phase term expressed in nodal potentials. Therefore
+\[
+ \calE_a(z)=a^{-2}\Phi\big(a,\{Y(z+as)\}_{s\in\mathcal T-\mathcal T}\big)
+\]
+with \(\Phi\) smooth. Taylor expansion starts at worst at \(a^{-2}\). Independently, the density expansion in Sections 4 and 5 for \(Y+\epsilon H\) has a remainder bounded in \(C^1\) in \(\epsilon\), by smooth dependence of the links and Taylor's formula. Thus for every smooth compactly supported \(H\) in the interior,
+\[
+ \sum_z a^4\calE_a(z)\cdot H(z)\longrightarrow DS[Y]H .
+\]
+Multiplying by \(a^2\) and passing to the Riemann integral annihilates the leading coefficient against all test fields. Its continuity forces it to vanish pointwise. Repeat with \(a\). The constant term must then equal the continuum Euler density. All identities are local and hold on arbitrary smooth fields. Apply them on neighborhoods of regular trial polynomials. Taylor's integral remainder, now smooth jointly in \(a\) and the coefficients after cancellation, gives the derivative statement.
+
+Taking \(a\) of either sign reverses all stencil steps. Hence
+\[
+ \bar{\calE}_a=\tfrac12(\calE_a+\calE_{-a})=\calE+O(a^2),\qquad
+ \widehat{\calE}_a=\tfrac13(4\bar{\calE}_{a/2}-\bar{\calE}_a)=\calE+O(a^4).
+\]
+This is consistency at smooth data. It makes no assertion about nonsmooth critical points of \(S_a\).
+
+\section{A local acceleration solve}
+
+Variation with respect to the covariant metric and covariant potential gives
+\[
+ \Ein_{\mu\nu}+\Lambda g_{\mu\nu}
+  =2(F_{\mu\rho}F_\nu{}^\rho-\tfrac14g_{\mu\nu}F^2),
+ \qquad \nabla^\mu F_{\mu\nu}=0,\quad \dd F=0 .
+\]
+Here \(\Ein=\Ric-gR/2\). To normalize a first variation, write it as \(P^{\mu\nu}\delta g_{\mu\nu}+J^\nu\delta A_\nu\) with both metric indices summed and \(P\) symmetric. Thus a single independent off-diagonal derivative is shared equally between the two entries. After division by \(\sqrt{-g}/(2\kappa)\), lower indices and take \(-P\) and \(J/4\). These give the two residuals above with the sources moved to the left. The same algebra defines normalized discrete residuals from \(\widehat{\calE}_a\).
+
+\sub{Gauge reduction}
+Trace reverse the metric residual and subtract \(\nabla_{(\mu}C_{\nu)}\), with \(C^\rho=g^{\alpha\beta}\Gamma^\rho_{\alpha\beta}\) and indices lowered by \(g\). Add \(\partial_\nu D\) to the Maxwell residual, with \(D=g^{\alpha\beta}\partial_\alpha A_\beta\). In these fixed coordinates the leading operators are
+\[
+ -\tfrac12g^{\alpha\beta}\partial_{\alpha\beta}g_{\mu\nu},
+ \qquad g^{\alpha\beta}\partial_{\alpha\beta} A_\nu .
+\]
+The derivative of \(D\) cancels the mixed second derivatives of the potential and introduces only first derivatives of the metric. On \(C=0\) this \(D\) equals \(\nabla^\mu A_\mu\).
+
+Take compatible data for which \(C,D\) and their normal derivatives initially vanish. In the continuum, the divergence of the reduced Maxwell equation gives \(\square_gD=0\) by antisymmetry. Hence \(D=0\) and the stress is conserved. Undoing trace reversal, the contracted Bianchi identity now gives \(\square_g C_\nu+\Ric_\nu{}^\mu C_\mu=0\). Uniqueness for these homogeneous wave equations gives \(C=0\). This argument concerns continuum solutions.
+
+\sub{No future samples}
+Use \(u\) for the ten independent metric and four potential components. In a time increment \(s\) and three spatial increments \(x\), take the trial field
+\[
+ u_*(s,x)=u+v s+w_i x^i+\tfrac12 Xs^2+s x^i v_i+
+                 \tfrac12 x^ix^j w_{ij}.
+\]
+The only unknown is \(X\), a vector of fourteen accelerations. First differentiate the action in independent nodal values, then insert \(u_*\) in the resulting stencil. Evaluate the gauge terms exactly on \(u_*\) at the center. The limiting residual depends only on the second jet, so the quadratic replacement leaves that residual unchanged. The discrete residual uses no actual solution values at nonzero \(s\).
+
+On compact regular sets with \(g^{00}<0\), the derivative of the limiting residual with respect to \(X\) is the invertible matrix
+\[
+ J_0=\diag(-g^{00} I_{10}/2,g^{00}I_4).
+\]
+Write the limiting solution as \(X_0\). Proposition 3 gives a discrete residual \(J_0(X-X_0)+a^4 R\) with uniformly smooth \(R\) near \(X_0\). The implicit function theorem yields a unique nearby solution \(X_a=X_0+a^4\widetilde R\) with uniformly bounded first derivatives of \(\widetilde R\) on compact sets. For example, iteration \(X\mapsto X-J_0^{-1}\mathrm{residual}(X)\) has local Lipschitz constant \(O(a^4)\). The solve is local in space and explicit in time.
+
+\section{Convergence with shift}
+
+\textbf{Theorem.} Fix a smooth compatible reduced solution on \([0,T]\times\mathbb T^3\), with periodic components, a global potential and uniformly spacelike time slices. Assume the metric takes values in a compact subset of the Lorentzian range with \(g^{00}<0\). For the evolution below, with spatial step \(h\), evaluation step \(a=h\), time step \(\tau=h^2\) and initial error \(O(h^4)\) in the grid \(L^2\) norm,
+\[
+ \max_{n\tau\le T}\|U^n-U(n\tau,\cdot)|_{\rm grid}\|_{2,h}\le C_T h^4,\qquad
+ \|e\|_{2,h}^2=h^3\sum_z |e(z)|^2 .
+\]
+The evolved variables \(U\) are the fields and their first derivatives in the reduction below. The estimate is in exact arithmetic with exact local solves. Uniform \(O(h^4)\) additive perturbations of the computed rates are also allowed.
+
+\sub{Normal derivative variables}
+Define \(\beta^i=-g^{0i}/g^{00}\), \(B^{ij}=-g^{ij}/g^{00}\) and \(P^{ij}=B^{ij}+\beta^i\beta^j\). The matrix \(P\) is positive definite by the Schur complement of \(g^{00}\). In fact \(P^{ij}\) is the inverse induced metric multiplied by the squared lapse. The spatial block \(g^{ij}\) of the inverse spacetime metric may be indefinite.
+
+Use
+\[
+ U=(u,r,w_i),\qquad w_i=\partial_i u,\quad r=\partial_t u-\beta^i w_i .
+\]
+At a stage let \(D_i\) denote the centered difference with coefficients \((1,-8,0,8,-1)/(12h)\) on offsets \(-2,\dots,2\) in direction \(i\). Fill the polynomial with
+\[
+ v=r+\beta^i w_i,\qquad
+ v_i=D_i r+\beta^jD_jw_i+\dd\beta^j(u)[w_i]w_j,\qquad
+ w_{ij}=D_{(i}w_{j)} .
+\]
+The replacement of \(\partial_i w_j\) by \(\partial_jw_i\) in \(v_i\) uses equality of mixed derivatives on the exact solution. It specifies an extension off the derivative constraint. With \(X_h\) from Section 7, set
+\[
+ \dot u=v,\qquad \dot w_i=v_i,\qquad
+ \dot r=X_h-\dd\beta^i(u)[v]w_i-\beta^i v_i .
+\]
+The continuum acceleration on these trial coefficients is \(2\beta^i v_i+B^{ij}w_{ij}\) plus a smooth function of \(U\). Substitution gives the grid system
+\[
+ \begin{aligned}
+ \dot r&=\beta^iD_i r+P^{ij}D_i w_j+F_r(U)+h^4 R_h(U,DU),\\
+ \dot w_i&=D_i r+\beta^jD_j w_i+F_i(U).
+ \end{aligned}
+\]
+Here \(F_r,F_i\) contain no spatial differences and \(R_h\) is uniformly bounded in \(C^1\) on compact sets of its arguments. In particular the principal part has symmetrizer \(H=\diag(1,1,P)\) per field. For the full right side \(\mathcal F_h\) take the explicit midpoint step
+\[
+ U_*^n=U^n+\tfrac{\tau}2\mathcal F_h(U^n),\qquad
+ U^{n+1}=U^n+\tau\mathcal F_h(U_*^n).
+\]
+
+\sub{Stability}
+Bootstrap \(\|e\|_{2,h}\le h^3\) against exact samples at the beginning of a step. On a three-dimensional grid
+\[
+ \|e\|_\infty\le h^{-3/2}\|e\|_{2,h},\qquad
+ \|D e\|_\infty\le C h^{-5/2}\|e\|_{2,h}.
+\]
+The second bound holds for ordinary nearest-neighbor differences as well. The state and first differences therefore stay bounded. The stage increment is \(O(\tau)\) pointwise and its nearest-neighbor differences are \(O(\tau/h)\), so the same compact bounds hold at the midpoint.
+
+Freeze the coefficients at the numerical midpoint and let \(L_*=\sum_i A_*^iD_i\) denote the principal part. Each \(H_*A_*^i\) is symmetric and has bounded nearest-neighbor differences. Skew adjointness of \(D_i\) and a commutator estimate give
+\[
+ |\langle e,H_* L_*e\rangle_h|\le C\|e\|_{2,h}^2,\qquad
+ \|L_*\|_{2,h}\le C/h .
+\]
+Indeed twice the quadratic form is the sum of the forms of \([H_*A_*^i,D_i]\). Each stencil entry of this commutator is a bounded coefficient difference divided by \(h\), with a fixed number of entries per row and column.
+
+Compare with a numerical step started from the exact samples. For the two stage inputs differing by \(e_*\), the rate difference is \(L_* e_*+O_{2,h}(\|e_*\|_{2,h})\). Differences of coefficients multiply bounded derivatives of the reference stage, and the remainder has Lipschitz cost \(O(h^3)\) as a grid operator. The same reasoning at the initial time gives \(e_*=e+O_{2,h}(\tau\|e\|_{2,h}/h)\). The difference between the two outputs is therefore
+\[
+ e+\tau L_* e+O_{2,h}\big((\tau+\tau^2/h^2)\|e\|_{2,h}\big).
+\]
+Squaring in the midpoint energy, the principal term grows by a factor at most \(1+C(\tau+\tau^2/h^2)\). The energy matrices at both ends differ from \(H_*\) by \(O(\tau)\) since the rates stay bounded. Using \(\tau=h^2\) gives a one-step norm factor \(1+C'\tau\).
+
+\sub{Consistency and conclusion}
+In a step from exact samples, spatial consistency of the initial rate is \(O(h^4)\) pointwise. The difference between the exact half step and its time tangent is \(O(\tau^2)\) with first spatial derivatives of the same order. The numerical midpoint adds a further \(O(\tau h^4)\) stage error, whose next difference costs at most \(O(\tau h^3)\). Hence the local truncation error is \(O(\tau^3+\tau h^4)\). A bounded \(O(h^4)\) rate perturbation contributes at most \(O(\tau h^4)\) per step by the same stage estimate.
+
+For \(E_n=\|e_n\|_{H(U^n),h}\), the norm induced by the indicated symmetrizer, this yields
+\[
+ E_{n+1}\le(1+C\tau)E_n+C\tau h^4 .
+\]
+Uniform norm equivalence and summation prove the estimate, strictly improving the bootstrap. In particular the computed first differences of \(U\) converge uniformly by the inverse bound. Constraints evaluated on the reconstructed second jets then tend to zero. Exact discrete constraint preservation is not needed.
+
+The estimate concerns the reduced evolution on fields and rates. The polynomial lift in Section 2 need not be spatially periodic. It supplies local records whenever required. No stability estimate for solving the unreduced spacetime Euler stencil as a multistep recurrence has been used.
+
+\section{Radiation with a nonzero energy flux}
+For both numerical tests take the four columns of \(b\) to be \((1,.67s_i)^T\), with \(\sqrt3\,s_i\) the sign triples of product \(+1\). Use offsets \(ab e_i\), pull back \(g,A\) as \(b^Tg b,b^TA\) and divide the action density by \(|\det b|\). Set \(2\kappa=1\).
+
+For the first test vary just the spatial components of the metric and potential in the unreduced action. Take \(\Lambda=0\), Gaussian time and zero scalar potential. Now \(h\) denotes the spatial metric and \(K=\partial_s h/2\) at the origin. Set \(h=I\). Test
+\[
+ \begin{aligned}
+ h(s,x)&=I+2sK+\tfrac12s^2 X+\alpha|x|^2 I+2s(d\cdot x)I,\\
+ A(s,x)&=\tfrac12 B\times x+sE+\tfrac12s^2Y+\tfrac12 |x|^2 L .
+ \end{aligned}
+\]
+Here \(E_i=F_{0i}\). Write \(W=|E|^2+|B|^2,\ k=\Tr K\). At the event the spatial scalar curvature is \(-12\alpha\) and the mixed Ricci components are \(R_{0i}=-2d_i\). The constraints give \(12\alpha=k^2-\Tr K^2-2W,\ d=-E\times B\). The electric divergence vanishes there since \(E\) is spatially constant on the initial slice and the spatial metric has zero first derivatives at the event. This is a local test of constrained data, without a claim that the entire polynomial is a solution.
+
+\sub{An independent answer for comparison}
+At the origin the spatial Ricci block of spacetime is \(-4\alpha I+X/2+kK-2K^2\). Maxwell stress has zero trace. For the potential the spatial term is \(\Delta A-\nabla\operatorname{div}A=2L\) there. Thus
+\[
+ X=2[(W+4\alpha)I-2(EE^T+BB^T)-kK+2K^2],
+ \quad Y=(2K-kI)E+2L .
+\]
+Initialize all nine accelerations at zero. Use 24 link iterations and complex-step differentiation with imaginary increment \(10^{-20}\) on the fifteen incident stencils. Average over opposite orientations and solve for a zero of the resulting first variation with a hybrid root finder. Use
+\[
+ K=.01\begin{pmatrix}12&-3&2\\-3&-7&4\\2&4&9\end{pmatrix},
+ \quad(E,B,L)=.01\big((11,-7,8),(6,9,-12),(8,-1,-6)\big).
+\]
+\tab{rrr}{\textbf{Step \(a\)}&\textbf{Largest error in \(X,Y\)}&\textbf{Two-scale error}\\\midrule
+0.040&\(1.56\,10^{-4}\)&\(\cdots\)\\
+0.020&\(3.90\,10^{-5}\)&\(1.25\,10^{-8}\)\\
+0.010&\(9.75\,10^{-6}\)&\(8.20\,10^{-10}\)\\
+0.005&\(2.44\,10^{-6}\)&\(9.71\,10^{-11}\)}
+\note{The last column extrapolates the two solved accelerations as \((4X_a-X_{2a})/3\) and similarly for \(Y\). The general convergence construction instead extrapolates the operator before solving. The last digits are sensitive to roundoff.}
+
+
+\clearpage\section{Polarized electromagnetic waves}
+Impose two commuting spatial symmetries and a single polarization. Keep a \(2\pi\)-periodic coordinate \(z\) and an areal time \(t\). In the variables of Nungesser and Rendall write
+\[
+ \dd s^2=e^{2(l+p)}(-\dd t^2+\dd z^2)
+       +t^2e^{2p}\dd x^2+e^{-2p}\dd y^2,\qquad A=q\,\dd y.
+\]
+Start at \(t=1\) with \(q=.22\cos z+.09\cos2z\), and \(p,l,p_t,q_t=0\). These data obey the spatial constraint. The temporal constraint fixes \(l_t\).
+
+\sub{Finite loop evolution}
+Each site stores \((p,q,l,p_t,q_t)\). Use centred spatial differences from its two neighbours. The trial polynomial has three unknowns \((p_{tt},q_{tt},l_t)\). Use the mixed \(t,z\) derivatives from \(p_t,q_t\), and set trial \(l_{tt},l_{tz}\) to zero. They drop out of the three limiting equations. Reconstruct all four metric directions and the vector potential on each trial stencil.
+
+Compute the action derivatives at the centre with respect to \(p,q\) and an independent log lapse. The latter changes \(g_{00}\) only. Use the two orientations, seven link iterations, and three correction steps from zero using the leading diagonal Jacobian \((-4t,-4te^{2p},2)\). Advance by explicit midpoint to \(t=1.15\). For \(m\) sites take \(m/4\) time steps and \(a=.32/m\). The inverse area metric in the code is algebraically the contraction in Section 5.
+
+\tab{rrrr}{\textbf{Sites}&\textbf{Peak \(|p|\) at end}&\textbf{Largest state error}&\textbf{Last correction, max.}\\\midrule
+16&0.001045&\(2.84\,10^{-3}\)&\(3.62\,10^{-8}\)\\
+32&0.001249&\(7.19\,10^{-4}\)&\(4.12\,10^{-9}\)\\
+64&0.001277&\(1.80\,10^{-4}\)&\(4.69\,10^{-10}\)}
+\note{Maximum over all five state variables and matched sites against the independent 512-site reference in Section 11. This short run is separate from the general convergence construction.}
+
+
+\section{Independent continuum reference}
+Up to boundary terms and per unit coordinate area in \(x,y\), the reduced Lagrangian density for \(p,q\) is \(2t[p_t^2-p_z^2+e^{2p}(q_t^2-q_z^2)]\). The base conformal factor cancels from the flux factors. The field equations and the two remaining constraints give
+\[
+ \begin{aligned}
+ p_{tt}+p_t/t-p_{zz}&=e^{2p}(q_t^2-q_z^2),\\
+ q_{tt}+q_t/t-q_{zz}&=-2(p_tq_t-p_zq_z),\\
+ l_t&=t[p_t^2+p_z^2+e^{2p}(q_t^2+q_z^2)],\\
+ l_z&=2t[p_tp_z+e^{2p}q_tq_z].
+ \end{aligned}
+\]
+The first two Euler densities therefore have acceleration coefficients \(-4t,-4te^{2p}\). For a variation of log lapse the density is \(2\sqrt{-g}\,(\Ein_{nn}-2T_{nn})\), where \(n\) is the unit normal and \(T\) is the Maxwell tensor on the right of Section 7 before its factor two. This gives twice the residual of the \(l_t\) equation. These three factors supply the correction in Section 10.
+
+On the initial slice \(p_{tt}=-q_z^2\). Thus an inhomogeneous electromagnetic field drives a gravitational degree of freedom even when the latter has zero initial amplitude and rate. The second equation gives the feedback into the electromagnetic field.
+\plot{waves}
+\note{A separate, longer reference calculation at \(t=2\). The right panel subtracts the solution with \(p\) held at zero. The maximum change in \(q\) was \(2.25\,10^{-4}\). The left panel shows the metric variable \(p\).}
+
+\sub{Interior change of time coordinate}
+Integrate in \(t=s+\eta\sin z\sin^2[\pi(s-1)]\) for \(\eta=0,0.13\). The initial and final slices and their first derivatives agree. With \(b=t_s,\ c=t_z\), each derivative pair \(X_t^2-X_z^2\) times the Jacobian becomes \((1-c^2)X_s^2/b+2cX_sX_z-bX_z^2\), using \(z\)-derivatives at fixed \(s\). Evolve the corresponding momenta by fourth-order centred differences and fourth-order Runge–Kutta steps of size \((t_{\rm end}-1)/m\) on \(m\) sites. For \(d=(1-c^2)/b\) the momenta divided by four are \(t(d p_s+c p_z)\) and \(te^{2p}(d q_s+c q_z)\). They reduce to \(t p_t\) and \(t e^{2p}q_t\) on the common endpoints. The reference advances \(l_s=b\,l_t\) and monitors \(D_z l-l_z-c\,l_t\), with the last two derivatives supplied by the constraints.
+
+\note{At 32, 128 and 512 sites the largest difference in the final states was \(2.41\,10^{-4},1.05\,10^{-6},4.12\,10^{-9}\). The tilted run's spatial constraint residual reached \(9.08\,10^{-9}\) at 512 sites. These figures compare continuum solvers. Section 10 instead differentiates the loop action numerically.}
+
+\section*{Sources and reproducibility}
+For related discrete actions see \arx{2202.02486}{Kur and Glasser} and \arx{2208.13808}{Beltrán and Zapata}. For numerical evolution see \arx{1203.6443}{Sarbach and Tiglio}. The polarized reference is \arx{0901.4000}{Nungesser and Rendall}, equations 11–15, with \(p,q,l=\bar P,\chi,\bar\lambda\) respectively.
+
+The accompanying \texttt{replay} directory gives the Gram and projection tests in \texttt{record.py} and \texttt{project.py}. The latter also checks the symmetrizer at large shift. The action in \texttt{diamond.py} is used in \texttt{solve.py} and \texttt{network.py} for Sections 9 and 10. The continuum reference in \texttt{wave.py} is independent of this implementation.
+\end{document}

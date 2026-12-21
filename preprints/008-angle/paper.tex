@@ -1,0 +1,342 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\newcommand{\tab}[2]{\par{\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{5pt}\fontsize{10.6}{13.4}\selectfont\begin{tabularx}{\linewidth}{@{}#1@{}}\toprule #2\\\bottomrule\end{tabularx}\par}}
+\newcommand{\Tr}{\operatorname{tr}}\newcommand{\dd}{\mathrm d}\newcommand{\im}{\mathrm i}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2\ (\texttt{#1})}}
+\newcommand{\cof}{\operatorname{cof}}\newcommand{\sm}{\operatorname{Sym}}
+\newcommand{\sg}{\mathcal S}\newcommand{\HH}{\mathcal H}\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}\newcommand{\K}{\mathcal K}\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathbb R}\newcommand{\CP}{\mathbb C}\newcommand{\UU}{\mathcal U}
+\newcommand{\lie}{\mathcal L}\newcommand{\M}{\mathcal M}\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\epsilon}
+
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Ein}{\mathsf G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\so}{\boldsymbol\sigma}
+\newcommand{\dg}{\mathfrak g}
+\newcommand{\nf}{\mathsf n}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+\newcommand{\plot}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{008}
+\newcommand{\articletitle}{One Angle in Three Apparatuses}
+\hypersetup{pdftitle={One Angle in Three Apparatuses},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom\frenchspacing
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 21 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large Protection, area inversion and the cost of synchronization\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+A change of simultaneity can bend a slice of flat spacetime along a single axis. We ask when a reciprocal two-path measurement assigns it zero kinetic response. A four-port switch fixes the required phase by a different test, cancellation of every coupling to a selected doublet. The same cosine, \(1/3\), inverts the six oriented areas of a null tetrahedron. We derive the joint response away from calibration. In a simplex family the switch and area tests agree in every dimension. Adding the synchronization test with the electric flux density of Maxwell theory leaves three spatial dimensions. A change in the density law removes that restriction.
+\end{abstract}
+
+\section{Three calibrations}
+
+In Minkowski space write a spacelike graph \(t=f(x^1)\) with \(f'(0)=0\). Its intrinsic metric is flat by a change of the first coordinate. Its extrinsic curvature at the origin is \(f''(0)e_1e_1^T\), up to the choice of normal. A kinetic measurement proportional to \(\Tr K^2\) detects the bend. The combination \(\Tr K^2-(\Tr K)^2\) vanishes.
+
+We compare three devices with one adjustable parameter \(c=\cos\theta\), \(0<c<1\). They measure a matrix element, the quadratic response to a strain, and a contraction of curvature. For the specified arm weights the respective readings obey
+\[
+ \boxed{\quad \ell=\tfrac14(1-3c),\qquad
+ Q_{\rm axis}=\tfrac34-\frac1{12c^2},\qquad
+ \mathcal R_c(n)=R+8\ell\,\Ric(n,n).\quad}
+\]
+The last equality is a small-loop limit for a unit timelike observer \(n\). Each zero test fixes the same setting, provided one compares observers with distinct normal Ricci readings. The hypothesis that one control operates all three devices can be tested without tuning to a zero. We first construct the control at its distinguished value.
+
+\section{A visit to every port}
+
+Label the ports \(0,1,2,3\). On their three perfect matchings \(01|23,02|13,03|12\), put real amplitudes \(h=(a,b,c_0)\), with squared moduli \(p=(p_1,p_2,p_3)\) of sum one. The routing matrix
+\[
+ C_h=\im\begin{pmatrix}0&a&b&c_0\\-a&0&c_0&-b\\-b&-c_0&0&a\\-c_0&b&-a&0\end{pmatrix}
+\]
+is Hermitian and squares to the identity. Count the starting port and three hops. Toggle a separate bit for each port at each visit, starting from four zeroes. Selecting four ones retains exactly the paths visiting every port once. It preserves interference between the two orders of the intermediate ports.
+
+For initial port \(i\), final port \(l\ne i\) and intermediate ports \(j,k\), write \(C=C_h\). The products \(C_{lk}C_{kj}C_{ji}\) and \(C_{lj}C_{jk}C_{ki}\) equal \(-C_{li}\) times the two weights complementary to the matching containing \(il\). For \(0\to1\) these are \(b^2,c_0^2\). The same identity follows in each position from the displayed signs. The selected matrix is \(-C_{h(1-p)}\), with products taken componentwise. Its squared norm on any unit input is \(P=\sum p_i(1-p_i)^2\). At equal weights \(P=4/9\). Resolving both intermediate ports instead gives six exclusive paths of probability \(1/27\) each for a fixed initial port.
+
+\sub{A stronger condition}
+Attach a unitary \(K_i\) on a common internal space to each departure, so that \(U_{ji}=C_{ji}K_i\). Require
+\[
+ p_i>0\quad(i=1,2,3),\qquad \sum_{i=0}^3 K_i=0,\qquad
+ U_{\rm selected}=\mu U,\quad \mu\ne0 .
+\]
+The last equality holds as an operator on all inputs. We claim that it forces \(p_i=1/3\) and \(|\mu|=2/9\).
+
+For endpoints in matching \(r\), let \(s,t\) denote the other two matchings. Divide by \(C_{li}\) and cancel \(K_i\) on the right. Reversing the endpoints exchanges the two weights. Thus
+\[
+ p_s K_k K_j+p_t K_j K_k=-\mu I,\qquad
+ p_t K_k K_j+p_s K_j K_k=-\mu I .
+\]
+Adding gives \(\{K_j,K_k\}=-2\mu I/(1-p_r)\) for every pair in matching \(r\). Anticommuting \(K_i\) with the centring equation gives \(K_i^2=\mu\sum_r(1-p_r)^{-1}I\). This scalar has unit modulus. Dividing by its common square root gives Hermitian involutions \(\Gamma_i\) with
+\[
+ \{\Gamma_j,\Gamma_k\}/2=-r_{jk}I,\qquad
+ r_{jk}=|\mu|/(1-p_r),\qquad \sum_{k\ne j}r_{jk}=1.
+\]
+If \(p_s\ne p_t\), subtraction forces \(\Gamma_j,\Gamma_k\) to commute. Their unitary product would be \(-r_{jk}I\) with \(0<r_{jk}<1\). This proves the claim. The success probability is now \(4/81\).
+
+The three operators \(\sqrt3(\Gamma_0+\Gamma_i)/2\), \(i=1,2,3\), square to identity and anticommute in pairs. Scalars are excluded. A minimal realization takes the three Pauli matrices \(\sigma_i\), with \(\Gamma_A=n_A\cdot\so\), \(n_A=t_A/\sqrt3\), where \(t\) has sign rows \(+++,+--,-+-,--+\). This realization also satisfies the three-hop condition, by the displayed anticommutators.
+
+\section{Cancellation of an arbitrary coupling}
+
+Choose the positive route amplitudes \(1/\sqrt3\) and the Pauli realization above. Write \(C_*=C_{(1,1,1)/\sqrt3}\). With block columns, put
+\[
+ U=(C_*\otimes I_2)\diag_A(\Gamma_A),\qquad
+ V_0=\tfrac12\begin{pmatrix}I\\\im\sigma_1\\\im\sigma_2\\\im\sigma_3\end{pmatrix},
+ \qquad M=V_0V_0^\dagger .
+\]
+Indeed \(V_0^\dagger V_0=I_2\). Pauli multiplication gives
+\[
+ \tfrac12(U+U^\dagger)=\tfrac13 I-\tfrac43 M.
+\]
+For example each off-diagonal block is \((C_*)_{AB}(\Gamma_B-\Gamma_A)/2\), and the diagonal blocks vanish. Unitarity gives eigenvalue \(-1\) on \(M\) and \((1\pm\im\sqrt8)/3\) on its complement. The zero trace fixes each conjugate multiplicity at three. The sign and phase conventions matter. Replacing every \(K_i\) by \(-K_i\) preserves the complete-visit condition and reverses the whole spectrum. We reference phases to the doublet at \(-1\).
+
+\sub{Identification of the doublet}
+Let \(G\chi=(\sigma_i\chi)_{i=1}^3/\sqrt3\). This is an isometry into the space of vectors of spinors. Write \(u=\mathbf1/2\in\R^4,\ V=t/2,\ \widehat G=\binom{0}{G}\), using the last expression for block stacking. The orthogonal matrix \([u,V]\) gives the following unitary change of basis,
+\[
+ L=\diag(I,\im\sigma_1,\im\sigma_2,\im\sigma_3)
+ (C_*^\dagger\otimes I)U([u,V]\otimes I),\qquad L\widehat G=V_0 .
+\]
+Indeed the four blocks just before the final diagonal multiplier are \(\Gamma_A^2\chi/2\). Hence \(W=L^\dagger U L\) acts by \(-1\) on \(P=\widehat G\widehat G^\dagger\). To detune, keep the three spectral projectors and replace the conjugate eigenvalues by \(z,\bar z\) with \(z=c+\im s,\ s=\sqrt{1-c^2}\). Away from \(c=1/3\) this defines a controlled extension of the switch. The three-hop condition is imposed only at calibration.
+
+\sub{The generator}
+Use four auxiliary ports with uniform projector \(p_0=uu^\dagger\). In the two orientations let \(B_\pm=p_0\otimes I+(I-p_0)\otimes W^{\pm1}\). Given any Hermitian \(Z\), average the conjugated generators at one port \(A\). Orthogonality of the auxiliary projections gives
+\[
+ \D_W(Z)=\tfrac12\sum_\pm\langle A|B_\pm^\dagger(I\otimes Z)B_\pm|A\rangle
+ =\tfrac14 Z+\tfrac38(W^\dagger ZW+WZW^\dagger).
+\]
+Since \(WP=-P\) and \((W+W^\dagger)P^\perp=2cP^\perp\),
+\[
+ P\D_W(Z)P=PZP,\qquad
+ P\D_W(Z)P^\perp=\underbrace{\tfrac14(1-3c)}_{\ell}\,PZP^\perp .
+\]
+At \(c=1/3\), \(W\exp[-\im\delta\D_W(Z)]\) therefore preserves both subspaces for every duration. For normalized real weights \(w_0,w_+,w_-\) on the three conjugations, cancellation requires \(s(w_+-w_-)=0\) and \(w_0=c(w_++w_-)\). At this setting the weights are unique.
+
+Exact protection concerns evolution by the averaged generator. Averaging three output states can leak. For \(Z\) exchanging one unit doublet vector with one unit complement eigenvector, every conjugate evolution from the former gives the same escape probability \(\sin^2\delta\).
+
+\section{The two strain responses}
+Let \(h\) be a positive spatial metric in three dimensions, \(v=\sqrt{\det h}\) and \(C=h/v\). Maxwell electric energy is \(D^T C D/2\) per coordinate volume for flux density \(D\). Let \(a=C^{1/2}\), \(N>0\) be the lapse, \(\beta\) the shift, and \(\partial_\perp=(\partial_t-\lie_\beta)/N\), using density weight \(-1\) for \(C\). Define
+\[
+ X=\tfrac12 a^{-1}(\partial_\perp C)a^{-1},\qquad
+ K=\tfrac12 h^{-1}\partial_\perp h,\qquad K_o=aKa^{-1}.
+\]
+The determinant rule gives \(\partial_\perp v=v\Tr K\). Therefore \(X=K_o-\tfrac12(\Tr K)I\), or \(K_o=X-(\Tr X)I\). No commuting-matrix restriction is needed.
+
+On the six vector-spinor amplitudes put \(p=GG^\dagger,\ q=I-p,\ r_X=(X\otimes I_2)G\). Symmetry of \(X\) and the Pauli anticommutator give
+\[
+ r_X^\dagger r_X=\tfrac13\Tr(X^2)I_2,\qquad
+ G^\dagger r_X=\tfrac13\Tr(X)I_2 .
+\]
+Interfere \(zI\) and \(\bar z(q-p)\) at a balanced splitter. The exit blocks are
+\[
+ F_+=c q+\im s p,\qquad F_-=c p+\im s q .
+\]
+The two-by-two block matrix with diagonal \(F_+\) and off-diagonal \(F_-\) is unitary. With a fresh path flag at each passage the same-exit amplitudes are \(F_\pm^2\). Normalizing the shear coefficient to one gives
+\[
+ \begin{aligned}
+ \tfrac3{c^2}r_X^\dagger F_+^2r_X
+  &=Q_+(X) I_2=\left[\Tr X^2-\tfrac{(\Tr X)^2}{3c^2}\right]I_2,\\
+ -\tfrac3{s^2}r_Y^\dagger F_-^2r_Y
+  &=Q_-(Y) I_2=\left[\Tr Y^2-\tfrac{(\Tr Y)^2}{3s^2}\right]I_2 .
+ \end{aligned}
+\]
+A real amplitude is read against a phase reference. Replacing \(F_\pm^2\) by \(F_\pm^\dagger F_\pm\) removes the negative eigenvalue.
+
+\sub{How much of the reflection is necessary}
+Replace \(q-p\) by a unitary scalar \(e^{\im\phi}\) on each sector separately. For either exit the real part of the squared amplitude at \(\theta\) minus that at \(-\theta\) is \(\sin(2\phi)\sin(2\theta)/2\). Orientation independence allows only multiples of \(\pi/2\). At odd multiples both real outputs vanish on that sector. Requiring visibility on both sectors and different phases between them leaves the reflection up to an exchange of exits.
+
+\sub{Momentum}
+Write \(\M_\pm\) for the self-adjoint maps representing \(Q_\pm\) in the trace pairing. They are inverse for every \(0<c<1\). Indeed their eigenvalues on shear are one, and those on the scalar direction are \(-s^2/c^2,-c^2/s^2\). At calibration,
+\[
+ \M_+(X)=X-3\Tr X\,I,\qquad \M_-(Y)=Y-\tfrac38\Tr Y\,I .
+\]
+To interpret the signed response dynamically, take \(Y=a\Pi a\) for momentum density \(\Pi\) conjugate to \(C\), and select the first-order kinetic density
+\[
+ \Tr[\Pi(\dot C-\lie_\beta C)]-\tfrac{2\kappa N}{v}Q_-(Y)
+ =N[2\Tr(YX)-\tfrac{2\kappa}{v}Q_-(Y)],\qquad\kappa>0.
+\]
+Stationarity in \(Y\) gives \(Y=v\M_+(X)/(2\kappa)\). At calibration elimination gives precisely the ADM kinetic density
+\[
+ \frac{Nv}{2\kappa}Q_+(X)=\frac{N\sqrt{\det h}}{2\kappa}
+ [\Tr K^2-(\Tr K)^2].
+\]
+This identification specifies a kinetic term. It leaves the spatial potential and the constraint dynamics open.
+
+\section{A change of simultaneity}
+
+For a unit spatial vector \(n\) set \(K_o=nn^T\). Then \(X=nn^T-I/2\), so with \(\lambda=1/(3c^2)\)
+\[
+ Q_{\rm axis}=\tfrac{3-\lambda}4
+       =-\frac{6\ell(1-2\ell)}{(1-4\ell)^2}.
+\]
+The derivative with respect to signed leakage at \(\ell=0\) is \(-6\). With the same \(c\), the zero of this response and the cancellation of arbitrary couplings are equivalent.
+
+\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=.85\linewidth]{tune.pdf}\par\raggedright
+\note{Both readings vary with the same control. The left-hand quantity is an amplitude coefficient before exponentiation. The right-hand quantity is the normalized response to \(nn^T\).}
+\end{minipage}
+
+
+\sub{Dimension test}
+For any integer \(d>1\) extend the auxiliary switch to \(d+1\) uniform ports. Assume a protected subspace at eigenvalue \(-1\) and complementary real part \(c\) as above. The mixed coefficient is \((1-dc)/(d+1)\). Thus protection requires \(c=1/d\). We do not require a three-hop walk in other dimensions.
+
+Use Hermitian Clifford matrices \(\{\gamma_i,\gamma_j\}=2\delta_{ij}I\) and the isometry \(G_d\chi=(\gamma_i\chi)_i/\sqrt d\). The same calculation replaces the two factors of three in the contractions of \(r_X\) by \(d\). At protection,
+\[
+ Q_+^{(d)}(X)=\Tr X^2-\frac{(\Tr X)^2}{d c^2}=\Tr X^2-d(\Tr X)^2 .
+\]
+Keep the Maxwell flux cost \(C=h/\sqrt{\det h}\). Then \(X=K_o-\tfrac12(\Tr K_o)I\) in every dimension. At \(K_o=nn^T\), \(X^2=I/4\). Hence
+\[
+ \boxed{\quad Q_+^{(d)}(nn^T-I/2)=\tfrac d4-d(1-d/2)^2
+ =-\tfrac14 d(d-1)(d-3).\quad}
+\]
+At fixed velocity the lapse derivative of \(NQ_+(X)\) is \(-Q_+(X)\), by homogeneity. Requiring this derivative to vanish on the flat graph of Section 1 leaves exactly \(d=3\). At \(d=2\) the flux cost also loses the volume, since \(\det C=1\).
+
+\sub{A counterfamily}
+In a fixed volume convention replace the density law by \(h/(\det h)^w\). Now \(X=nn^T-wI\) at unit bend, giving
+\[
+ Q_+^{(d)}(X)=(d-1)\big[-1+2(d+1)w-d(d+1)w^2\big].
+\]
+Taking \(w=(1\pm1/\sqrt{d+1})/d\) passes the test in every dimension. Such a replacement changes the density weight. For electric flux of weight one the Hamiltonian density has weight \(2-2w\), forcing \(w=1/2\) in the absence of another volume factor.
+
+\section{Six oriented areas}
+
+At a spacetime event of signature \((-+++)\), choose an orthonormal frame with unit future normal \(n\). Let \(s_A\) be the spatial vectors with components \(t_A/\sqrt3\) and let \(k_A=n+s_A\). On the four labels write \(\Pi_0=uu^T,\ D_0=I-\Pi_0\) and
+\[
+ G_0=(k_A\cdot k_B)=-4\Pi_0+\tfrac43D_0 .
+\]
+For any \(G\), the area overlap matrix \(M_G=\wedge^2G\) has entries \(G_{AC}G_{BD}-G_{AD}G_{BC}\) for ordered labels \(A<B,\ C<D\). Put \(P_s=\wedge^2D_0,\ P_m=I-P_s\). These rank-three projections select spatial and mixed areas. Since the area eigenvalues are \(16/9,-16/3\),
+\[
+ M_{G_0}^{-1}=\tfrac9{16}(P_s-\tfrac13P_m).
+\]
+Keep the reference amplitude on \(P_s\). On \(P_m\) reverse the sign and average the two phases \(z,\bar z\). After unit response calibration on the spatial sector the resulting map \(B_c\) obeys
+\[
+ B_c=\tfrac9{16}(P_s-cP_m),\qquad
+ B_cM_{G_0}=I-(1-3c)P_m .
+\]
+Thus every area is recovered from its overlaps exactly when the mixed coupling in Section 3 vanishes. In dimension \(d\), \(d+1\) regular simplex directions have pairwise inner product \(-1/d\). Their corresponding null Gram eigenvalues are \(-(d+1)\) and \((d+1)/d\). The ratio of mixed to spatial inverse eigenvalues is \(-1/d\). Area recovery and switch protection agree for every \(d>1\).
+
+\sub{Curvature}
+Choose a smooth Lorentzian metric and coordinate vectors at the event equal to the four null legs. Let \(H_{AB}\) be Levi-Civita holonomy around a coordinate square of parameter side \(a\), oriented so \(H_{AB}=I+a^2R_{AB}+O(a^3)\). Since \(H_{AB}^TG_0H_{AB}=G_0\), the first index pair of the following expression is antisymmetric,
+\[
+ L_{CD,AB}=\frac{[G_0(H_{AB}-H_{AB}^{-1})]_{CD}}{2a^2}
+ =R_{CDAB}+O(a),\qquad C<D,\quad A<B .
+\]
+Contracting over unordered pairs gives \(2\Tr(M_{G_0}^{-1}L)\to R\). At finite spacing a change of coordinates on the same six stored area labels transforms both matrices by congruence and preserves this trace. Cutting new coordinate squares is a different operation and need only agree in the limit.
+
+Under the orthogonal label change \([u,V]\) the legs become \(2n\) and \(2e_i/\sqrt3\). Thus \(\Tr(P_mL)\to(16/3)\sum_iR_{0i0i}=(16/3)\Ric(n,n)\) in the orthonormal frame. Subtracting the calibrated contraction yields
+\[
+ \mathcal R_c(n)=\lim_{a\to0}2\Tr(B_cL)
+ =R+2(1-3c)\Ric(n,n).
+\]
+Omit any one contact and normalize the sum of the other three. The observer
+\[
+ n'=\tfrac1{\sqrt8}(3n-s_A)
+\]
+has relative speed \(1/3\). Rebuild the null tetrahedron in that observer's frame. Agreement of the two readings on all curvature tensors forces \(c=1/3\). For example, take Ricci proportional to the square of the time covector of the first observer. Such a Ricci tensor can be realized locally by prescribing the quadratic metric jet in normal coordinates.
+
+\sub{What tetrahedral invariance allows}
+Under proper tetrahedral rotations the spatial and mixed bivector triples are equivalent copies of the spatial vector representation. Any matrix commuting with its three axial half-turns is diagonal. Commutation with the cyclic permutation then makes it scalar. A linear invariant of algebraic curvature is therefore a sum of block traces. The mixed traces vanish by the first Bianchi identity, and the remaining two are spanned by \(R\) and \(\Ric(n,n)\). Thus the same observer comparison selects the scalar curvature up to scale in this whole linear class.
+
+\section{A joint measurement}
+
+Normalize shear to one. At fixed port geometry, detune the same angle in the switch, strain and area experiments. Measure the signed matrix element ratio \(\ell\) of Section 3, the trace subtraction \(\lambda\) of Section 5 and the difference
+\[
+ D=\frac{\mathcal R_c(n)-\mathcal R_c(n')}{\Ric(n,n)-\Ric(n',n')}.
+\]
+Use an independently calibrated curvature tensor with nonzero denominator. A pure shear and the isotropic rate \(X=I\) determine the strain coefficient via \(Q_+(I)=3-9\lambda\). Eliminating \(c\) gives two constraints,
+\[
+ \boxed{\qquad D=8\ell,\qquad \lambda(1-D/2)^2=3 .\qquad}
+\]
+For example \(\ell=0.01\) predicts \(D=0.08\) and \(\lambda=3.255208\ldots\). Measuring only leakage probability loses the sign. Three independently tuned devices can share a zero without obeying these two constraints under a scan.
+
+\section{The approach to equal weights}
+
+There is a second experiment. Here the variables are the three scalar routing weights of Section 2. Conditional on a successful scalar visit, reuse the normalized output matrix as the next routing matrix, ignoring its overall sign. The recursion is
+\[
+ p'_i=\frac{p_i(1-p_i)^2}{P},\qquad P=\sum_i p_i(1-p_i)^2.
+\]
+This prescription updates the apparatus. Repetition of a fixed linear walk on an input state would leave the apparatus unchanged.
+
+\sub{Uniform convergence away from the boundary}
+Let \(m>0\) be the smallest initial weight. Write \(S_i\) for the transposition of \(j,k\) with \(i,j,k\) cyclic. Expansion gives
+\[
+ p'=\sum_i\omega_i S_i p,\qquad
+ \omega_i=p_jp_k(1+p_i)/P,\qquad \sum_i\omega_i=1 .
+\]
+The minimum cannot fall, so \(\omega_i\ge m^2\) since \(P\le1\). Each row of the transition matrix contains every \(\omega_i\) once. Subtract \(m^2\) from every entry. This subtracts the same number from all output components, leaving nonnegative row sums \(1-3m^2\). Hence
+\[
+ \operatorname{range}(p^{(n)})\le(1-3m^2)^n\operatorname{range}(p^{(0)}).
+\]
+A zero weight remains zero. The estimate is in the number of successful updates.
+
+\sub{Statistical readout}
+Give edge \(AB\) the report probability \(W_{AB}\) of its matching and put \(W_{AA}=0\). Each event at \(A\) independently chooses a neighbour and reports the unordered pair. For independent Poisson inputs with means \(1+\epsilon v_A\) the pair counts are independent Poisson variables of means \(W_{AB}[2+\epsilon(v_A+v_B)]\), by Poisson splitting. At zero the input information is \(v^Tv\), the retained information is
+\[
+ v^T K_pv=\tfrac12\sum_{A<B}W_{AB}(v_A+v_B)^2,\qquad K_p=\tfrac12(I+W).
+\]
+Choose four times lost minus retained information as the signed form \(G_p=4(I-2K_p)=-4W\). This is a calibration convention. In the common and contrast basis \(T=[u,V]\),
+\[
+ T^T G_pT=4\diag(-1,x_1,x_2,x_3),\qquad x_i=1-2p_i .
+\]
+Every individual port is null, even when the form has two negative directions. The signature is Lorentzian precisely for \(\max p_i<1/2\), reached after finitely many updates for positive input. Equal weights give \(G_0\) of Section 6.
+
+\sub{Six gains before equilibrium}
+For \(x_1x_2x_3\ne0\), the area metric in this basis has entries \(-16x_i\) and \(16x_ix_j\) on \(0i\) and \(ij\) respectively. Two inverse entries sharing leg \(i\) give
+\[
+ r_j=\frac{(M_{G_p}^{-1})_{0i,0i}}{(M_{G_p}^{-1})_{ij,ij}}=-x_j .
+\]
+The statistic \(r_j\) extends algebraically through degeneracy. The inverse itself does not. If a single ratio works on all pairs, the three \(x_j\) coincide, so each is \(1/3\).
+
+\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=.85\linewidth]{bias.pdf}\par\raggedright
+\note{Left, initial weights \((.76,.19,.05)\). Shading indicates a weight above one half. Right, the range of the three ratios is twice the range of the weights. At step two the weights are \((.357751,.279311,.362938)\) to six places.}
+\end{minipage}
+
+
+\sub{A quadratic residual}
+Write \(p_i=1/3+\delta_i\), \(\sum\delta_i=0\). Set \(E^2=\sum_i(r_i+1/3)^2\), \(u_2=\sum\delta_i^2,\ u_3=\sum\delta_i^3\), so \(E^2=4u_2\). Expanding each unnormalized update gives
+\[
+ p_i(1-p_i)^2=4/27-\delta_i^2+\delta_i^3,\qquad P=4/9-u_2+u_3 .
+\]
+The deviations are roots of \(z^3-u_2z/2-u_3/3=0\), hence \(\sum\delta_i^4=u_2^2/2\). Subtract the mean and square to obtain
+\[
+ P\delta_i'=-(\delta_i^2-u_2/3)+u_2\delta_i/2,\qquad
+ P^2(E')^2=4\left(u_2^2/6-u_2u_3+u_2^3/4\right).
+\]
+Since \(|u_3|\le u_2^{3/2}\), all directions have the same leading coefficient,
+\[
+ \boxed{\qquad E'=\frac{9}{8\sqrt6}E^2+O(E^3).\qquad}
+\]
+\tab{Xrrr}{\textbf{Preparation \(\delta/t\)}&\multicolumn{3}{c}{\textbf{Ratio \(E'/E^2\) at \(t\)}}\\
+ &\(10^{-2}\)&\(10^{-3}\)&\(10^{-4}\)\\\midrule
+\((1,-1,0)\)&0.459555&0.459282&0.459279\\
+\((2,-1,-1)\)&0.446097&0.457908&0.459142\\
+\((-2,1,1)\)&0.473704&0.460663&0.459417}
+
+The shared-weight hypothesis can be tested by measuring the six area gains independently before and after the visit. Computing them solely from the routing weights would enforce the identity. This scalar recursion makes no assertion about a non-centred spinor apparatus.
+
+\section*{Sources and reproducibility}
+See P. Zanardi, \arx{quant-ph/9809064}{Symmetrizing Evolutions}. For the kinetic comparison see R. Arnowitt, S. Deser and C. Misner, \arx{gr-qc/0405109}{The Dynamics of General Relativity}, and É. Gourgoulhon, \arx{gr-qc/0703035}{3+1 Formalism and Bases of Numerical Relativity}. We take positive \(K\) for expansion.
+
+Run the Python files in \texttt{replay} with Python 3.12, NumPy 2.3.5 and SymPy 1.14.0. They test complete visits, the two strain responses, 10,000 positive routing preparations and 1,176 exact rational triples. For Lean 4.35.0 the \texttt{Selection} and \texttt{Recovery} files check scalar identities and interval estimates. \texttt{Areas} and \texttt{Renewal} check projector identities, contractions and coefficient relations. The angle identification and the choice of kinetic density are physical inputs.
+\end{document}

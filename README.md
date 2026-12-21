@@ -28,9 +28,51 @@ Give each link a finite counter. Leave the number of settings open. A balance te
 
 [Proofs and examples](preprints/004-balance/)
 
+### 005 · [The Law That Fools Every Lapse Test](preprints/005-lapse/paper.pdf)
+
+A curvature correction passes every lapse comparison at fixed normal. Change only the third derivative of the slice and it appears in the shift. Six directions determine all 21 coefficients of the remaining Hessian. Five leave a kernel.
+
+[Proofs and calculations](preprints/005-lapse/)
+
+### 006 · [Gravity and Light in a Six-Mode Plane](preprints/006-plane/paper.pdf)
+
+Six candidate metric readings commute at a symmetric plane. Move away and one bracket grows as 5t²/2 + O(t³). Taking the same readings at a momentum midpoint gives six commuting coordinates on an open set.
+
+[Proofs and calculations](preprints/006-plane/)
+
+### 007 · [One Record per Corner](preprints/007-corner/paper.pdf)
+
+Two paths reach the same vertex. Must they carry a vector there in the same way? Endpoint agreement and metric compatibility determine each short link. The discrepancy around a square measures curvature.
+
+[Proofs and calculations](preprints/007-corner/)
+
+### 008 · [One Angle in Three Apparatuses](preprints/008-angle/paper.pdf)
+
+A four-port switch cancels a coupling at the same cosine that inverts the areas of a null tetrahedron. The coincidence persists for a simplex in other dimensions. A third measurement separates them.
+
+[Proofs and calculations](preprints/008-angle/)
+
+### 009 · [Finding the Lunar Nodes Underground](preprints/009-nodes/paper.pdf)
+
+One gravity gradient puts the Moon on a line. A second, ordered in time, can orient its orbit. A separate test on 17,478 reduced laser ranges changes its answer when the background fit changes.
+
+[Proofs and calculations](preprints/009-nodes/)
+
+### 010 · [Which Figures Can a Vibration Draw?](preprints/010-figures/paper.pdf)
+
+A single tone draws at most an ellipse. How many directions transmit every shear equally? Even with arbitrary positive weights, six are necessary. At six the weights agree and the lines join opposite vertices of an icosahedron.
+
+[Proofs and calculations](preprints/010-figures/)
+
+### 011 · [A Click Cannot Determine a Stiffness](preprints/011-stiffness/paper.pdf)
+
+Two pulses can give identical measurement statistics and different energy curvatures. Two lattice excitations can match in rest energy and inertial mass and still give opposite signs for the first directional correction.
+
+[Proofs and calculations](preprints/011-stiffness/)
+
 ---
 
-Each paper stands alone. The [proof index](lean/coverage.json) maps 27 Lean declarations to their precise claims. The papers also contain analytic proofs and reproducible calculations. These are versioned preprints, open to correction.
+Each paper stands alone. The [proof index](lean/README.md) distinguishes the analytical arguments from 101 mapped Lean declarations. The [verification guide](VERIFY.md) covers both compilers and all 43 Python calculations.
 
 For a counterexample, earlier result or failed check, [open an issue](https://github.com/tippa024/vajra-preprints/issues) with the paper number and the exact claim. Individual citations accompany each paper.
 
