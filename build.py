@@ -1,4 +1,4 @@
-"""Rebuild any paper, or all eleven, with Python 3.10+ and XeLaTeX."""
+"""Rebuild any paper, or all fifteen, with Python 3.10+ and XeLaTeX."""
 import os
 from pathlib import Path
 import shutil
@@ -10,7 +10,7 @@ base = Path(__file__).resolve().parent
 inputs = sorted((base / "preprints").glob("*/paper.tex"))
 wanted = {str(int(s)).zfill(3) for s in sys.argv[1:]}
 if wanted - {p.parent.name[:3] for p in inputs}:
-    raise SystemExit("Choose a paper number from 1 to 11")
+    raise SystemExit("Choose a paper number from 1 to 15")
 with tempfile.TemporaryDirectory() as tmp:
     env = os.environ.copy()
 
@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory() as tmp:
         for figure in p.parent.glob("*.pdf"):
             if figure.name != "paper.pdf":
                 shutil.copy(figure, work / figure.name)
-        date = "1797811200" if int(p.parent.name[:3]) >= 5 else "1797206400"
+        date = "1797897600" if int(p.parent.name[:3]) >= 12 else "1797811200" if int(p.parent.name[:3]) >= 5 else "1797206400"
         env["SOURCE_DATE_EPOCH"] = os.environ.get("SOURCE_DATE_EPOCH", date)
         for _ in range(2):
             pr = subprocess.run(["xetex", "-fmt=xelatex", "-no-shell-escape", "-halt-on-error",

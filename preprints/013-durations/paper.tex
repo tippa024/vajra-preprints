@@ -1,0 +1,337 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+\newcommand{\plot}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{013}
+\newcommand{\articletitle}{What Three Return Durations Remove}
+\hypersetup{pdftitle={What Three Return Durations Remove},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom\frenchspacing
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 22 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large Two subtractions and a spectral calibration\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+A signed combination of three Dirac heat traces cancels the massless
+volume coefficient and the first flat lattice correction. Matching the
+surviving Einstein and Maxwell coefficients for one minimally coupled
+Dirac species gives \(G/t=14\alpha_{\rm em}\) in natural units.
+A fourth duration that cancels the next lattice correction changes 14
+to 30. A fifth can restore 14. Two independent torus perturbations
+give a normalization-free test of the chosen filter. Their leading
+fractional deficits have ratio \(21/10\) for the three-duration rule.
+A wavelength comparison determines the diffusion scale relative to
+a calibrated length. Massive thresholds and an independent vacuum
+term survive.
+\end{abstract}
+
+\section*{From a binary return to a trace}
+Let \(D=D^\dagger\) act on a finite-dimensional complex Hilbert space.
+Let \(\epsilon_j\) be independent equiprobable signs. For \(t>0\)
+of dimension length squared and \(m\) trials in series,
+\[
+ \mathbb E\exp\left(i\sqrt{2t/m}\sum_{j=1}^m\epsilon_j D\right)
+ =\cos(\sqrt{2t/m}\,D)^m\longrightarrow e^{-tD^2}.
+\]
+Diagonalization reduces the limit to
+\(m\log\cos(\sqrt{2t/m}\lambda)
+=-t\lambda^2-t^2\lambda^4/(3m)+O(m^{-2})\)
+at fixed bounded spectrum. A reference arm reads the real overlap.
+Summing over an orthonormal input basis with unit weights gives
+\(H(t)=\operatorname{Tr}e^{-tD^2}\). Squaring the overlap before
+averaging gives a different observable. At unbounded spectrum the
+finite product need not be trace class. The limit above precedes any
+removal of the spectral cutoff.
+
+A basis-neutral linear functional of the mean return has the form
+\(\operatorname{Tr}(WB)\) with \(W\) scalar, since phases and
+permutations in a basis force diagonality and equal diagonal entries.
+Unit weight fixes the scalar. Site permutations alone allow a larger
+commutant. Selecting this trace and using a signed combination of its
+values as an action are separate assumptions. The construction belongs
+to the spectral-action setting \cite{CC}.
+
+\section*{Two rejected powers}
+Write \(TH(t)=H(2t)\). A polynomial \(P(T)\) multiplies \(t^{-j}\) by
+\(P(2^{-j})\). Cancel the four-dimensional volume term \(t^{-2}\) and
+a particular lattice artifact \(a^2t^{-3}\), and retain the curvature
+coefficient of \(t^{-1}\) unchanged. Interpolation gives the only
+polynomial of degree at most two with those properties,
+\[
+ P(x)=\frac{(x-1/4)(x-1/8)}{(1/2-1/4)(1/2-1/8)}
+ =\frac{1-12x+32x^2}{3}.
+\]
+In particular \(P(1)=7\). Signed weights are necessary since strictly
+positive returns cannot cancel a positive leading volume coefficient.
+
+On a closed smooth Riemannian spin four-manifold take one massless
+four-component complex Dirac operator \(D_A\) with covariant derivative
+\(\nabla+ieA\). Write \(F=dA\) locally and \(F^2=F_{\mu\nu}F^{\mu\nu}\).
+In the convention \(D_A^2=-(\nabla_A^2+E)\), the integrated heat
+coefficients \cite{Vas,DvS} give
+\[
+ H(t)=\frac{1}{16\pi^2}\int dV
+ \left[\frac4{t^2}-\frac R{3t}+\frac{2e^2}3F^2+\mathcal R_4\right]
+ +O(t).
+\]
+Indeed \(\operatorname{tr}E=-R\) and \(\operatorname{tr}I=4\).
+The gauge terms of \(\operatorname{tr}E^2\) and
+\(\operatorname{tr}\Omega_{\mu\nu}\Omega^{\mu\nu}\) are \(2e^2F^2\)
+and \(-4e^2F^2\), with weights \(1/2\) and \(1/12\).
+Here \(\Omega\) is connection curvature and, up to integrated
+divergences,
+\(\mathcal R_4=(5R^2-8|\mathrm{Ric}|^2-7|\mathrm{Riem}|^2)/360\).
+
+For any polynomial \(Q\) satisfying \(Q(1/4)=0,\ Q(1/2)=1\),
+write \(w=Q(1)>0\). The signed action of weight \(b>0\) is
+\[
+ bQ(T)H(t)=\frac b{16\pi^2}\int dV
+ \left[-\frac R{3t}+w\left(\frac{2e^2}3 F^2+\mathcal R_4\right)\right]
+ +O(t).
+\]
+Retaining just the two-derivative terms and matching to
+\(-R/(16\pi G)+F^2/4\) yields
+\[
+ G=\frac{3\pi t}{b},\qquad be^2=\frac{6\pi^2}{w},\qquad
+ \boxed{\frac Gt=2w\alpha_{\rm em}},\qquad
+ \alpha_{\rm em}=\frac{e^2}{4\pi}.
+\]
+Thus \(P\) gives 14. This is a common-scale matching condition in
+\(\hbar=c=1\) units, with no independent bare contributions. For \(n\)
+equally weighted massless species of charges \(e q_s\), the right
+side acquires the factor \(n^{-1}\sum_s q_s^2\), by summing the two
+coefficients. A numerical comparison to low-energy couplings would
+also require a specified running and threshold prescription.
+
+\paragraph{A mass obstruction.}
+For \(D_A^2+\mu^2 I\), the trace gains \(e^{-\mu^2t}\). If its original
+volume coefficient is \(A_0\), the signed trace retains
+\(-\mu^2 A_0/t\). Every scalar filter retaining \(t^{-1}\) retains
+this term, since it has exactly the curvature scaling. Likewise any
+such filter deleting all of \(\mathcal R_4\) by its scale also deletes
+the Maxwell term. A cosmological term added independently to the action
+is unconstrained by the subtraction.
+
+\section*{A regulator and a choice of coefficient}
+Consider the dimensionless free squared symbol
+\[
+ L(k)=\sum_{\nu=1}^4\sin^2 k_\nu+
+ \frac1{144}\left(\sum_{\nu=1}^4(1-\cos k_\nu)\right)^4,
+ \qquad k\in[-\pi,\pi)^4.
+\]
+The eigenvalue of the squared generator is \(L/a^2\). At a corner with
+\(s\) components equal to \(\pi\) modulo \(2\pi\) the excitation
+energy is \(s^2/(3a)\). Only zero is gapless. Put \(z=t/a^2\) and
+\[
+ B(z)=(4\pi z)^2\int_{[-\pi,\pi)^4}\frac{d^4k}{(2\pi)^4}
+ e^{-zL(k)}.
+\]
+The unique minimum controls the asymptotic expansion. The lift starts
+at order \(|k|^8\) and contributes first at relative order \(z^{-3}\).
+For each sine term, set \(k_\nu=y/\sqrt z\) and integrate against
+\(e^{-y^2}/\sqrt\pi\). The coefficients of \(z^{-1},z^{-2}\) are
+\(\langle y^4\rangle/3=1/4\) and
+\(\langle y^8\rangle/18-2\langle y^6\rangle/45=9/32\).
+Taking four factors gives
+\[
+ B(z)=1+z^{-1}+\tfrac32 z^{-2}+O(z^{-3}),\qquad
+ \frac{B(z)-3B(2z)+2B(4z)}3=\frac{3}{16z^2}+O(z^{-3}).
+\]
+The second expression is the filtered residual divided by the
+unfiltered leading volume at \(t\). A midpoint sum with 256 samples
+per axis gives \(0.1122674,\ 0.0326362,\ 0.0010445,\ 0.00001260\)
+at \(z=16,32,64,128\), respectively. Resolving weak curvature
+requires this residual to be small compared with \(t|R|/12\) in
+these units. The calculation controls the flat symbol only.
+
+To remove the next flat artifact \(a^4t^{-4}\) as well, interpolation
+with four durations forces
+\[
+ P_4(x)=P(x)\frac{x-1/16}{1/2-1/16},\qquad P_4(1)=15.
+\]
+Thus the same matching convention now yields \(G/t=30\alpha_{\rm em}\).
+With five durations, retaining the value \(w=7\) selects
+\[
+ P_5(x)=P_4(x)\frac{23-16x}{15}.
+\]
+The last constraint is imposed independently. More generally, using
+\(r\) consecutive roots \(2^{-j}\) for \(j=2,\ldots,r+1\) in the
+minimal normalized polynomial gives
+\[
+ w=\prod_{j=2}^{r+1}\frac{1-2^{-j}}{1/2-2^{-j}}
+   =2^{r+1}-1 .
+\]
+This telescoping sequence specifies what changes when another artifact
+is rejected. The dyadic schedule and the rule of minimum degree are
+physical inputs if the coefficient is to be universal.
+
+\section*{Two independent shape derivatives}
+Take a periodic spin structure on a flat four-torus of side \(2\pi L_0\).
+Use angular coordinates \(x,y,z,w'\) of period \(2\pi\) and
+\(u=t/L_0^2\). For a shear use
+\[
+ ds^2=L_0^2(dx^2+e^{2f}dy^2+e^{-2f}dz^2+dw'^2),
+ \qquad f=\epsilon\cos x.
+\]
+The two spin-connection traces cancel. With \(p_\nu=-i\partial_\nu\)
+and Hermitian Euclidean Clifford matrices,
+\[
+ L_0 D=\gamma^1 p_x+\gamma^2 e^{-f}p_y+
+ \gamma^3 e^{f}p_z+\gamma^4 p_{w'} .
+\]
+Its metric has \(L_0^2R=-2(f')^2\). For the gauge test use the flat
+metric and replace \(p_y\) by \(p_y+\epsilon\cos x\), absorbing the
+charge into the potential. The averages of \(L_0^2R\) and
+\(L_0^4e^2 F^2\) in the respective tests are \(-\epsilon^2\) and
+\(\epsilon^2\). The leading coefficients of \(\epsilon^2\) in the
+single return are therefore \(\pi^2/(3u)\) and \(2\pi^2/3\).
+
+Compress the first-order operator to labels \(-m,\ldots,m\) on
+every axis before squaring. Define
+\[
+ (Z,M,N)=\sum_{k=-m}^m(1,k^2,k^4)e^{-uk^2},\qquad
+ b_m=e^{-um^2},\qquad
+ J=\sum_{k=-m}^{m-1}\frac{e^{-uk^2}-e^{-u(k+1)^2}}{2k+1}.
+\]
+The exact shear and gauge coefficients at fixed cutoff are
+\begin{align*}
+ C_g&=4Zu\left[-2MZ(Z-b_m/2)
+ +(2NZ-2M^2+MZ/2)J\right],\\
+ C_\gamma&=4Zu\left[-Z^2(Z-b_m)/2+(MZ+Z^2/4)J\right].
+\end{align*}
+For verification expand the compressed square as
+\(L_0^2D^2=L_{\rm free}+\epsilon V+\epsilon^2W+\cdots\).
+At \(p_x=k,\ p_y=l,\ p_z=n\), let \(d_k\) count retained neighbours.
+Multiplication by \(\cos x\) shifts by one with weight \(1/2\).
+The diagonal spin averages of \(W\) are
+\((l^2+n^2)(1/2+d_k/4)\) and \(d_k/4\).
+They enter with weight \(-u\) times the free heat kernel.
+For each pair \(k,k+1\), the spin averages of
+\(V_{k,k+1}V_{k+1,k}\) are
+\((n^2-l^2)^2+(n^2+l^2)/4\) and \(l^2+1/4\).
+The trace second variation for this pair multiplies each expression
+by \(u\) times the corresponding summand of \(J\) and the transverse
+heat weight. Summing over the four spin components and transverse
+momenta gives the two formulas.
+
+\section*{Determining the scale without using Newton's constant}
+First remove the Fourier cutoff at fixed \(u\). Define
+\(F_0(u)=\int_0^1 e^{-u s(1-s)}\,ds\).
+The identity
+\[
+ J=u\int_0^1 e^{-u s(1-s)}
+ \sum_{k\in\mathbb Z}e^{-u(k+s)^2}\,ds
+\]
+follows by integrating each divided difference. By Poisson summation,
+the shifted sum is \(\sqrt{\pi/u}(1+O(e^{-\pi^2/u}))\) uniformly
+in \(s\). Also \(M=-Z'\) and \(N=Z''\). Substituting into the exact
+coefficients gives, up to terms smaller than any power of \(u\),
+\begin{align*}
+ \frac{3uC_g}{\pi^2}&=\frac{12}u[(1+u/4)F_0(u)-1]
+ =1-\frac3{10}u+\frac1{28}u^2+O(u^3),\\
+ \frac{3C_\gamma}{2\pi^2}&=\frac3u[(1+u/2)F_0(u)-1]
+ =1-\frac15 u+\frac3{140}u^2+O(u^3).
+\end{align*}
+Here \(F_0(u)=\sum_{j\ge0}(-u)^j j!/(2j+1)!\) by the beta integral.
+Write \(R_g=3uP(T)C_g/\pi^2\) and
+\(R_\gamma=3P(T)C_\gamma/(14\pi^2)\), with \(T\) now doubling \(u\).
+Since \(P(1)=7,\ P(2)=35,\ P(4)=155\),
+\[
+ R_g=1-\frac{21}{10}u+\frac54u^2+O(u^3),\qquad
+ R_\gamma=1-u+\frac{93}{196}u^2+O(u^3).
+\]
+In particular
+\[
+ \boxed{\displaystyle\lim_{u\downarrow0}
+ \frac{1-R_g}{1-R_\gamma}=\frac{21}{10}.}
+\]
+This probes the signed weights beyond leading coefficient matching.
+For example \(P_5(2)=-93\) reverses the sign of the leading
+gauge deficit while leaving \(G/t\) unchanged.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(u\)&\(m\)&\(R_g\)&\(R_\gamma\)&Deficit ratio\\
+\midrule
+0.100000000&96&0.802083&0.904601&2.074614\\
+0.025000000&96&0.948275&0.975294&2.093661\\
+0.006250000&96&0.986924&0.993768&2.098415\\
+0.001562500&192&0.996722&0.998439&2.099604\\
+0.000390625&384&0.999180&0.999609&2.099901\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A measurement at one spatial wavelength still needs a normalization.
+Use two torus radii \(L_0\) and \(L_0/2\) with the same angular gauge
+profile, diffusion scale and channel weight. Write \(Y(L)\) for
+the observed filtered gauge coefficient including any common
+multiplicative gain. Then
+\[
+ \frac{Y(L_0/2)}{Y(L_0)}=1-3u+O(u^2),\qquad
+ t=\frac{L_0^2}{3}\left(1-\frac{Y(L_0/2)}{Y(L_0)}\right)
+  +O(t^2/L_0^2).
+\]
+The leading derivative is nonzero, making the inverse locally
+identifiable. Analogously the ratio of shear coefficients multiplied
+by four is \(1-63u/10+O(u^2)\). Dividing the two observed deficits
+again gives \(21/10\). This calibration requires independently known
+lengths and a common physical response law. Programming \(t\) into a
+simulation and then recovering it checks only the inverse. Scaling all
+lengths by \(s\) and \(t\) by \(s^2\) leaves the dimensionless
+observations invariant. No absolute scale follows from these returns alone.
+
+\section*{Coordinates and reproducibility}
+For a finite trial basis with positive overlap \(M_0\) and Hermitian
+matrix \(K\) of the generator, any invertible basis change \(B\) maps
+\((K,M_0)\) to \((B^\dagger KB,B^\dagger M_0B)\).
+The generator \(M_0^{-1}K\) changes by similarity. All heat traces
+are therefore exactly unchanged, including under coordinate pullback
+of the same trial space with exact integration. A new mesh may change
+that space. Neither similarity nor the flat lattice calculation gives
+an invariance theorem for arbitrary local remeshing.
+
+The companion Python program checks polynomial identities with rational
+arithmetic and evaluates the finite sums with 42 decimal digits. Optional
+NumPy tests compare the two coefficients with direct block spectra at
+\(m=2,\ u=0.2\) by extrapolating differences at \(0.005,0.01\), and
+evaluate the separate flat lattice integral. The Fourier test and the
+flat lattice test employ different regulators. The calculations are
+Euclidean and concern a chosen generator. Lorentzian continuation and
+a microscopic rule for varying that generator require additional input.
+
+\begin{thebibliography}{9}
+\bibitem{CC} A. H. Chamseddine and A. Connes,
+The spectral action principle,
+\emph{Commun. Math. Phys.} \textbf{186} (1997), 731--750.
+\href{https://arxiv.org/abs/hep-th/9606001}{hep-th/9606001}.
+\bibitem{Vas} D. V. Vassilevich, Heat kernel expansion, user's manual,
+\emph{Phys. Rep.} \textbf{388} (2003), 279--360, in particular
+Eqs.~(4.26)--(4.28).
+\href{https://arxiv.org/abs/hep-th/0306138}{hep-th/0306138}.
+\bibitem{DvS} K. van den Dungen and W. D. van Suijlekom,
+Electrodynamics from noncommutative geometry,
+\emph{J. Noncommut. Geom.} \textbf{7} (2013), 433--456.
+\href{https://arxiv.org/abs/1103.2928}{arXiv:1103.2928}.
+\end{thebibliography}
+
+\end{document}

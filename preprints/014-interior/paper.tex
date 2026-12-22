@@ -1,0 +1,183 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+\newcommand{\plot}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{014}
+\newcommand{\articletitle}{A Force Hidden at the Boundary}
+\hypersetup{pdftitle={A Force Hidden at the Boundary},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom\frenchspacing
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 22 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large Static substitution and motion of the interior\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+A spectral force computed at the ports of a four-vertex network is \(23.144722\). The full force is \(0.643894\). At a neighbouring setting even the sign is wrong. We determine the two records that preserve all frozen determinant tests under arbitrary exterior coupling and construct a two-mode example in which both records and every derivative agree while a live impulse changes by one. An exact displacement cycle returns its oscillator and transfers the gradient of a trace to a canonical coordinate. For a six-channel readout of trace-free strain the sharp residual squared gain after one deletion is \(2/15\).
+\end{abstract}
+
+\section*{The impulse fixed by a visit}
+Let \(q,p\) be a coordinate and its conjugate momentum, each with \(r\) components. Let \(x,y\in\mathbb R^m\) be another canonical pair. Freeze \(q\) during a visit and prescribe
+\[
+ (x',y')=(R(q)x,R(q)y),\qquad R^TR=I .
+\]
+Take smooth data on an open patch and a connected oscillator and momentum space. The map preserves the joint symplectic form if and only if
+\[
+ p_i'-p_i=-y^T R^T(\partial_i R)x+\beta_i(q),\qquad d\beta=0 .
+ \tag{1}
+\]
+Indeed the change of the canonical one-form \(p\cdot dq+y^Tdx\) is
+\(\sum_i[p_i'-p_i+y^TR^T(\partial_iR)x]\,dq_i\).
+Its exterior derivative vanishes precisely when the bracketed terms are independent of \(p,x,y\) and form a closed one-form in \(q\). Requiring zero impulse at \(x=y=0\) removes \(\beta\). Thereafter zero impulse for every input implies \(\partial_i R=0\) by bilinearity. The hypothesis concerns a joint canonical system. Scattering with an externally controlled parameter alone carries no such requirement.
+
+\paragraph{A returning mediator.}
+Take constant \(a\in\mathbb R^m\), smooth \(b(q)\in\mathbb R^m\) and unit integrated Hamiltonian pulses. In chronological order the generators and their effects are
+\[
+\begin{array}{c|c|c}
+\text{generator}&\text{change}&\text{impulse on }p_i\\ \hline
+a^Ty&x\gets x+a&0\\
+-b^Tx&y\gets y+b&(x_0+a)^T\partial_i b\\
+-a^Ty&x\gets x-a&0\\
+b^Tx&y\gets y-b&-x_0^T\partial_i b
+\end{array}
+\]
+where \(x_0\) is the input. Thus
+\[
+ \Delta x=\Delta y=\Delta q=0,\qquad
+ \Delta p=\nabla_q(a^Tb).
+ \tag{2}
+\]
+Conjugating a fixed \(y\)-translation by the inverse and then forward lifts of \(R\) implements \(b=Ra\), including the impulse in (1). For a complex unitary \(U\) let
+\(R=\left(\begin{smallmatrix}\Re U&-\Im U\\\Im U&\Re U\end{smallmatrix}\right)\).
+Summing (2) over the first \(\dim_{\mathbb C}U\) real coordinate vectors gives
+\(\nabla_q\Re\operatorname{tr}U\). Reversing the cycle changes the sign.
+
+Closed displacement sequences also occur in mediated gates~[1]. Here the mediator is continuous. The pulses are supplied controls. For a ruler with kinetic energy \(p^2/(2M)\), the kick \(k\) changes that energy by \((2p\cdot k+|k|^2)/(2M)\). Reset of the oscillator does not reset the work source.
+
+\section*{What a static replacement must preserve}
+For a finite Hermitian matrix \(D(q)\) split \(L=zI-D\) into boundary \(b\) and interior \(i\) blocks. Define
+\[
+ W=L_{bb}-L_{bi}L_{ii}^{-1}L_{ib},\qquad d=\det L_{ii}.
+\]
+The determinant of the patch with an additive boundary test \(E\) is
+\[
+ \det\begin{pmatrix}L_{bb}+E&L_{bi}\\ L_{ib}&L_{ii}\end{pmatrix}
+ = d\det(W+E).
+ \tag{3}
+\]
+This is the Schur complement identity~[2]. It holds as a rational identity, with removable singularities cleared in the full determinant.
+
+\paragraph{Completeness.}
+For fixed boundary dimension and labels, two patches have identical determinant responses for all constant Hermitian \(E\) and all \(z\) precisely when their \(W,d\) agree. Sufficiency follows from (3). For necessity put \(E=sI\). The top coefficient in \(s\) recovers \(d\). The ratio of the responses at \(sI+uu^\dagger\) and \(sI\) is
+\(1+u^\dagger(W+sI)^{-1}u\) at regular values. Complex polarization recovers the inverse. Rational continuation recovers \(W\). This proof uses arbitrary tests. One measured trace need not determine either record.
+
+Eliminating successive interior blocks solves the same linear system by substitution. Their pivot determinants multiply to the joint interior determinant. Any common exterior can be eliminated first, retaining its own determinant once. Thus (3) composes under regrouping. Adding fresh interior modes changes the test in general.
+
+\paragraph{A spectral derivative.}
+For \(f\) entire and a positive contour enclosing the spectrum and interior spectrum,
+\[
+ \operatorname{tr} f(D)=\frac{1}{2\pi i}\oint f(z)
+ \left[\operatorname{tr} L_{ii}^{-1}
+ +\operatorname{tr}(W^{-1}\partial_z W)\right]dz .
+ \tag{4}
+\]
+Take the logarithmic derivative of (3) at \(E=0\). The second term includes pole subtractions. It need not be the trace of a smaller Hermitian device. Equality of the records throughout an open range of \(q\) preserves all existing derivatives of this trace. Equality at one setting generally preserves only its value.
+
+\section*{A four-vertex calculation}
+Use the rows \(t_i=(+++),(+--),(-+-),(--+)\), with signs interpreted as \(1,-1\), and the Pauli matrices \(\sigma\). For \(0\le i<j\le3\), put
+\[
+ D_{ij}=i_{\rm c}\exp[-q_1{\bf1}_{ij=01}
+       +i_{\rm c}q_2{\bf1}_{ij=12}]
+       \frac{(t_i-t_j)\cdot\sigma}{\sqrt8},
+ \qquad D_{ji}=D_{ij}^\dagger,\quad D_{ii}=0 ,
+\]
+where \(i_{\rm c}^2=-1\) and the indicators select individual edges. Hide vertices 0 and 1. All quantities below are dimensionless. Take
+\[
+ q=(0.17,0.63),\qquad
+ f(z)=\frac{e^{-0.32z^2}-12e^{-0.64z^2}+32e^{-1.28z^2}}{3}.
+\]
+Define \(F=-\nabla_q\operatorname{tr}f(D)\). The filter and its normalization are inputs. To connect (2) with this choice, average rotations \(\exp(i_{\rm c}\tau D)\) over \(m\) independent time increments \(\pm\sqrt{2s/m}\) of equal weight. The mean is \(\cos^m(\sqrt{2s/m}\,D)\). On bounded spectral intervals the scalar function and its derivative converge uniformly to \(e^{-s z^2}\) and its derivative by expansion of \(m\log\cos\). Summing the weighted cycles at fixed \(q\) and reversing the overall sign realizes the limiting impulse. A finite random draw need not give that impulse.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Interior & Ports & Complete\\ \midrule
+Trace & 8.072057 & 14.785454 & 22.857512\\
+Link force & \(-22.500827\) & 23.144722 & 0.643894\\
+Phase force & 0 & 12.732716 & 12.732716\\
+\bottomrule
+\end{tabular}
+\end{center}
+The interior eigenvalues are \(\pm e^{-q_1}\), twice each. Thus its contribution is exactly \(4 f(e^{-q_1})\). The port-only to complete link force ratio is \(35.944898\) using unrounded entries. At \(q=(0,0.63)\) the port force is \(19.473542\) and the complete force is \(-0.716244\). Numerically the latter crosses zero near \(q_1=0.082537\) with a port term of \(21.7440\). No universal multiplicative factor is implied. A phase-only check misses the error at every setting because \(D_{ii}\) is independent of \(q_2\).
+
+\paragraph{Replication.}
+The script diagonalizes \(D\) and \(D_{ii}\), using
+\(\partial_j\operatorname{tr}f(D)=\operatorname{tr}(f'(D)\partial_jD)\).
+For an independent evaluation of (4) it uses 512 equally spaced parameters on \(z=3.2\cos w+0.65i_{\rm c}\sin w\) and centered differences of step \(10^{-5}\). The contour encloses the spectrum since each block row has summed norms at most three near the test point. The two evaluations agree within \(10^{-7}\). For \(U=\exp(0.7i_{\rm c}D)\), eight conjugated cycles give \((0.82414304,-0.08387686)\), with quadrature reset and trace-gradient errors below \(10^{-12}\).
+
+\section*{Equal frozen records, unequal live impulses}
+Consider the family
+\[
+ D_c(q)=\begin{pmatrix}0&e^{-i c q}\\e^{i c q}&0\end{pmatrix},
+ \qquad c\in\{0,1\}.
+\]
+Keep the first coordinate. Both devices have \(W=z-1/z\) and \(d=z\) for every \(q\). Thus every frozen determinant test agrees, including derivatives of every order. Prepare \(\psi=(b,u)=(1,0)\), prescribe \(q=\omega t\) and solve \(i\dot\psi=D_c\psi\). Writing \(u=e^{i c q}v\) gives
+\[
+ i\frac{d}{dt}\binom b v=
+ \begin{pmatrix}0&1\\1&c\omega\end{pmatrix}\binom b v,\qquad
+ |u(t)|^2=\frac{\sin^2(t\sqrt{1+c^2\omega^2/4})}{1+c^2\omega^2/4}.
+\]
+The impulse exerted on the clamped ruler is
+\[
+ \int_0^T-\psi^\dagger\partial_qD_c\,\psi\,dt
+ =-c\int_0^T\partial_t|b|^2dt=c|u(T)|^2.
+\]
+At \(T=\pi/2\) and \(\omega=0\) the impulses are zero and one. At the same duration with \(\omega=2\sqrt3\) the transferred populations are one and zero. The trace force of (4) and the force on a prepared coherent state are different observables.
+
+\paragraph{A sufficient live substitution rule.}
+If a differentiable isometry \(J(t)\) sends the original state to its replacement, all solutions are transferred exactly when
+\[
+ \widetilde D J= JD+i\dot J .
+\]
+This follows by differentiating \(J\psi\). The replacement must also transfer the initial state, the measured observables and the ruler momentum. For a square unitary change \(\psi\mapsto J(q)\psi\), the momentum in the new representation is \(J(-i\partial_q)J^\dagger=-i\partial_q-iJ\partial_qJ^\dagger\) in units \(\hbar=1\). The example omits precisely the moving-frame correction. A frozen record alone is insufficient even with zero initial hidden amplitude.
+
+\section*{What remains after one port is removed}
+For a complementary readout problem, let six unit axes \(n_j\in\mathbb R^3\) measure \(n_j^THn_j\) for real symmetric trace-free \(H\) with \(\|H\|_F=1\). Take equal calibrated gains and a known deleted channel. Define
+\[
+ t=\min_j\ \min_H \sum_{k\ne j}(n_k^THn_k)^2 .
+\]
+Then \(t\le2/15\), sharply. This is a squared singular value in fixed units. It does not bound arbitrary instrument damage.
+
+\paragraph{Proof.}
+The six rows of the measurement matrix \(A\) are the five-dimensional coordinates of \(n_jn_j^T-I/3\) in a Frobenius orthonormal basis. Their squared norm is \(2/3\). Rank below five gives \(t=0\). Otherwise let \(c\) be the unit left null vector. Choose \(j\) with \(h=c_j^2\le1/6\) and solve \(Ax=e_j-c_jc\). The squared output after deleting \(j\) is \(h(1-h)\). Cauchy's inequality on row \(j\) gives \((1-h)^2\le(2/3)\|x\|^2\). Thus
+\[
+ t\le\frac{h(1-h)}{\|x\|^2}
+ \le\frac{2h}{3(1-h)}\le\frac2{15}.
+\]
+For equality every \(c_j^2=1/6\), and equality holds in Cauchy's inequality for every row. It follows that \(AA^T=(4/5)(I-cc^T)\), since \(x\) must equal \(5/4\) times the transposed row. Conversely this tight frame has the required residual eigenvalues.
+
+With \(\varphi=(1+\sqrt5)/2\), normalize the cyclic permutations of \((0,1,\pm\varphi)\). Distinct squared overlaps are \(1/5\), so the row Gram entries off the diagonal are \(-2/15\). Hence \(c=\mathbf1/\sqrt6\) works and the five remaining eigenvalues are \(2/15,4/5,4/5,4/5,4/5\) after any single deletion. Any two deletions leave at most four independent readings. The criterion here optimizes the worst surviving lower gain over all allowed axes, complementing the erasure literature~[3].
+
+\section*{References}
+\noindent [1] T. J. Proctor, S. Dooley and V. Kendon, \emph{Quantum computation mediated by ancillary qudits and spin coherent states}, \href{https://arxiv.org/abs/1402.6674}{arXiv 1402.6674}.\par
+\noindent [2] S. Boyd and L. Vandenberghe, \emph{Convex Optimization}, Cambridge University Press (2004), Appendix A.5.5.\par
+\noindent [3] R. B. Holmes and V. I. Paulsen, \emph{Optimal frames for erasures}, Linear Algebra and its Applications \textbf{377} (2004), 31--51. \href{https://doi.org/10.1016/j.laa.2003.07.012}{doi 10.1016/j.laa.2003.07.012}.
+
+\end{document}

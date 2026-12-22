@@ -1,0 +1,5 @@
+'Retention.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.beam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.trace' depends on axioms: [propext, Classical.choice, Quot.sound]

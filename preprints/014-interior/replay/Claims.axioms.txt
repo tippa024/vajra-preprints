@@ -1,0 +1,4 @@
+'Interior.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.schurDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.impulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -45,7 +45,8 @@ def main():
     mode.add_argument("--setup", type=Path, help="offline Lake module setup JSON in PROJECT/setup/")
     args = parser.parse_args()
     files = {p.relative_to(base).as_posix() for p in base.glob("preprints/*/replay/*.lean")}
-    check(files == set(plan["files"]), "Proof files differ from index")
+    added = set(json.loads((base/"lean/returns.json").read_text()))
+    check(files == set(plan["files"]) | added and not (added & set(plan["files"])), "Proof files differ from index")
     check((project/"lean-toolchain").read_text().strip() == "leanprover/lean4:v"+plan["lean"],
           "Wrong compiler pin")
     check(plan["mathlib"] in (project/"lakefile.toml").read_text(), "Wrong Mathlib pin")

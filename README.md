@@ -70,9 +70,33 @@ Two pulses can give identical measurement statistics and different energy curvat
 
 [Proofs and calculations](preprints/011-stiffness/)
 
+### 012 · [Causal Geometry Fixes Interference Magnitude](preprints/012-interference/paper.pdf)
+
+Six pair probabilities predict the magnitude of an interference signal. Retaining the complementary modes reverses its sign. The regular tetrahedron attains the unique maximum up to orientation and relabelling.
+
+[Proofs and calculations](preprints/012-interference/)
+
+### 013 · [What Three Return Durations Remove](preprints/013-durations/paper.pdf)
+
+A signed filter removes two leading powers. A fourth duration changes a coupling coefficient from 14 to 30. A fifth restores 14 while reversing a finite-scale correction.
+
+[Proofs and calculations](preprints/013-durations/)
+
+### 014 · [A Force Hidden at the Boundary](preprints/014-interior/paper.pdf)
+
+A port calculation overstates a force by a factor of 35.94. Elsewhere it reverses the sign. Two devices agreeing at every fixed setting can deliver different impulses during a sweep.
+
+[Proofs and calculations](preprints/014-interior/)
+
+### 015 · [Erasure Preserves the Constraint and Removes Shear](preprints/015-erasure/paper.pdf)
+
+Both complete retention and complete erasure pass an energy test. Partial retention fails it. A vanishing amplitude supplies a finite directional pressure term.
+
+[Proofs and calculations](preprints/015-erasure/)
+
 ---
 
-Each paper stands alone. The [proof index](lean/README.md) distinguishes the analytical arguments from 101 mapped Lean declarations. The [verification guide](VERIFY.md) covers both compilers and all 43 Python calculations.
+Each paper stands alone. The [proof index](lean/README.md) distinguishes the analytical arguments from 119 mapped Lean declarations. The [verification guide](VERIFY.md) covers both compilers and all 48 Python calculations.
 
 For a counterexample, earlier result or failed check, [open an issue](https://github.com/tippa024/vajra-preprints/issues) with the paper number and the exact claim. Individual citations accompany each paper.
 

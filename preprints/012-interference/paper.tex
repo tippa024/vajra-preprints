@@ -1,0 +1,107 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx,booktabs,tabularx,array,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.96]
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142933}\definecolor{key}{HTML}{046B61}\definecolor{rust}{HTML}{A64727}
+\definecolor{pale}{HTML}{E8F3EF}
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\lede}[1]{#1\par}
+\newcommand{\note}[1]{\par{\small #1\par}}
+\newcommand{\boxx}[1]{\par #1\par}
+\newcommand{\plot}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\definecolor{teal}{HTML}{006759}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}VAJRA INSTITUTE\quad /\quad PREPRINT \articleid}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\articletitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\articleid}{012}
+\newcommand{\articletitle}{Causal Geometry Fixes Interference Magnitude}
+\hypersetup{pdftitle={Causal Geometry Fixes Interference Magnitude},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=teal}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom\frenchspacing
+\begin{document}\color{ink}\thispagestyle{plain}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 22 DECEMBER 2026\hfill VERSION 1\par}
+\vspace{7pt}{\LARGE\bfseries\articletitle\par}
+{\large An order-sensitive experiment on four ports\par}\medskip
+{\large\bfseries Vajra Institute\par}
+\begin{abstract}
+Six pair probabilities fix the absolute imbalance of an ordered three-pulse interferometer. The imbalance squared is minus sixteen times the determinant of the hollow probability matrix. Its sharp upper bound is \(1/27\). Equality characterizes the regular tetrahedral measurement, even when the four port weights are free. Exchanging the retained and rejected doublets reverses the signal. A single orientation bit completes reconstruction of arbitrary sequences of diagonal phase drives with return to the same doublet.
+\end{abstract}
+\section*{The measurement}
+Let \(V:\mathbb C^2\to\mathbb C^4\) be an isometry with rows \(v_a\) and set \(E_a=v_a^\dagger v_a\). Prepare the exterior product of the two columns and measure the occupied pair. Its probabilities form a symmetric matrix with
+\[
+ D_{ab}=|\det V_{\{a,b\}}|^2\quad(a<b),\qquad
+ D_{aa}=0,\qquad \sum_{a<b}D_{ab}=1.
+\]
+A second apparatus can use single-particle amplitudes. Use the three columns of
+\[
+ S=\begin{pmatrix}1&1&1\\1&-1&-1\\-1&1&-1\\-1&-1&1\end{pmatrix}
+\]
+as phase settings. Embed by \(V\), drive the four modes with phases \(-\pi S_{ai}/2\), and recombine. Retain the original two modes for the next pulse. The surviving amplitude is \(L_i=-i A_i,\ A_i=\sum_a S_{ai}E_a\). Route all other outputs away from the interferometer. The return after each pulse is essential. Without it the diagonal phase plates commute.
+
+Compare \(L=L_1L_2L_3\), in rightmost-first order, with a unit bypass using two balanced splitters and incident state \(I/2\). Calibrate phases with the plates at zero. Count both outputs per incident particle including failed trials in the denominator:
+\[
+ p_\pm=\tfrac18\operatorname{tr}[(I\pm L)^\dagger(I\pm L)],\qquad
+ \Delta=p_+-p_-=\tfrac12\Re\operatorname{tr}L.
+\]
+\textbf{Theorem.} For this protocol
+\[
+ \boxed{\Delta^2=-16\det D\le 1/27.}
+\]
+The sign changes on reversing the order, conjugating the embedding with the same phase program, or choosing any orthonormal basis of the complementary doublet. The maximum is attained exactly for equal weights with regular tetrahedral Bloch vectors, up to basis and labels.
+\section*{Proof}
+Write \(E_a=t_a I+b_a\cdot\sigma\) with Pauli matrices \(\sigma\). Positivity and rank at most one give \(t_a=|b_a|\), and completeness gives \(\sum t_a=1,\ \sum b_a=0\). For independent real increments \(k_a\), Cauchy--Binet gives
+\[
+ \det\sum k_a E_a=\sum_{a<b}D_{ab} k_a k_b.
+\]
+Let \(B\) have rows \((t_a,b_a^T)\). Thus \(D=2B\operatorname{diag}(1,-1,-1,-1)B^T\). Hence \(\det D=-16(\det B)^2\). The characteristic form is Lorentzian precisely when \(B\) is invertible.
+
+Put \(u_i=\sum_a S_{ai}b_a\). Only the product of three traceless terms contributes to the imaginary trace of \(A_1A_2A_3\), giving \(\Delta=-\det[u_1,u_2,u_3]\). Multiplying \(B\) on the left by \([\mathbf1\ S]^T\) gives first row \((1,0,0,0)\) and lower right block with rows \(u_i^T\). The multiplier has absolute determinant sixteen. This proves the identity.
+
+Assume nonzero rows and set \(n_a=b_a/t_a\). The four rows \((1,\sqrt3 n_a^T)\) have length two. Hadamard's inequality and the arithmetic--geometric mean give
+\[
+ |\Delta|=16|\det B|\le \frac{256}{3\sqrt3}\prod_a t_a\le\frac1{3\sqrt3}.
+\]
+Equality requires \(t_a=1/4\) and \(n_a\cdot n_b=-1/3\) for distinct labels. These conditions suffice. A zero row gives zero. In the extremizer \(D_{ab}=1/6\) off diagonal and the squared overlap of the normalized spinors is \(1/3\). This is the qubit symmetric informationally complete measurement [1].
+
+Reversing the three factors reverses orientation. For \(P=VV^\dagger\), using \(\sum b_a=0\) gives
+\[
+ \Delta=-8\Im\operatorname{tr}(E_1E_2E_3)=-8\Im(P_{12}P_{23}P_{31}).
+\]
+Complex conjugation reverses this sign. So does \(P\mapsto I-P\), because all three factors are off diagonal. The measured four-setting sequence in forward and reverse order for both doublets must be \((d,-d,-d,d)\) with a common phase convention.
+
+\section*{Reconstruction}
+Summing the bilinear identity over one label gives
+\[
+ t_a=\tfrac12\sum_b D_{ab},\qquad b_a\cdot b_b=t_a t_b-D_{ab}/2.
+\]
+This Gram matrix \(G\) determines the vectors up to orthogonal transformation. In rank three the sign of \(\Delta\) fixes orientation. Below rank three a reflection on an unused normal removes the ambiguity. Proper rotations lift to common unitary conjugations. Row phases cancel from each operation \(L(f)=\sum f_a E_a\) for diagonal drives \(f_a\). Thus every ordered word is determined up to a common basis. The singular values of any one word of length one already follow from
+\[
+ \det L(f)=f^TDf/2,\qquad
+ \tfrac12\operatorname{tr} L(f)^\dagger L(f)=f^\dagger(G+tt^T)f.
+\]
+Off-diagonal drives and transport between different cells require more data.
+\section*{Propagation and response}
+At equal weights \(n_a=\sum_i S_{ai}u_i\) by orthogonality. Squaring the four unit lengths and resolving along the three contrast columns gives \(u_i\cdot u_j=0\) for \(i\ne j\) and \(\sum_i |u_i|^2=1\). Let \(c_i=|u_i|\). Reflect by \(2P-I\) then translate port \(a\) by \(\sqrt3 S_{a\cdot}\) per tick. The eigenvalue \(+1\) at zero momentum is separated from \(-1\). First-order compression of the shift gives \(H=\sqrt3\sum_i k_i A_i\). Hence the low-momentum slopes are \(v_i=\sqrt3 c_i\) and \(\Delta^2=\prod v_i^2/27\). These slopes do not characterize the exact finite support.
+
+At drive angle \(s\), the transfer is \(\cos s\,I-i\sin s\,A_i\). Its success probability \(p_i=\cos^2s+c_i^2\sin^2s\) is state independent. For nonzero \(c_i\) the eigenphase magnitude on a continuous branch is represented by \(\phi_i=\arg(\cos s+i c_i\sin s)\). Differentiation gives the independent check \(p_i\,d\phi_i/ds=v_i/\sqrt3\).
+\section*{A conditional astronomical calibration}
+The shape theorem has no gravitational velocity variable. For example, in a separate phenomenological model postulate a single adjustable cosine \(a>1/6\) and
+\[
+ c_g^2=(6a-1)^{-1},\quad c_\gamma^2=(3a)^{-1},\quad
+ \ell=(1-3a)/4.
+\]
+For \(r=c_g/c_\gamma\) these assumptions imply \(\ell=(r^2-1)/(8r^2-4)\), and equal speeds select \(a=1/3\). Applying the propagation interval of Abbott et al. [2], with their emission assumptions, to a constant nondispersive \(r-1\) between \(-3\,10^{-15}\) and \(7\,10^{-16}\) gives approximately \(-1.5\,10^{-15}\le\ell\le3.5\,10^{-16}\). This is a signed coefficient. A model assigning both fields the same speed for every \(a\) passes the same observation and leaves \(a\) free. Neither speed formula follows from the determinant. Identifying this \(a\) with a laboratory angle is a further hypothesis.
+\section*{Checks and references}
+The companion calculation tests 10,000 complex Gaussian QR completions and three prescribed cells. Maximum residuals in the determinant and complementary-sign relations were below \(10^{-14}\). The formal checks cover algebraic steps listed in the accompanying guide.
+
+[1] J. M. Renes et al., \href{https://arxiv.org/abs/quant-ph/0310075}{Symmetric informationally complete quantum measurements}, J. Math. Phys. 45 (2004), 2171.
+
+[2] B. P. Abbott et al., \href{https://arxiv.org/abs/1710.05834}{Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger}, ApJL 848 (2017), L13, section 4.
+
+\end{document}

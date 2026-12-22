@@ -1,0 +1,28 @@
+{
+  "preprints/012-interference/replay/Claims.lean": [
+    "Interference.heron",
+    "Interference.complement",
+    "Interference.cone",
+    "Interference.triple",
+    "Interference.detuning"
+  ],
+  "preprints/013-durations/replay/Claims.lean": [
+    "Durations.roots",
+    "Durations.normalize",
+    "Durations.isolate",
+    "Durations.removeVolume"
+  ],
+  "preprints/014-interior/replay/Claims.lean": [
+    "Interior.schur",
+    "Interior.schurDerivative",
+    "Interior.impulse",
+    "Interior.deletion"
+  ],
+  "preprints/015-erasure/replay/Claims.lean": [
+    "Retention.stationary",
+    "Retention.constraint",
+    "Retention.beam",
+    "Retention.drift",
+    "Retention.trace"
+  ]
+}

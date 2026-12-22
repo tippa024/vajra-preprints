@@ -33,3 +33,14 @@ The [second map](series/coverage.json) records 74 declarations in eleven files. 
 | [011](../preprints/011-stiffness/) | [Matter](../preprints/011-stiffness/replay/Matter.lean), [Spin](../preprints/011-stiffness/replay/Spin.lean) — Integer moment inequalities, colour counts, quartic signs, finite velocity matrices and transition charges. | Adiabatic response, source dynamics, the arbitrary-length chain estimate and comparison with external measurements. |
 
 [Verification instructions](../VERIFY.md) · [Result index](../CONTENTS.md)
+
+## 012–015 · Lean 4.24.0
+
+Run `python verify.py lean` from the root. The [inventory](returns.json) maps 18 additional declarations. Each source and compiler transcript is kept in its own paper folder.
+
+| Paper | Checked algebra | Other arguments in the paper |
+| --- | --- | --- |
+| [012](../preprints/012-interference/) | [Claims](../preprints/012-interference/replay/Claims.lean) · The hollow determinant expansion, triple-product coefficients, imaginary complement, Heron factorization and conditional detuning identity. | The operational interpretation, matrix reconstruction, sharp optimizer and propagation hypotheses. |
+| [013](../preprints/013-durations/) | [Claims](../preprints/013-durations/replay/Claims.lean) · Filter factorization, elimination and the action on selected powers. | Heat coefficients, asymptotic estimates, physical assumptions and the independent torus response. |
+| [014](../preprints/014-interior/) | [Claims](../preprints/014-interior/replay/Claims.lean) · Scalar Schur and derivative identities, displacement cancellation and the last deletion inequality with the surviving leverage as h. | Matrix proofs, dynamical counterexample, equality case and finite spectral example. |
+| [015](../preprints/015-erasure/) | [Claims](../preprints/015-erasure/replay/Claims.lean) · Filtered fixed point, momentum differences, beam cancellation, drift coefficient and scaled trace arithmetic. | Limiting dynamics, lapse choice, Lorentz group argument and the spatial commutator test. |

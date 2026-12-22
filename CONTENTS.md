@@ -1,6 +1,6 @@
 # Vajra Institute · Result index
 
-Each paper is version 1. Papers 001–004 appeared on 14 December 2026 and 005–011 on 21 December 2026. Section numbers refer to their own PDFs.
+Each paper is version 1. Papers 001–004 appeared on 14 December 2026, 005–011 on 21 December 2026 and 012–015 on 22 December 2026. Section numbers refer to their own PDFs.
 
 | Preprint | Main result | Where to start | Materials |
 | --- | --- | --- | --- |
@@ -15,6 +15,10 @@ Each paper is version 1. Papers 001–004 appeared on 14 December 2026 and 005�
 | 009 · [Finding the Lunar Nodes Underground](preprints/009-nodes/paper.pdf) | A synthetic node inversion and two exact obstructions to simultaneous quarterly improvement in reduced lunar ranges. | §§1–3 for the geometry, §§4–5 for the range test | [Guide](preprints/009-nodes/) · [Source](preprints/009-nodes/paper.tex) · [Replay](preprints/009-nodes/replay/) · [Cite](preprints/009-nodes/cite.bib) |
 | 010 · [Which Figures Can a Vibration Draw?](preprints/010-figures/paper.pdf) | Sharp six-axis bound, equality configuration, phase realization and degree-six recurrence. | §2 for minimality, §§3–4 for the detector, §5 for convergence | [Guide](preprints/010-figures/) · [Source](preprints/010-figures/paper.tex) · [Replay](preprints/010-figures/replay/) · [Cite](preprints/010-figures/cite.bib) |
 | 011 · [A Click Cannot Determine a Stiffness](preprints/011-stiffness/paper.pdf) | Stiffness distinguishes equal pulse channels. A finite-chain recoil bound yields a directional test at fourth order. | §§1–2 for the readouts, §§3–4 for chain recoil, appendices for controls | [Guide](preprints/011-stiffness/) · [Source](preprints/011-stiffness/paper.tex) · [Replay](preprints/011-stiffness/replay/) · [Cite](preprints/011-stiffness/cite.bib) |
+| 012 · [Causal Geometry Fixes Interference Magnitude](preprints/012-interference/paper.pdf) | Six pair probabilities predict the magnitude of an interference signal. Retaining the complementary modes reverses its sign. The regular tetrahedron attains the unique maximum up to orientation and relabelling. | An order-sensitive experiment on four ports | [Guide](preprints/012-interference/) · [Source](preprints/012-interference/paper.tex) · [Replay](preprints/012-interference/replay/) · [Cite](preprints/012-interference/cite.bib) |
+| 013 · [What Three Return Durations Remove](preprints/013-durations/paper.pdf) | A signed filter removes two leading powers. A fourth duration changes a coupling coefficient from 14 to 30. A fifth restores 14 while reversing a finite-scale correction. | Two subtractions and a spectral calibration | [Guide](preprints/013-durations/) · [Source](preprints/013-durations/paper.tex) · [Replay](preprints/013-durations/replay/) · [Cite](preprints/013-durations/cite.bib) |
+| 014 · [A Force Hidden at the Boundary](preprints/014-interior/paper.pdf) | A port calculation overstates a force by a factor of 35.94. Elsewhere it reverses the sign. Two devices agreeing at every fixed setting can deliver different impulses during a sweep. | Static substitution and motion of the interior | [Guide](preprints/014-interior/) · [Source](preprints/014-interior/paper.tex) · [Replay](preprints/014-interior/replay/) · [Cite](preprints/014-interior/cite.bib) |
+| 015 · [Erasure Preserves the Constraint and Removes Shear](preprints/015-erasure/paper.pdf) | Both complete retention and complete erasure pass an energy test. Partial retention fails it. A vanishing amplitude supplies a finite directional pressure term. | Two beams and a vanishing amplitude | [Guide](preprints/015-erasure/) · [Source](preprints/015-erasure/paper.tex) · [Replay](preprints/015-erasure/replay/) · [Cite](preprints/015-erasure/cite.bib) |
 
 ## Routes through the collection
 

@@ -1,5 +1,14 @@
 # Revision history
 
+## 22 December 2026 · Preprints 012–015
+
+| ID | Version | Change |
+| --- | --- | --- |
+| [012](preprints/012-interference/) | 1 | Six pair probabilities predict the magnitude of an interference signal. Retaining the complementary modes reverses its sign. The regular tetrahedron attains the unique maximum up to orientation and relabelling. |
+| [013](preprints/013-durations/) | 1 | A signed filter removes two leading powers. A fourth duration changes a coupling coefficient from 14 to 30. A fifth restores 14 while reversing a finite-scale correction. |
+| [014](preprints/014-interior/) | 1 | A port calculation overstates a force by a factor of 35.94. Elsewhere it reverses the sign. Two devices agreeing at every fixed setting can deliver different impulses during a sweep. |
+| [015](preprints/015-erasure/) | 1 | Both complete retention and complete erasure pass an energy test. Partial retention fails it. A vanishing amplitude supplies a finite directional pressure term. |
+
 ## 21 December 2026 · Preprints 005–011
 
 | ID | Version | Change |

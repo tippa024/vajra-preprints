@@ -1,0 +1,4 @@
+'Durations.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Durations.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Durations.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Durations.removeVolume' depends on axioms: [propext, Classical.choice, Quot.sound]

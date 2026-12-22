@@ -27,8 +27,24 @@ def run(args, cwd):
     return proc.stdout.strip()
 
 
+
+def returns(compile_sources):
+    from lean.check_series import parse
+    mapping = json.loads((lean/"returns.json").read_text())
+    for path, names in mapping.items():
+        src = base/path
+        check(not re.search(r"\b(sorry|admit|native_decide|axiom)\b", src.read_text()), str(src))
+        stored = src.with_suffix(".axioms.txt").read_text().strip()
+        parse(stored, names, path)
+        if compile_sources:
+            actual = run(["lean", str(src)], lean)
+            parse(actual, names, path)
+            check(actual == stored, f"Compiler report differs for {path}")
+    print("PASS:", sum(map(len, mapping.values())), "additional declarations" if compile_sources else "additional reports")
+
 def check_index():
-    for number in range(1, 12):
+    returns(False)
+    for number in range(1, 16):
         paths = list((base/"preprints").glob(f"{number:03d}-*"))
         check(len(paths) == 1, f"Missing or ambiguous article {number}")
         root = paths[0]
@@ -49,7 +65,7 @@ def check_index():
                 continue
             check((path.parent/target.split("#")[0]).exists(), f"Broken link in {path}: {target}")
     print(run([sys.executable, "-B", "lean/check_series.py", "--reports"], base))
-    print("PASS: eleven preprint records, titles, local links and citations", flush=True)
+    print("PASS: fifteen preprint records, titles, local links and citations", flush=True)
 
 
 def check_lean():
@@ -59,6 +75,7 @@ def check_lean():
           "leanprover/lean4:v" + plan["lean"], "Check lean-toolchain")
     print(ver, flush=True)
     check(set(plan["files"]) == {p.name for p in lean.glob("*.lean")}, "Check declaration map")
+    returns(True)
     total = 0
     for name, claims in plan["files"].items():
         src = (lean / name).read_text(encoding="utf-8")
