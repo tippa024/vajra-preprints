@@ -97,6 +97,53 @@
       "Preprint.Spin.charge",
       "Preprint.Spin.parity",
       "Preprint.Spin.spectrum"
+    ],
+    "preprints/017-counts/replay/Counts.lean": [
+      "Preprint.Counts.factor",
+      "Preprint.Counts.coincidence",
+      "Preprint.Counts.collisionWindow",
+      "Preprint.Counts.rateIdentity",
+      "Preprint.Counts.twoMeans",
+      "Preprint.Counts.tiltPenalty",
+      "Preprint.Counts.determinantLoss",
+      "Preprint.Counts.readThree"
+    ],
+    "preprints/018-volume/replay/Volume.lean": [
+      "Preprint.Volume.pencil",
+      "Preprint.Volume.volumeSign",
+      "Preprint.Volume.binaryAgreement",
+      "Preprint.Volume.meanRemoval",
+      "Preprint.Volume.sixProbes",
+      "Preprint.Volume.twoDistances",
+      "Preprint.Volume.contraction",
+      "Preprint.Volume.fullVariation",
+      "Preprint.Volume.traceRead",
+      "Preprint.Volume.displacement",
+      "Preprint.Volume.complSquare"
+    ],
+    "preprints/019-binding/replay/Binding.lean": [
+      "Preprint.Binding.innerLoss",
+      "Preprint.Binding.outerLoss",
+      "Preprint.Binding.excess",
+      "Preprint.Binding.outerRatio",
+      "Preprint.Binding.excessCube",
+      "Preprint.Binding.sharpQuartic",
+      "Preprint.Binding.necessary",
+      "Preprint.Binding.share",
+      "Preprint.Binding.boost",
+      "Preprint.Binding.movingGap",
+      "Preprint.Binding.ball"
+    ],
+    "preprints/019-binding/replay/Clocks.lean": [
+      "Preprint.Clocks.tailOrder",
+      "Preprint.Clocks.copyRate",
+      "Preprint.Clocks.subtraction",
+      "Preprint.Clocks.spectator",
+      "Preprint.Clocks.hold",
+      "Preprint.Clocks.kineticCorrection",
+      "Preprint.Clocks.threePowers",
+      "Preprint.Clocks.angleRate",
+      "Preprint.Clocks.thresholds"
     ]
   }
 }

@@ -1,4 +1,4 @@
-"""Check the per-paper proof files for 005–011 with Lean 4.35.0."""
+"""Check the per-paper proof files for 005–011 and 017–019 with Lean 4.35.0."""
 import argparse
 import json
 from pathlib import Path
@@ -76,6 +76,8 @@ def main():
             else:
                 output = run(["lake", "env", "lean", str(p)], project)
             parse(output, claims, name)
+            if int(p.parents[1].name[:3]) >= 17:
+                check(output.strip() == stored.strip(), f"Changed compiler report for {name}")
         print(f"{name}  {len(claims)}", flush=True)
         total += len(claims)
     print("PASS:", total, "stored axiom reports" if args.reports else "fresh Lean axiom reports")

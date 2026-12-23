@@ -4,7 +4,7 @@ type: software
 title: "Vajra Institute Preprints"
 authors:
   - name: "Vajra Institute"
-version: "3"
-date-released: "2026-12-22"
+version: "4"
+date-released: "2026-12-23"
 url: "https://github.com/tippa024/vajra-preprints"
 license: Apache-2.0

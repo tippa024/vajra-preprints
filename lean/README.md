@@ -20,7 +20,7 @@ The original runner compiles these five files and checks each mapped declaration
 
 ## Per-paper proofs for 005–011
 
-The [second map](series/coverage.json) records 74 declarations in eleven files. Each paper carries its sources and compiler reports in its own replay directory. Run `python3 lean/check_series.py --reports` to inspect the stored inventory. For fresh compilation use the [pinned Lean 4.35.0 setup](../VERIFY.md).
+The [second map](series/coverage.json) includes the original 74 declarations in eleven files. Each paper carries its sources and compiler reports in its own replay directory. Run `python3 lean/check_series.py --reports` to inspect the stored inventory. For fresh compilation use the [pinned Lean 4.35.0 setup](../VERIFY.md).
 
 | Paper | Lean files and checked statements | Manuscript arguments |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ The [second map](series/coverage.json) records 74 declarations in eleven files. 
 
 ## 012–015 · Lean 4.24.0
 
-Run `python verify.py lean` from the root. The [inventory](returns.json) maps 18 additional declarations. Each source and compiler transcript is kept in its own paper folder.
+Run `python verify.py lean` from the root. The [inventory](returns.json) includes 18 declarations for 012–015. Each source and compiler transcript is kept in its own paper folder.
 
 | Paper | Checked algebra | Other arguments in the paper |
 | --- | --- | --- |
@@ -44,3 +44,14 @@ Run `python verify.py lean` from the root. The [inventory](returns.json) maps 18
 | [013](../preprints/013-durations/) | [Claims](../preprints/013-durations/replay/Claims.lean) · Filter factorization, elimination and the action on selected powers. | Heat coefficients, asymptotic estimates, physical assumptions and the independent torus response. |
 | [014](../preprints/014-interior/) | [Claims](../preprints/014-interior/replay/Claims.lean) · Scalar Schur and derivative identities, displacement cancellation and the last deletion inequality with the surviving leverage as h. | Matrix proofs, dynamical counterexample, equality case and finite spectral example. |
 | [015](../preprints/015-erasure/) | [Claims](../preprints/015-erasure/replay/Claims.lean) · Filtered fixed point, momentum differences, beam cancellation, drift coefficient and scaled trace arithmetic. | Limiting dynamics, lapse choice, Lorentz group argument and the spatial commutator test. |
+
+## 016–019 · Two compilers
+
+Preprint 016 adds 9 declarations to the [Std inventory](returns.json) with Lean 4.24.0. Preprints 017–019 add 39 to the [Mathlib inventory](series/coverage.json) with Lean 4.35.0. Every proof file has a plain text report from the pinned compiler. See [verification](../VERIFY.md) for both commands.
+
+| Paper | Checked in Lean | Analytical or numerical work |
+| --- | --- | --- |
+| [016](../preprints/016-links/) | [Links](../preprints/016-links/replay/Links.lean) · All eight eigenvectors, their Gram and deficit matrices, an inverse minor of the commutator, the filter factor and the range criterion. | Pulse synthesis, spinor classification and unitary completion. The speed statement assumes the indicated isometric reading. |
+| [017](../preprints/017-counts/) | [Counts](../preprints/017-counts/replay/Counts.lean) · The finite probability bounds, factorization, signed product, determinant penalty and recurrence ratio. | Monotonicity under convolution, Fourier asymptotics, wave construction and the mixed-derivative inverse problem. |
+| [018](../preprints/018-volume/) | [Volume](../preprints/018-volume/replay/Volume.lean) · The determinant pencil, moment sign, six directions, rank implication, contraction arithmetic and electromagnetic identities. | Functional bracket, local Hamiltonian classification, geometry of the immersion and grid analysis. The wave run is a transverse reduction. |
+| [019](../preprints/019-binding/) | [Binding](../preprints/019-binding/replay/Binding.lean), [Clocks](../preprints/019-binding/replay/Clocks.lean) · Exponential domination, subtraction, the spectator term, scaling identities, clipping estimates, variational inequalities, ball bound and mass shell. | Spectral expansion, Laplace transform, localization, existence and stress argument. Binding uses the stated neutral functional in a fixed Einstein frame. |

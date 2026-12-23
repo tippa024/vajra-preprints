@@ -1,0 +1,451 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,booktabs,fancyhdr,hyperref,xcolor,graphicx}
+\setmainfont{Noto Serif}[Scale=1.00]\setsansfont{Noto Sans}
+\definecolor{ink}{HTML}{142E3A}\definecolor{key}{HTML}{00655E}\definecolor{rust}{HTML}{A44926}
+\hypersetup{pdftitle={The Third Reading of a Clock},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=key,linkcolor=key}
+\newcommand{\band}{Structure}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily VAJRA INSTITUTE \quad / \quad PREPRINT 018}\fancyhead[R]{\footnotesize\sffamily\color{key}The Third Reading of a Clock}
+\fancyfoot[L]{\small\sffamily\color{key}\MakeUppercase{\band}}\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.5pt}\raggedbottom\setlength{\emergencystretch}{1.9em}
+\newcommand{\partx}[1]{\par\smallskip{\large\bfseries\color{key}#1\par}}
+\newcommand{\regularparagraphs}{\fontsize{11.9}{17.1}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{9pt plus1pt minus3pt}\setlength{\belowdisplayskip}{9pt plus1pt minus3pt}}
+\newcommand{\denser}{\fontsize{11.45}{16.45}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{7pt plus1pt minus2pt}\setlength{\belowdisplayskip}{7pt plus1pt minus2pt}}
+\newcounter{address}\newcommand{\pg}[2]{\clearpage\stepcounter{address}\regularparagraphs\renewcommand{\band}{#1}\pdfbookmark[1]{#2}{pg\arabic{address}}{\fontsize{17}{21}\selectfont\bfseries #2\par}\smallskip}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{cof}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\dt}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\vi}{\vphantom{\frac aa}}
+\newcommand{\ed}[1]{\textsf{\color{rust}#1}}
+\newcommand{\ptext}[1]{{\sffamily\bfseries\color{key}#1}}
+\newcommand{\pp}[1]{page~\pageref{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\vac}{\mathrm v}
+
+\newcommand{\rr}[1]{p.~\pageref{#1}}
+\newcommand{\halfbox}[1]{\begin{center}\includegraphics[width=.975\linewidth]{#1.pdf}\end{center}}
+\newcommand{\figcap}[1]{{\small\color{key}#1\par}}
+\newcommand{\partbook}[2]{\clearpage\pdfbookmark[0]{#1}{#2}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\nab}{\nabla}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ddp}[1]{\partial_{#1}}
+
+\newcommand{\articletitle}{The Third Reading of a Clock}
+\newcommand{\articleid}{018}
+\newcommand{\KL}{D}
+\newcommand{\refpage}[1]{p.~\pageref{#1}}
+\newcommand{\emc}{C_{\rm em}}
+\begin{document}\color{ink}\thispagestyle{plain}\regularparagraphs
+\pdfbookmark[0]{\articletitle}{title}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 23 DECEMBER 2026\hfill VERSION 1\par}
+\medskip
+{\fontsize{22}{27}\selectfont\bfseries\articletitle\par}
+\smallskip
+{\large\bfseries Vajra Institute\par}
+\medskip
+Two local time advances in opposite orders displace electromagnetic data in exactly the same way for a large class of gravitational Hamiltonians. A third electromagnetic reading detects the missing metric response. Six choices of direction suffice. For a regular local density depending on the metric, scalar curvature and undifferentiated momentum, the resulting bracket fixes the gravitational kinetic tensor. Its negative trace term can be measured independently, as the square of the mean of a volume-weighted clock.
+
+\partx{A rival with the wrong trace coefficient}
+On a spatial slice consider
+\[
+ \mathcal H_g=\sqrt\gamma
+ \left[\tr(P^2)-\lambda(\tr P)^2-{}^{(3)}R\right],
+ \qquad P^{ij}=\pi^{ij}/\sqrt\gamma .
+\]
+Here \(\gamma=\det\gamma_{ij}\). The electromagnetic part is the standard quadratic Hamiltonian. For every \(\lambda\), two clock pulses pass the electromagnetic displacement test. At a flat point, a third reading after a quadratic lapse pulse gives \(1-2\lambda\). Thus \(\lambda=1/2\) is singled out by a quantity that cannot be seen with two pulses.
+
+\partx{What is compared}
+Lapses are independent smooth test functions. The comparison is made on arbitrary background fields, before imposing equations of motion or constraints. We first identify which electromagnetic response enters the test. Then we show that the third reading promotes agreement on electromagnetic variables to agreement of the whole bracket. A local calculation identifies the allowed gravitational density [1].
+
+The remainder constructs a spatial metric from two sets of six phase measurements, gives a finite-spacing invertibility result and evolves a reduced matter and tensor wave. The continuum comparison is a requirement on the dynamical law. Local invertibility of the metric reading supplies the independent variations needed to apply it.
+
+\pg{The clock law}{Why the light law is quadratic}
+\label{emlaw}
+At a point in an orthonormal frame, write the electromagnetic Hamiltonian density as \(H(d,b)\) in electric displacement and magnetic induction. A condition on the entire field and a condition on every perturbation about it are different. The latter tests the propagation of independent small signals in the occupied medium.
+
+Assume a \(C^3\) density with positive electric Hessian. Freeze any background, denote the Hessian blocks by \(P,C,C^T,Q\), and require the same displacement for every linearized perturbation \((x,y)\). In these units the requirement is
+\[
+ (Px+Cy)\times(C^Tx+Qy)=x\times y .
+\]
+It is the coefficient of the lapse gradient in the bracket for the quadratic fluctuation energy. Take \(y=0\). Since \(P\) is invertible, \(C^TP^{-1}\) takes every vector into its own line and is a scalar \(aI\). Comparing two independent vectors and their sum proves this. Thus \(C=aP\).
+
+\partx{The mixed response}
+Bilinear terms now give \(Px\times(Q-a^2P)y=x\times y\). Set \(x=y\). The same line argument forces \(Q-a^2P=tP\). Therefore
+\[
+ t(\det P)P^{-T}=I,\qquad
+ P=pI,\quad C=cI,\quad Q=qI,\qquad pq-c^2=1.
+\]
+The pure magnetic terms vanish with these blocks. Every Hessian entry is constant on a connected field domain. Indeed a diagonal entry is also the corresponding entry on a different axis. Differentiating that second entry in either variable of the first axis and interchanging third derivatives gives zero by the missing cross-axis terms. Hence
+\[
+ H=\tfrac12(p|d|^2+2c\,d\cdot b+q|b|^2)+H_{\rm affine}.
+\]
+Spatial isotropy removes the linear terms in empty space. The constant changes the reference energy. Completing the square leaves \(p|d+(c/p)b|^2/2+|b|^2/(2p)\). With constant coefficients, no magnetic sources and the usual boundary conditions the shift by the curl is canonical. This recovers Maxwell propagation up to normalization. Testing only a full-field displacement would not supply the increment hypothesis.
+\pg{Gravity}{Why the third pulse is decisive}
+\label{o18}
+Work on a closed spatial slice or use compact support. Use canonical metric and momentum \((\gamma_{ij},\pi^{ij})\), electromagnetic potential and electric density \((A_i,E^i)\). Write \(\gamma=\det\gamma_{ij}\), \(\mathcal C_{ij}=\gamma_{ij}/\sqrt\gamma\), \(B^i=\epsilon^{ijk}\partial_jA_k\). Choose reciprocal electromagnetic units. Let
+\[
+ H[N]=H_g[N]+\tfrac12\int N\mathcal C_{ij}(E^iE^j+B^iB^j)\,d^3x.
+\]
+From here on \(H_g[N]=\int N\mathcal H_g\) is a local covariant metric density with finitely many spatial derivatives of the metric and none of \(\pi\). There is no independent background tensor. We test arbitrary smooth fields without imposing their field equations or constraints.
+
+\partx{Two orders leave one ambiguity}
+Put \(s_j=N\partial_jM-M\partial_j N,\ s^i=\gamma^{ij}s_j\). In these conventions \(D_g[s]=\int\pi^{ij}{\cal L}_s\gamma_{ij}\) and \(D_e[s]=\int s^i F_{ij}E^j\), with \(F=dA\). The latter is a spatial displacement up to electromagnetic gauge. Direct variation gives
+\[
+ K(N,M)=\{H[N],H[M]\}-D_g[s]-D_e[s]
+       =\{H_g[N],H_g[M]\}-D_g[s].
+\]
+The field bracket is \(D_e[s]\) and the cross terms cancel because both relevant variations are proportional to the undifferentiated lapse. Thus every such gravity law passes the two-order test on the electromagnetic variables. The error \(K\) acts only on the gravitational pair.
+
+\partx{Read the field again}
+Write \(\delta_G f=\{f,G\}\). Compare the clock commutator with the canonical displacement just defined, including its field-dependent shift. Taking one further response with lapse \(L\) gives
+\[
+ [\delta_K,\delta_{H[L]}]E=-\curl(L\,T B),\qquad T_{ij}=\delta_K\mathcal C_{ij}.
+\]
+At the point of interest take \(L=1\) and \(B=v(w\cdot y)\) in centred coordinates, \(w\perp v,\ |w|=1\). This is divergence-free, vanishes at the point, and can be extended using a cut-off potential. Project the result on \(-w\times v\). The answer is \(v^T T v\). The six directions \((e_i\pm e_j)/\sqrt2\) recover all six entries by sums and differences.
+
+Because \(\det\mathcal C=1/\sqrt\gamma\), \(\gamma_{ij}=\mathcal C_{ij}/\det\mathcal C\). Vanishing for all such readouts implies \(\delta_K\gamma_{ij}=0\), hence \(K\) is independent of \(\pi\). This inference uses the third spatial dimension.
+\pg{Gravity}{When one further reading suffices}
+\label{o19}\denser
+\partx{A complete test of the displacement bracket}
+Assume in addition that the pointwise Hessian of \(\mathcal H_g\) in the six momenta is nonsingular on the open branch under test. Then vanishing of the third response for all backgrounds and schedules is equivalent to \(K=0\). For an even Hamiltonian this follows immediately from oddness of \(K\) in the momenta on a branch containing both signs. The following argument also covers terms odd in momentum.
+
+Let \(\mathcal E^{ij}(N,M)=\delta K(N,M)/\delta\gamma_{ij}\), a symmetric tensor density. Jacobi for three pure gravity generators cancels the cyclic sum of \(H_g[s\cdot dL]\) by metric symmetry. The additional displacements \(D_g[\{s,H_g[L]\}]\) cancel because \(\delta_{H_g[L]}\gamma=L Y\), \(Y=\partial\mathcal H_g/\partial\pi\). What remains is
+\[
+ \int Y_{ij}\sum_{\rm cyc} L\,\mathcal E^{ij}(N,M)=0 .
+\]
+Vary \(\pi\) pointwise. The Hessian hypothesis and independence of \(\mathcal E\) from \(\pi\) force the cyclic sum to vanish pointwise. Taking the third lapse locally constant gives \(\mathcal E(N,M)=N A[M]-M A[N]\), \(A[M]=\mathcal E(1,M)\), \(A[1]=0\).
+
+\partx{Excluding an invisible residual}
+By integration by parts write \(K(N,M)=\int N P[M]\), \(P\) a skew-adjoint local differential operator into densities. Covariance under an infinitesimal spatial displacement \(X\) gives
+\[
+ 2\nabla_i\mathcal E^{ij}=\nabla^j N\,P[M]-\nabla^j M\,P[N].
+\]
+Indeed the variation with respect to the metric cancels the variations of the two scalar lapses. At \(N=1\) one has \(2\nabla_i A[M]^{ij}=-\nabla^j M\,P[1]\). At a point with \(N=M=0,\ dM=0\), arbitrary \(dN\) gives \(2 A^{ij}[M]=\gamma^{ij}P[M]\) for all derivatives of \(M\) of order at least two. Thus the highest such symbol of \(A\) is pure trace. The divergence identity kills it since \(\xi^j P_{\rm top}(\xi)=0\) for all covectors. Descend through all orders above one.
+
+Now \(A[M]^{ij}=B^{ijk}\partial_k M\). The divergence identity makes \(B\) antisymmetric in \(i,k\). Symmetry in \(i,j\) then gives \(B=0\). First set \(N=1\) in the covariance equation to get \(P[1]=0\). For the remaining first-order part, independent gradients make \(dN\,P[M]=dM\,P[N]\) possible only if \(P=0\). Thus the whole bracket follows. The converse holds by substitution.
+
+This proves equivalence under the stated canonical hypotheses. The all-background comparison itself is physical input. Six readings at one background do not establish a functional identity.
+\pg{Gravity}{Which gravitational law passes?}
+\label{o20}
+Set \(P^{ij}=\pi^{ij}/\sqrt\gamma\) on this page only. Restrict \(\mathcal H_g=\sqrt\gamma F(P,\R)\), with spatial scalar curvature \(\R\), no derivatives of momentum, no other curvature invariants and \(c=-F_\R\ne0\). This restriction is stronger than the hypotheses of page \pageref{o19}. Write \(Y=F_P\), \(Z^{ij}=Y^{ij}-\gamma^{ij}\tr Y\), with indices moved using the spatial metric.
+
+\partx{A short rigidity calculation}
+Algebraic variations cancel. Curvature contributes \(-\sqrt\gamma(\nabla^i\nabla^j-\gamma^{ij}\nabla^2)(Nc)\) to the metric derivative. Integrating once gives
+\[
+ \{H_g[N],H_g[M]\}=-\int\sqrt\gamma\,s_j c^2\nabla_i(Z^{ij}/c)\,d^3x.
+\]
+Equating to \(D_g[s]\) for arbitrary lapses gives \(c^2\nabla_i W^{ij}=2\nabla_i P^{ij}\), \(W=Z/c\). Linear combinations of lapse tests span one-forms locally. In a normal frame vary curvature gradients and each momentum gradient independently. Then
+\[
+ W_\R=0,\qquad D_P W[\delta P]=2c^{-2}\delta P .
+\]
+The first condition and the second together make \(c^2\) independent of curvature. In six momentum coordinates each component depends only on its own coordinate, and the six slopes agree on an open box. Thus \(c\) is constant on a connected branch. Covariance leaves only a metric multiple as integration tensor. Undo trace reversal and integrate:
+\[
+ \boxed{F=c^{-1}[\tr(P^2)-\tfrac12(\tr P)^2]-c\R+d\tr P+e.}
+\]
+A volume-generated canonical translation of momentum absorbs the linear term and shifts the constant. Direct substitution works. The coupling \(c\) and cosmological constant remain free. With independent electric and magnetic weights their product must be one for the same spatial displacement. The individual charge convention is additional input.
+
+\partx{A rival that passes every two-pulse field test}
+Replace \(1/2\) by \(\lambda\). The defect is \(-2(2\lambda-1)\int\sqrt\gamma\,s^i\partial_i\tr P\). Integration by parts gives \(T_{ij}=-(2\lambda-1)\mathcal C_{ij}\nabla\cdot s\). At a flat point with \(N=L=1\), \(M=|y|^2/6\), every unit direction reads \(1-2\lambda\). The third pulse returns zero only at \(1/2\). The test is local in the continuum theory. The comparison tests an open class of schedules. A finite network need not supply those schedules.
+
+\pg{Time}{A finite measurement of the kinetic tensor}\label{frame}
+Let \(\gamma_\pm>0\) be the endpoints of a spatial metric, transported to one chart. To draw a contact at an endpoint choose uniformly among the four sign triples \(\sigma\in\{\pm1\}^3\) with positive product. Put \(X=e_\pm\sigma\) with \(e_\pm e_\pm^T=G_\pm=\gamma_\pm^{-1}\). Hence \(\EE X=0\) and \(\EE XX^T=G_\pm\). Any centred distribution with the same covariance works.
+
+\partx{One detector}
+Draw three vectors independently from the same distribution, with covariance \(G\). Put
+\[
+ W=\det[X_1,X_2,X_3]^2,\qquad
+ \EE W=6\det G .
+\]
+To see the identity, expand both determinants. In each column independence replaces the product of two entries by a covariance entry. The relative permutation supplies the determinant of \(G\). Its six common row permutations have the same value. The argument works also with an unnormalized measure, using its unnormalized second moment.
+
+With a fair independent endpoint choice in each slot, \(G=(G_++G_-)/2\). Only \(8^3\) ordered triples of labelled contacts need to be counted. The unweighted event of three equal signs has probability \(1/4\). Weighting by \(W\) changes this probability.
+
+\partx{The volume factor}
+The midpoint volume density \(J=\sqrt{\det((\gamma_++\gamma_-)/2)}\) can be obtained from the same measurements. Write \(W_\pm\) for three draws at a single endpoint. The determinant identity above gives
+\[
+ J^2=\frac{\det((G_++G_-)/2)}{\det G_+\det G_-}
+ =\frac{6\EE W}{(\EE W_+)(\EE W_-)}.
+\]
+At proper separation \(\delta\) use the discrete kinetic action \(FJ\delta\,\mathcal Q\), where \(\mathcal Q\) is the measured second moment combination on the next page. Here \(F\) is the constant curvature coefficient. This choice fixes which comparison is being priced.
+\pg{Geometry}{The raw second moment is the kinetic term}\label{kinetic}\denser
+Transport the two endpoints into the same spatial chart by the chosen shift. Draw three signs independently and fairly. In slot \(i\) draw one of four contacts at the endpoint \(\epsilon_i=\pm1\). Define
+\[
+ S=\epsilon_1+\epsilon_2+\epsilon_3,\qquad
+ \EE_{\vol}f=\EE(Wf)/\EE W.
+\]
+With \(G_\pm=\gamma_\pm^{-1}\) the weighted moment generating function is exactly
+\[
+ M(t)=\EE_{\vol}e^{tS}
+ =\frac{\det(e^tG_++e^{-t}G_-)}{\det(G_++G_-)}
+ =\det(\cosh t\,I-\delta\sinh t\,K),
+\]
+\[
+ K=\frac{(\gamma_++\gamma_-)^{-1}(\gamma_+-\gamma_-)}{\delta}
+ =-\frac{(G_+-G_-)(G_++G_-)^{-1}}{\delta}.
+\]
+The first determinant uses \(\EE W=6\det G\) with a tilted second moment per slot. For the second form of \(K\), multiply on the left by \(\gamma_++\gamma_-\) and on the right by \(G_++G_-\). No commutation is required. \(K\) is self-adjoint for the midpoint metric. The continuum convention is \(K=\gamma^{-1}\mathcal L_n\gamma/2\).
+
+Taking the first two derivatives of \(\log M\) gives
+\[
+ \EE_{\vol}S=-\delta\,\tr K,\qquad
+ \Var_{\vol}S=3-\delta^2\tr K^2.
+\]
+Consequently
+\[
+ \boxed{\mathcal Q=\frac{3-\EE_{\vol}S^2}{\delta^2}
+ =\tr K^2-(\tr K)^2
+ =\frac{2(1-4\,\Pr_{\vol}(\text{all labels agree}))}{\delta^2}.}
+\]
+A rate of rank one costs exactly zero. A traceless rate costs its squared norm. An isotropic rate \(K=k I\) gives \(-6k^2\). The last sign comes from the mean clock displacement. Subtracting the measured mean before taking the second moment deletes that sign.
+
+There are two classes of sign triples under permutations and clock reversal. Any linear score of the label distribution invariant under these symmetries is affine in the probability of agreement. Requiring zero on a one-axis stretch and calibrating one shear determines it uniquely. Choosing this class of scores is the physical input.
+\pg{Geometry}{Two readings of one oscillation}\label{two}
+Specify a local address chart with three independent displacements. For each of the six phases keep its cosine and sine coefficients. A quarter-period separation reads both coefficients of a single harmonic. A convenient implementation prepares two distinguishable phase records with the same local response and product encoding. Then the survival probabilities multiply, so their quadratic losses add. Copying an unknown state is unnecessary. Here the two independently variable records are an assumption about the parent.
+
+Let \(L\) whiten a positive quadratic loss on the six phases, so \(L^TL\) is its matrix. For instance the opposite-pair mean and difference coordinates of the six-link readout [2] give the blocks \((6I-\mathbf1\mathbf1^T)/9\) and \(47I/36\). The rank argument works for every nonsingular \(L\). A fixed common length multiplier is understood. Set
+\[
+ Y=(L\phi^{(1)},L\phi^{(2)})\in\mathbb R^{12},
+ \qquad \gamma_{ij}=\partial_iY\cdot\partial_jY .
+\]
+A common change of oscillator origin rotates the two slots and leaves \(\gamma\) invariant. A position-dependent change of reference requires a specified phase connection. The construction uses a common local reference and locally unwrapped phases.
+
+\partx{How many independent changes of shape can be carried?}
+Write \(e_i=\partial_iY\) and \(b_{ij}=\partial_i\partial_jY-\Gamma^k_{ij}e_k\), normal to the three tangents. For a normal displacement \(\eta\), differentiating \(\eta\cdot e_i=0\) gives
+\[
+ \delta\gamma_{ij}=-2\,b_{ij}\cdot\eta .
+\]
+A single six-component reading has at most three normal directions. It cannot have six independent \(b_{ij}\). It can still describe curved spatial slices. What fails is the ability to vary the six metric components independently through an algebraic normal displacement at every point.
+
+Two readings give nine available normals. The next page gives six that work. The distinction is the one between an immersion and a free immersion [3]. At the level of the equations of motion, it decides whether varying the link settings can miss part of a metric equation.
+
+\figcap{The rank test is for the chosen spatial immersion and normal variation. It does not count propagating gravitons or assign twelve physical spacetime dimensions.}
+
+\pg{Geometry}{A flat state with six independent bends}\label{free}\denser
+Use the six unoriented tetrahedral directions
+\(d_a=(\hat e_i\pm\hat e_j)/\sqrt2,\ i<j\).
+Their rank-one matrices \(D_a=d_a d_a^T\) form a basis of symmetric matrices and \(\sum D_a=2I\). In the whitened coordinates pair slot one and slot two of each component. Put
+\[
+ Y_a(x)=r(\cos(\kappa d_a\cdot x),\sin(\kappa d_a\cdot x)),
+ \qquad r>0,\quad r\kappa=1/\sqrt2.
+\]
+A positive square root for the whitening in the original link coordinates can be chosen to respect the link permutations. The displayed \(Y_a\) are linear combinations of the measured phases. The inverse transformation specifies the original inputs.
+
+With \(N_a\) the outward unit vector in the \(a\)th plane, direct differentiation gives
+\[
+ \gamma=I,\qquad b_{ij}=-r\kappa^2\sum_a (D_a)_{ij}N_a.
+\]
+Thus the intrinsic space is flat while its six normal curvature vectors are independent. For a desired symmetric first variation \(h\), use \(\eta=\sum_a z_aN_a\). Then \(h=2r\kappa^2\sum z_aD_a\). An explicit solution is
+\[
+ z_{ij,\pm}=\frac{h_{ii}+h_{jj}-h_{kk}\pm2h_{ij}}{4r\kappa^2}
+ \quad (i,j,k\ \text{distinct}).
+\]
+Substituting the three pairs verifies every entry. A spatially varying amplitude has additional quadratic terms \(\sum_a dr_a\otimes dr_a\). They are retained in the finite construction below. Free rank persists in a sufficiently small \(C^2\) neighbourhood.
+
+\partx{Gravity couples to the six bends}
+Let a differentiable action depend on \(Y\) only through \(\gamma\). Denote its metric variation after integration by parts by \(\delta S=\int E^{ij}\delta\gamma_{ij}\). Every compactly supported normal displacement is available. Hence
+\[
+ \boxed{\quad \delta_Y S=0\quad\Longleftrightarrow\quad
+ E^{ij}=0\quad\text{on the free branch}.\quad}
+\]
+Indeed the normal equation is \(\sum E^{ij}b_{ij}=0\). Independence sets all six coefficients to zero. The converse follows by the chain rule. This is a direct instance of the free-embedding argument. The particular twelve-component state is built from the two six-link readings.
+
+\pg{Gravity}{The spatial comparison supplied by the phases}\label{connection}
+The two-slot construction defines a transfer between nearby tangent planes. With \(J_x\) the twelve-by-three derivative matrix at \(x\), set \(E_x=J_x\gamma_x^{-1/2}\). It has orthonormal columns. The matrix carrying the old orthonormal frame to the new one with smallest squared mismatch is
+\[
+ R_{yx}=\operatorname{polar}(E_y^T E_x),\qquad
+ T_{yx}=\gamma_y^{-1/2} R_{yx}\gamma_x^{1/2}.
+\]
+This choice is unique for a nonsingular overlap. If \(E_y^TE_x=U\Sigma V^T\), maximising the trace over rotations near the identity gives \(UV^T\). Directly \(T_{yx}^T\gamma_y T_{yx}=\gamma_x\). The reverse transfer is its inverse.
+
+Expanding at \(y=x+dx\) yields \(R_{yx}=I-E_x^T dE_x+O(|dx|^2)\). The infinitesimal transport is the tangential projection of ambient differentiation. In the coordinate basis
+\[
+ \Gamma^k_{ij}=\gamma^{kl}\,\partial_lY\cdot\partial_i\partial_jY .
+\]
+Mixed derivatives commute, giving zero torsion. Differentiating the Gram matrix gives metric compatibility. These two properties identify the Levi-Civita connection. The finite polar rule is a chosen discretisation of this comparison. It compares tangent vectors across space. The temporal rate of the metric at a fixed address is a different observable.
+
+\partx{A curved check}
+Multiply every plane on \rr{free} with \(\kappa=1\) by \(e^f\), \(f=\frac12 x^THx,\ H=\diag(.12,-.04,.08)\). The metric is \(e^{2f}(I+3\,df\otimes df)\). At the origin the first derivatives vanish. The sectional curvature of the first plane is
+\[
+ -H_{11}-H_{22}+3(H_{11}H_{22}-H_{12}^2)=-0.0944.
+\]
+The oriented \(21\) entry of the product of four polar transfers around a positive square, divided by its area, gives \(-0.09464878\) at width .16, \(-0.09441551\) at .04 and \(-0.09440024\) at .005. Thus a shared system of link phases can carry nontrivial holonomy even though every separate transfer preserves lengths.
+
+\pg{Grid}{Why one distance loses a mode}\label{grid}\denser
+Take integer sites on a periodic box of side a multiple of 12, and use vectors \(a=\sqrt2\,d_a\) of two nonzero integer components. The diagonal steps preserve site parity. The following calculation works on both components separately. Let \(\varphi=\pi/6\) and put
+\[
+ Y_e(x)=r_e(x)(\cos(\varphi e\cdot x),\sin(\varphi e\cdot x)),
+ \qquad C_{l,ae}=\frac{1-\cos(l\varphi\,a\cdot e)}{l^2}.
+\]
+Here \(e\) is also an integer diagonal. Let \(Z\) be the common row sum of \(C_1+C_2\). Read the following six squared chords,
+\[
+ H_a(x)=\frac1{4Z}
+ \sum_{l=1}^2\sum_{\pm}\frac{|Y(x\pm la)-Y(x)|^2}{l^2}.
+\]
+The reference \(r_e=1\) gives \(H_a=1\). Reconstruct a symmetric matrix by \(H_a=d_a^T\gamma d_a\). Its off-diagonal entry is half the difference of the two paired readings. If \(S_{ij}=H_{ij,+}+H_{ij,-}\), then \(2\gamma_{ii}=S_{ij}+S_{ik}-S_{jk}\). Positivity holds in a neighbourhood of the reference.
+\halfbox{grid}
+\figcap{A single centred distance loses a staggered radial variation. The two scalar factors never vanish at the same grid phase. The mixing of the six directions also has to be checked.}
+For a Fourier perturbation \(\delta r\) of wavevector \(k\), differentiating the two endpoints of each chord gives the Jacobian
+\[
+ J(k)=Z^{-1}(D_1 C_1+D_2 C_2),\qquad
+ (D_l)_{aa}=1+\cos(l k\cdot a).
+\]
+At grid phase \(\pi\), one distance alone has a zero row. The second distance responds with factor two there. This finite reading uses actual chord differences. It is a separate choice of finite ruler, with normalisation at its reference state.
+
+\pg{Grid}{All wavelengths respond}\label{invert}\denser
+Each \(C_l\) has diagonal \(a_l=(1-\cos(2l\varphi))/l^2\), opposite partner zero and four other entries \(b_l=(1-\cos(l\varphi))/l^2\). The common, pair-mean contrast and pair-difference subspaces have eigenvalues \(a_l+4b_l,\ a_l-2b_l,\ a_l\), respectively. At \(\varphi=\pi/6\) the two matrices commute and are positive. For \(M=C_2 C_1^{-1}\),
+\[
+ \operatorname{spec} M=\{0.844677\ldots,\ 0.538675\ldots,\ 0.75\}
+ \subset (1/2,1).
+\]
+Use coordinates \(v=C_1\delta r\). In a row with \(c=\cos(k\cdot a)\), \(D_1+D_2=1+c+2c^2\in[7/8,4]\). An update subtracting \(Z/4\) times the output discrepancy in \(v\) has derivative
+\[
+ T=I-\tfrac14(D_1+D_2M)
+   =(I-\tfrac14(D_1+D_2))+\tfrac14 D_2(I-M).
+\]
+In each row the two nonnegative coefficients sum to at most one. Convexity of squared modulus yields
+\[
+ \|Tv\|^2\le(25/32)\|v\|^2+\tfrac12\|(I-M)v\|^2
+ < (29/32)\|v\|^2.
+\]
+Consequently every Fourier block is invertible. For each finite grid, continuity gives local convergence of
+\[
+ r\gets r+\tfrac Z4 C_1^{-1}(H_{\rm target}-H(r)).
+\]
+The update needs two distances and a six-by-six matrix at one site. The uniform linear bound concerns the reference point. The nonlinear neighbourhood is local.
+
+\begin{center}
+\small\begin{tabular}{@{}lrrr@{}}\toprule
+Grid & Nullity, first distance & Nullity, both & Minimum singular value\\\midrule
+\(12^3\)&864&0&.093425\\
+\(24^3\)&3456&0&.093425\\\bottomrule
+\end{tabular}
+\end{center}
+The \(12^3\) run recovered six independent perturbed readings per site within \(1.86\times10^{-13}\) in 107 steps. A staggered input of amplitude .014 required 79 steps. Any finite action using only these metric readings has the same stationary metric equations after substitution wherever the Jacobian remains invertible.
+
+\pg{Gravity}{A grid with a fixed physical wavelength}\label{grav}\denser
+Let the grid spacing be \(a_0\) and set \(\varphi=\kappa a_0/\sqrt2\). For \(0<\varphi\le\pi/6\) the eigenvalue ratios in \(M\) stay between \(1/2\) and 1. The difference ratio is \(\cos^2\varphi\). The pair-mean contrast ratio is \(\cos(2\varphi)\cos^2(\varphi/2)/\cos\varphi\). The common ratio is a weighted average of \(\cos^2\varphi\) and \(\cos^2(\varphi/2)\). This proves the same linear bound on compatible periodic refinements.
+Since \(Z=8\varphi^2+O(\varphi^4)\), smooth amplitudes with physical multiplier \(a_0/(2\varphi)\) give the directional reading of \(\partial_iY\cdot\partial_jY\) with error \(O(a_0^2)\). A fixed phase increment as the grid shrinks would have changed the physical wavelength.
+
+\partx{Spatial and temporal measurements}
+Insert the reconstructed metric at two times into the determinant protocol on \rr{kinetic}. With lapse \(N\) and shift \(\vec N\), the continuum limit of the endpoint rate is \(K=\gamma^{-1}(\dot\gamma-\mathcal L_{\vec N}\gamma)/(2N)\). In the local two-derivative action
+\[
+ \int N\sqrt\gamma \left[F\mathcal Q+C\,{}^{(3)}R\right]\,dt\,d^3x
+\]
+the gravitational displacement coefficient is \(C/F\), by the calculation on \rr{o20}. The electromagnetic displacement has coefficient one, fixing \(C=F\). Normal variations on \rr{free} give the six metric equations when the phases enter only through the metric. The lapse and shift must still be varied independently. A chosen lattice spacing and reference frame enter the finite construction.
+
+\partx{Two ways to lose the result}
+Subtracting the weighted clock mean before forming the second moment changes the kinetic term to \(\tr K^2\). In contrast, using only one distance in the spatial measurement can lose variations even if the kinetic term is correct. A complete comparison needs both the raw moment and an adequate spatial response.
+\pg{Reaction}{A wave that moves its own two polarisations}\label{wave}
+Retain a weak transverse metric on a periodic \(z\) coordinate of length \(2\pi\), with transverse block
+\[
+ \gamma_\perp=I+\begin{pmatrix}q_+&q_\times\\ q_\times&-q_+\end{pmatrix}.
+\]
+At quadratic order the tensor kinetic and gradient coefficients are both \(F/2\) per polarisation. Take one transverse spinor momentum \(k=(k_x,k_y)\). The inverse square root of the transverse block gives the first-order response \(b=k+Cq\) with
+\[
+ C=\tfrac12\begin{pmatrix}-k_x&-k_y\\ k_y&-k_x\end{pmatrix}.
+\]
+Write \(p=F\dot q\), \(j_i=\psi^\dagger\alpha_i\psi\) and \(j_\perp=(j_x,j_y)^T\). The reduced Hamiltonian is
+\[
+ \mathcal H=\int dz\left[
+ \frac{|p|^2}{2F}+\frac F2|q'|^2+
+ \psi^\dagger(-i\alpha_z\partial_z+m\beta)\psi+b^Tj_\perp\right].
+\]
+Varying this single expression gives
+\[
+ F(\ddot q-q'')=-C^T j_\perp,\qquad
+ i\dot\psi=(-i\alpha_z\partial_z+m\beta+b_x\alpha_x+b_y\alpha_y)\psi .
+\]
+The amplitude that changes the local propagation also receives its reaction. Only the indicated transverse vertex and tensor waves are evolved. The scalar, vector and longitudinal constraints of a general matter source are outside this reduction.
+
+\partx{An explicit reversible step}
+For a transverse term \(b_i\alpha_i\) over duration \(\eta\), rotate by \(e^{-i\eta b_i\alpha_i}\) and add \(-\eta C_{i:}^T j_i\) to \(p\). This substep is exact because \(j_i\) is conserved during its own rotation. Rotate by \(e^{-i\eta m\beta}\) for the mass. Apply these three operations as half steps, propagate the free tensor and longitudinal spinor for a full step, then apply the half steps in reverse order.
+
+The tensor Fourier modes propagate by the ordinary harmonic rotation, with the constant mode drifting freely. For \(\Delta t=\Delta z\), the \(\alpha_z=\pm1\) components move one grid point in opposite directions. No external forcing is applied after the initial state.
+
+\pg{Reaction}{Turning off either side of the exchange}\label{resultwave}\denser
+Take \(F=1,\ k_x=k_y=1,\ m=2\arccos(1/3)/\pi\) in illustrative units, \(q=p=0\) at the start. Use
+\[
+ \psi(z,0)=\mathcal N e^{.71\cos z+.46i\sin z}(1,0,0,i)^T/\sqrt2,
+ \qquad\int\psi^\dagger\psi\,dz=.02 .
+\]
+The amplitude is a classical source normalisation. Use \(\alpha_i=\tau_y\otimes\sigma_i\), \(\beta=\tau_z\otimes I_2\) with Pauli matrices. Evolve to \(\pi/2\).
+\halfbox{stress}
+\figcap{Left, both tensor components generated from rest. Right, change in the spinor when it feels the field it produced. The force and the propagation term use the same \(C\).}
+\begin{center}
+\small\begin{tabular}{@{}rrrr@{}}\toprule
+Sites & Combined state error & Absolute energy drift & Reversal error\\\midrule
+24 & \(1.043\,10^{-3}\)&\(5.47\,10^{-4}\)&\(2.26\,10^{-17}\)\\
+48 & \(2.583\,10^{-4}\)&\(1.29\,10^{-4}\)&\(2.81\,10^{-17}\)\\
+96 & \(6.424\,10^{-5}\)&\(3.17\,10^{-5}\)&\(5.20\,10^{-17}\)\\
+192& \(1.586\,10^{-5}\)&\(7.91\,10^{-6}\)&\(2.17\,10^{-16}\)\\
+384& \(3.776\,10^{-6}\)&\(1.97\,10^{-6}\)&\(6.19\,10^{-16}\)\\\bottomrule
+\end{tabular}
+\end{center}
+The state error is the square root of the sum of the mean squared errors in \(q,p,\psi\) against a 1,536-site solution at coincident grid points. The decrease is consistent with second-order evolution. At 384 sites the two RMS strains are .000369 and .002085. Deleting the reaction leaves both identically zero. Keeping the source while freezing the ruler seen by the spinor changes that spinor by .001085 in relative norm.
+
+For a sampled \(12^3\) final frame the two-distance inverse required 66 iterations and had maximum error \(1.84\times10^{-13}\). A directional derivative of its matter energy through the original link amplitudes agreed with a centred difference within \(5\times10^{-18}\). The evolution used metric variables. The reconstruction and force check verify a link realisation of a snapshot. They do not simulate 64-state cells at every site for the entire history.
+
+\pg{Reproduction}{What a successor has to retain}\label{sewing}
+A link comparison now supplies the intrinsic geometry and a rule for carrying a spatial direction. Consider replacing the contacts in a finite region. Recovering the same metric at its last boundary can still change the reaction. An excursion \(I,2I,I\) with two equal half-intervals has the same endpoints as no motion. At \(F=1\) its two kinetic actions sum to \(-2\sqrt6\) per unit coordinate volume over a total proper duration of one.
+
+\partx{An exact composition on a regular classical branch}
+On a chosen gauge-fixed region write an action \(S(b,z)\) with boundary history \(b\) and internal history \(z\). Suppose \(S_z=0\) determines one smooth branch \(z_*(b)\) and \(S_{zz}\) is invertible there. The exact replacement for that branch is the function
+\[
+ W(b)=S(b,z_*(b)),\qquad
+ W_b=S_b,\qquad W_{bb}=S_{bb}-S_{bz}S_{zz}^{-1}S_{zb}.
+\]
+The first identity for derivatives follows by stationarity. The second follows by differentiating \(S_z=0\). If the region is divided in two, add the two reduced functions and extremise over the shared boundary. The missing equation is precisely equality of the opposite boundary impulses. Successive eliminations in either order give the same answer when they select the same regular solution. This is the classical Hamilton--Jacobi prescription behind perfect discrete actions [4].
+
+\partx{When one number is still missing}
+For a positive quadratic spectral operator \(P_0\) put \(L=P_0+zI\) and \(W_z=L_{bb}-L_{bi}L_{ii}^{-1}L_{ib}\), with \(d(z)=\det L_{ii}\). The inverse-cube response is exactly
+\[
+ \tr(1+P_0/s_0)^{-3}=
+ \left.\tfrac12 s_0^3\partial_z^3\log\!\left[d(z)\det W_z\right]\right|_{z=s_0}.
+\]
+This follows by determinant factorisation and three differentiations. A hidden uncoupled mode leaves \(W_z\) fixed while changing \(d\). A replacement valid for both the classical impulse and the spectral reading must preserve both data sets or their measured combinations.
+
+Exact elimination can create a boundary function involving many separated sites and times. A fixed-size local successor preserving it on arbitrary changing geometries would need a further compression law. The phase ruler removes the local rank obstruction. The history requirement survives.
+
+\pg{Reproduction}{Derivations and replays}\denser
+\partx{Which conclusions use which inputs?}
+The Maxwell calculation assumes an identity for the quadratic energy of every increment, at every background. Agreement only on complete fields is a weaker condition. The third pulse uses a local metric Hamiltonian with no derivatives of momentum, no independent background and nonsingular momentum Hessian. The final classification restricts curvature dependence to the scalar. Higher-curvature tensors, new fields and degenerate branches need their own test.
+
+\texttt{Volume.lean} verifies the full three by three determinant pencil, the kinetic sign, the binary count, the reconstruction kernel, the two-distance lower bound, the contraction arithmetic, the surjective variation implication, the trace probe and the reciprocal electromagnetic identities. The functional bracket, locality argument and grid estimates are proved in the text.
+
+\texttt{volume\_check.py} enumerates labelled contact triples for 256 pairs of random frames. It differentiates the squared determinant without inverting singular triples. \texttt{ruler.py} tests all grid modes on two tori and computes a small-loop holonomy. \texttt{coupled.py} evolves two tensor amplitudes and a spinor and reconstructs one spatial snapshot. \texttt{pulse.py} checks the six probes against random symmetric responses. All experiments here are numerical.
+
+\partx{Sources}
+[1] S. A. Hojman, K. Kuchař and C. Teitelboim, \href{https://doi.org/10.1016/0003-4916(76)90112-3}{Geometrodynamics Regained}. M. Düll et al., \href{https://arxiv.org/abs/1611.08878}{Gravitational closure of matter field equations}. For a different local test see Vajra Institute, \href{https://github.com/tippa024/vajra-preprints/tree/main/preprints/005-lapse}{Preprint 005}.
+
+[2] Vajra Institute, \href{https://github.com/tippa024/vajra-preprints/tree/main/preprints/016-links}{Which Link Motions Survive Reordering?}, supplementary matrix calculation in \texttt{exact.py}.
+
+[3] M. D. Bustamante, F. Debbasch and M. E. Brachet, \href{https://arxiv.org/abs/gr-qc/0509090}{Classical Gravitation as Free Membrane Dynamics}. D. Yang, \href{https://courant.nyu.edu/~yangd/papers/gunther.pdf}{Günther's proof of Nash's isometric embedding theorem}.
+
+[4] B. Bahr and B. Dittrich, \href{https://arxiv.org/abs/0907.4323}{Improved and Perfect Actions in Discrete Gravity}.
+
+\end{document}

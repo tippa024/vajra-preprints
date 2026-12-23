@@ -1,0 +1,9 @@
+'LinkReturn.dimension' does not depend on any axioms
+'LinkReturn.orthogonal' does not depend on any axioms
+'LinkReturn.priceEigenvectors' depends on axioms: [propext]
+'LinkReturn.turnEigenvectors' depends on axioms: [propext]
+'LinkReturn.deficit' does not depend on any axioms
+'LinkReturn.echo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinkReturn.support' does not depend on any axioms
+'LinkReturn.minorShape' does not depend on any axioms
+'LinkReturn.rightCertificate' depends on axioms: [propext]

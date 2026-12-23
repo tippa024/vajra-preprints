@@ -1,0 +1,534 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,booktabs,fancyhdr,hyperref,xcolor,graphicx}
+\setmainfont{Noto Serif}[Scale=1.00]\setsansfont{Noto Sans}
+\definecolor{ink}{HTML}{142E3A}\definecolor{key}{HTML}{00655E}\definecolor{rust}{HTML}{A44926}
+\hypersetup{pdftitle={Can a Spectral Clock Bind Matter?},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=key,linkcolor=key}
+\newcommand{\band}{Structure}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily VAJRA INSTITUTE \quad / \quad PREPRINT 019}\fancyhead[R]{\footnotesize\sffamily\color{key}Can a Spectral Clock Bind Matter?}
+\fancyfoot[L]{\small\sffamily\color{key}\MakeUppercase{\band}}\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.5pt}\raggedbottom\setlength{\emergencystretch}{1.9em}
+\newcommand{\partx}[1]{\par\smallskip{\large\bfseries\color{key}#1\par}}
+\newcommand{\regularparagraphs}{\fontsize{11.9}{17.1}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{9pt plus1pt minus3pt}\setlength{\belowdisplayskip}{9pt plus1pt minus3pt}}
+\newcommand{\denser}{\fontsize{11.45}{16.45}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{7pt plus1pt minus2pt}\setlength{\belowdisplayskip}{7pt plus1pt minus2pt}}
+\newcounter{address}\newcommand{\pg}[2]{\clearpage\stepcounter{address}\regularparagraphs\renewcommand{\band}{#1}\pdfbookmark[1]{#2}{pg\arabic{address}}{\fontsize{17}{21}\selectfont\bfseries #2\par}\smallskip}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{cof}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\dt}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\vi}{\vphantom{\frac aa}}
+\newcommand{\ed}[1]{\textsf{\color{rust}#1}}
+\newcommand{\ptext}[1]{{\sffamily\bfseries\color{key}#1}}
+\newcommand{\pp}[1]{page~\pageref{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\vac}{\mathrm v}
+
+\newcommand{\rr}[1]{p.~\pageref{#1}}
+\newcommand{\halfbox}[1]{\begin{center}\includegraphics[width=.975\linewidth]{#1.pdf}\end{center}}
+\newcommand{\figcap}[1]{{\small\color{key}#1\par}}
+\newcommand{\partbook}[2]{\clearpage\pdfbookmark[0]{#1}{#2}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\nab}{\nabla}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ddp}[1]{\partial_{#1}}
+
+\newcommand{\articletitle}{Can a Spectral Clock Bind Matter?}
+\newcommand{\articleid}{019}
+\newcommand{\KL}{D}
+\newcommand{\refpage}[1]{p.~\pageref{#1}}
+\newcommand{\emc}{C_{\rm em}}
+\begin{document}\color{ink}\thispagestyle{plain}\regularparagraphs
+\pdfbookmark[0]{\articletitle}{title}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 23 DECEMBER 2026\hfill VERSION 1\par}
+\medskip
+{\fontsize{22}{27}\selectfont\bfseries\articletitle\par}
+\smallskip
+{\large\bfseries Vajra Institute\par}
+\medskip
+For positive mixtures of Dirac heat traces we require equal radial and transverse kinetic coefficients when the metric is allowed to vary. Require the same equality after copying individual species. The spectral duration in squared-gap units must then have a gamma law of shape three. Binary comparisons of a signed phase realise the law. It implies a common scaling of the volume, curvature and electric responses.
+
+A scalar field with those coefficients can bind matter. At fixed electric and curvature coefficients, two different allocations of the trace give opposite answers for the same heavy species. We give an exclusion valid even for arbitrarily large field excursions and an explicit binding trial in three dimensions.
+
+\partx{The issue with a common ruler}
+A massless observation and a massive observation can use the same propagation circuit. For two linear amplitudes \(T_\pm\), let \(T_c=(T_++T_-)/2\) and \(T_d=(T_+-T_-)/2\). For any input \(v\),
+\[
+ \tfrac12\big(\|T_+v\|^2+\|T_-v\|^2\big)
+   =\|T_cv\|^2+\|T_dv\|^2.
+\]
+If \(T_\pm=D_0\pm M\), the common amplitude reads \(D_0\) and the difference reads \(M\). Including an independent constant curvature coefficient from the common arm in the massive action changes the radial kinetic coefficient. We quantify the change.
+
+\partx{Scope of the construction}
+The first part concerns local terms through two derivatives. The second uses those coefficients in a neutral binding functional in a fixed flat Einstein frame. Charges enter through the trace normalization. No electric self-energy or dynamical gravitational binding is included in that functional. The two calculations share one specified allocation of weights.
+
+\pg{Spectrum}{One loop, two independent settings}\label{heat}\denser
+On a flat Euclidean cylinder \(\mathbb R^3\times S^1_L\), compare periodic spinor returns around the circle. Let \(\varphi\) be the phase of unit charge in radians. Vary each squared gap \(m_i^2\) by the same dimensionless multiplier \(u>0\). The reference is \(u=1\). Hold the spectral measure and the length ruler fixed during this change. For the signed phase comparison [1] a relative angle \(\theta_i\) per \(2h\) gives \(m_i=\theta_i/(2h)\). A rescaling by \(\sqrt u\) works while that angle remains on the principal branch.
+
+For each four-component species let \(K_i>0\) absorb its trace weight and the heat-density factor \(1/(16\pi^2)\). In this section \(K_i\) denotes a number. Let \(dw_i(t)\) be a positive probability measure on \(t>0\) and \(q_i\) its species charge in common units. The return per four-volume is
+\[
+ \begin{split}
+ B(L,\varphi,u)&=\sum_i\left[B_{i,0}(u)+
+    2\sum_{n\ge1}W_i(u,n^2y)\cos(nq_i\varphi)\right],\\
+ W_i(u,y)&=4K_i\int t^{-2}e^{-um_i^2t-y/t}\,dw_i(t),\\
+ y&=L^2/4,\qquad B_{i,0}=W_i(u,0).
+ \end{split}
+\]
+This follows by summing the Gaussian over momenta \((2\pi k+q_i\varphi)/L\) and applying Poisson summation. A positive \(y\) suppresses short durations. Assume the moments at zero needed for each equation exist. The trace is an ensemble of returns [2].
+
+\partx{How to isolate one winding}
+For unit absolute charges the first complex Fourier coefficient gives \(\sum_i W_i\). A neutral species is absent from that coefficient. With arbitrary charges including zero, put \(D(L)=[B(L,0,u)-B(\infty,0,u)]/2\). Then
+\[
+ \sum_i W_i(u,L^2/4)=\sum_{n\ge1}\mu(n)D(nL),
+\]
+where \(\mu\) is the Möbius function. The sum of \(\mu(n)\) over divisors of \(k\) vanishes except at \(k=1\). Interchange is justified even for a massless species since \(t^{-2}e^{-y/t}\le4e^{-2}y^{-2}\), giving summable fourth powers. A finite scan needs an estimate of its omitted tail.
+\pg{Couplings}{Two moments of the same loop}\label{couplings}\denser
+Use the two-derivative spectral coefficients of [2] for four-component minimally coupled fields. Set \(M_{j,i}=\int t^j e^{-m_i^2 t}\,dw_i(t)\) and \(u=1\). For signs \(F R-C_{\rm em}F_{\mu\nu}F^{\mu\nu}\) in the Lorentzian action, the matching convention is
+\[
+ F=\tfrac13\sum_i K_i M_{-1,i},\quad
+ C_{\rm em}=\tfrac23 e_0^2\sum_i K_i q_i^2 M_{0,i},
+ \quad G_R^{-1}=16\pi F,\quad
+ \alpha^{-1}=16\pi C_{\rm em}/e_0^2 .
+\]
+Use only these trace contributions. \(G_R\) labels the local curvature coefficient. Additional long-range exchange could affect a force determination. Let \(B_\infty=B(\infty,0,1)\). Define
+\[
+ I_g=\int_0^\infty L[B(L,0,1)-B_\infty]\,dL,\qquad
+ I_e=\int_0^\infty L^3[-\partial_\varphi^2 B(L,0,1)]\,dL .
+\]
+For winding \(n\), the first length integral of the Gaussian is \(2t/n^2\), the third is \(8t^2/n^4\), and the phase curvature supplies \(n^2q_i^2\). Including both orientations and \(\sum n^{-2}=\pi^2/6\) yields
+\[
+ \boxed{G_R^{-1}=\frac{2I_g}{\pi},\qquad
+        \alpha^{-1}=\frac{I_e}{\pi},\qquad
+        \frac{G_R}{\alpha}=\frac{I_e}{2I_g}.}
+\]
+Positivity permits the sum and integrals to be exchanged. The phase is in radians. A neutral species contributes to the first integral only. These formulas use the same clock distribution for each field's two spectral coefficients, but do not require equal distributions across fields.
+
+\partx{One normalization disappears}
+A common unknown multiplicative gain cancels from the last ratio. It does not cancel from the two absolute couplings. \(I_g\) has units of inverse length squared and \(I_e\) is dimensionless. A new bare curvature term or a bare Maxwell term would contribute separately with no requirement that it appear in this trace.
+
+If only windings \(1,\ldots,N\) are used, each integral retains exactly \(6\sum_{n\le N}n^{-2}/\pi^2\) of its value. The common factor cancels even at one winding, provided the same windings are isolated in both observables and the full length range is integrated.
+
+\pg{Couplings}{A mixed spectrum including a neutral component}\label{neutral}\denser
+For the following exact finite measure, use the last two rows as two atomic contributions of a single species. The charge convention fixes the unit probe by its period \(2\pi\).
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Trace weight & \(m^2\)&\(q\)&\(t\)\\\midrule
+.5 & .09 & 0 & .20\\
+1 & .50 & \(-1\) & 1.25\\
+.7 & 2 & 2 & .65\\
+.3 & 2 & 2 & 1.81\\\bottomrule
+\end{tabular}
+\end{center}
+Direct evaluation gives \(G_R^{-1}=53.3073252462\) and \(\alpha^{-1}=44.5851364700\) in these model units. Independently integrate the winding signal over log length. The calculation uses the exact partial-sum factor on \rr{couplings}.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+Highest winding & Fraction retained & Largest corrected absolute error\\\midrule
+1 & .607927 & \(7.11\,10^{-15}\)\\
+4 & .865452 & \(2.14\,10^{-14}\)\\
+16 & .963167 & \(<10^{-14}\)\\
+64 & .990575 & \(7.11\,10^{-15}\)\\
+256 & .997630 & \(1.43\,10^{-14}\)\\\bottomrule
+\end{tabular}
+\end{center}
+These are evaluations of the forward model. A measurement would need a calibrated trace per four-volume over a range of circumferences. The constant response at large \(L\) must be removed from the first integral. Its phase-independent part cannot be removed by a phase derivative if the aim is to retain neutral species.
+
+\partx{The information lost by only measuring the first harmonic}
+Adding a neutral field increases \(I_g\) by \(8\pi^2 K M_{-1}/3\) and leaves \(I_e\) unchanged. Adding a field of charge two contributes no first \(\varphi\)-harmonic even though it increases the electric moment. Using the full phase curvature and the zero-phase length scan handles both cases. These properties separate the response of the connection from the energy cost of the ruler.
+
+The absolute vacuum energy has a different status. An arbitrary additive constant in the action disappears from both integrals. These observables alone cannot determine it.
+
+\pg{Hierarchy}{Can all masses use a single clock?}\label{common}\denser
+Let \(\Phi\) be a two-component setting with squared length \(s=|\Phi|^2\). Give species \(i\) two anticommuting mass matrices with the same angular setting, and \(m_i^2(s)=\lambda_i s,\ \lambda_i>0\). In this section \(\lambda_i\) denotes a squared coupling, independent of \(s\). Define
+\[
+ F(s)=\tfrac13\sum_i K_i\int t^{-1} e^{-\lambda_i s t}\,dw_i(t),\qquad
+ Z(s)=4\sum_i K_i\lambda_i\int e^{-\lambda_i s t}\,dw_i(t)=-12F'(s).
+\]
+Assume finite positive \(F(0)\), no additional kinetic or curvature sources, and the indicated leading derivative expansion. The transverse scalar coefficient is \(Z\). At fixed metric each radial two-insertion trace carries the factor
+\((4\lambda_i s+p^2)\int_0^1e^{-t z(1-z)p^2}dz\).
+The correction to the coefficient of \(p^2\) is \(-2\lambda_i s t/3\). Summing gives \(Z_\parallel/Z=1+2sZ'/(3Z)\).
+
+\partx{Let the metric move first}
+Under \(g_E=(F/F_{\rm ref})g\), the scalar metric acquires \(3\,dF\otimes dF/F\) inside the common factor \(F_{\rm ref}/F\) [3]. The ratio after diagonalising the mixing is therefore
+\[
+ \rho_E-1=\frac{2sF''}{3F'}-\frac{sF'}F
+ =\frac{2s}{3}\frac{(F^{-1/2})''}{(F^{-1/2})'} .
+\]
+The original equal-response condition means \(\rho_E=1\) on an open interval, in these mass coordinates. Since \(F'<0\), it forces
+\[
+ \boxed{F(s)=F(0)(1+s/s_*)^{-2},\qquad s_*>0 .}
+\]
+Analyticity of the Laplace transform for \(s>0\) extends the equality across the positive axis. For one species this fixes the inverse-cube response of the scalar spectral function. For several species it constrains their sum. Equality at a single operating point would be weaker.
+
+A spectator with \(\lambda_i=0\) and positive constant \(F_i\) cannot be included in this exact equality, since the right side tends to zero. A spectator changes the problem even when it contributes no radial motion.
+
+\pg{Hierarchy}{A bound independent of the clock distribution}\label{spread}\denser
+Assume every species in the previous calculation draws from the same positive duration measure \(dw\). Draw \(\Lambda=\lambda_i\) with probability \(K_i/\sum K_i\). Independently draw \(T\) from the reweighted measure \(t^{-1}dw(t)/\int t^{-1}dw(t)\). Then
+\[
+ F(s)/F(0)=\EE[e^{-s\Lambda T}].
+\]
+Consequently equal response fixes the entire probability law of \(\Lambda T\) to a gamma variable of shape two and rate \(s_*\). For \(z\) near zero,
+\[
+ \EE[(\Lambda T)^z]=s_*^{-z}\Gamma(2+z).
+\]
+Twice differentiating its logarithm at zero gives \(\psi_1(2)=\sum_{n\ge2}n^{-2}\). Independence makes the log variances additive. With finitely many strictly positive multipliers,
+\[
+ \boxed{\Var_{K}(\log\lambda_i)
+        \ \le\ \pi^2/6-1=0.6449340668\ldots .}
+\]
+Changing units translates the logarithms and leaves the bound unchanged. A stronger family follows by reweighting the species by \(K_i\lambda_i^z\) and the duration measure by \(T^z\). The right side becomes \(\psi_1(2+z)\) for every real \(z>-2\).
+
+\partx{The charged-lepton example}
+Take just three equal trace weights. At a common scalar amplitude use the CODATA 2022 mass ratios \(1,206.7682827,3477.23\) relative to the electron [5]. Their squared-coupling log differences are \(0,10.66320,16.30798\). The population variance is
+\[
+                  45.72419\ >\ 0.64493 .
+\]
+No positive common clock distribution gives exact radial equality in this three-species model. A change of overall mass unit or of the detailed waiting law cannot repair it. Additional species with other weights change the variance and must be included in an application to an enlarged trace.
+
+For two equal weights there is an even sharper obstruction. If \(\lambda_1\ne\lambda_2\), the characteristic function of \(\log\Lambda\) vanishes at frequency \(\pi/|\log(\lambda_1/\lambda_2)|\). The gamma logarithm has characteristic function \(s_*^{-i\xi}\Gamma(2+i\xi)\), which never vanishes [4]. Hence even an arbitrarily close unequal pair cannot obey the exact open-interval identity in that model.
+
+\pg{Hierarchy}{One duration in units of each mode}\label{align}\denser
+Use three independent exponential stages per species, with rate \(a_i>0\) fixed during the scalar variation. This law can be realised as three independent waits in a volume reading. It gives
+\[
+ dw_i=\tfrac12a_i^3t^2e^{-a_it}dt,\qquad
+ F_i=\frac{K_i a_i^3}{6(a_i+\lambda_i s)^2}.
+\]
+Put \(r_i=\lambda_i/(a_i+\lambda_i s)\). Average with weights \(F_i/F\). Since \(F_i'=-2r_iF_i\) and \(F_i''=6r_i^2F_i\),
+\[
+ \boxed{\rho_E-1=-\frac{2s\,\Var_F(r_i)}{\langle r_i\rangle_F}.}
+\]
+For this family even equality at one positive setting forces every \(r_i\) to agree. The exact necessary and sufficient condition is
+\[
+ \boxed{a_i=\lambda_i s_*,\quad\text{equivalently}\quad
+            m_i^2 \EE_i[t]=3s/s_* .}
+\]
+Every species now uses the same duration distribution in its own squared-gap units. This rule is a consequence of the two kinetic responses within the three-stage family. It is not a determination of the \(\lambda_i\). At a common amplitude the electron-to-tau mean duration ratio in the example is approximately \(1.2091\times10^7\).
+
+\partx{Constructing the scaling from a retained phase}
+The signed comparison [1] gives \(m_i=\theta_i/(2h)\). At a stored reference setting \(s_v\) prepare a spectral waiting interval \(\epsilon\) with stop probability
+\[
+ p_i=1-\exp[-\epsilon\,\theta_i^2/(4h^2 x_v)],\qquad x_v=s_v/s_* .
+\]
+Independent attempts yield \(\Pr(T_i>k\epsilon)=(1-p_i)^k\) for a wait ending at a positive integer attempt. The continuous limit has precisely rate \(a_i=m_i^2(s_v)/x_v\). Three completions give the required law. Holding the preparation fixed while varying the field is essential. Updating the rate from the instantaneous mass at every point changes the scalar derivatives.
+
+This construction replaces independent duration choices by one common \(x_v\) given the reference phases. Another possibility is to relax exact radial equality. With a large common cutoff the negative discrepancy in the first box can be extremely small even for a broad hierarchy.
+
+
+\pg{Thresholds}{Separating the mass from the decay length}\label{moving}\denser
+Keep the three-stage laws. At setting \(u\) write \(b_i^2=a_i+u m_i^2\), \(B_\infty(u)=\sum_i2K_i a_i^3/b_i^2\) and \(p_i=(2K_i a_i^3/b_i^2)/B_\infty(u)\). Substitution into the one-winding integral on \rr{heat} gives
+\[
+ \frac{W(u,L^2/4)}{B_\infty(u)}=\sum_i p_i H(Lb_i),
+ \quad H(z)=\int_0^\infty e^{-v-z^2/(4v)}\,dv=zK_1(z).
+\]
+Here \(K_1\) is a modified Bessel function [4]. A length scan measures \(b_i\). It contains the memory rate as well as the physical gap. For positive integer \(n\),
+\[
+ \frac{\int_0^\infty L^{2n-1} W(u,L^2/4)\,dL}
+ {2^{2n-1}(n-1)!\,n!\,B_\infty(u)}
+ =\sum_i p_i b_i^{-2n}.
+\]
+Integrating the Gaussian over \(L\) supplies \(2^{2n-1}(n-1)!v^n b_i^{-2n}\). The remaining integral is \(n!\). Append the known zeroth moment 1 and use the moment pencil below to recover the distinct \(b_i^{-2}\) and their weights. Two scans with continuous branch tracking give
+\[
+ \boxed{m_i^2=\frac{b_i(u)^2-b_i(1)^2}{u-1},\qquad
+              a_i=b_i(1)^2-m_i^2.}
+\]
+Without tracked branches a crossing may require further settings. Under the equality on \rr{align}, \(m_i^2/b_i(1)^2=f=s/(s+s_*)\). One scan then gives every mass ratio \(m_i/m_j=b_i/b_j\).
+
+For \(r\) distinct thresholds and normalized moments \(M_j\), take the \(r\) by \(r\) matrices \((M_{a+b+1}), (M_{a+b})\) indexed from zero. Each factors with the same Vandermonde columns \((b_i^{-2a})_a\) and diagonal entries \(p_i b_i^{-2}\) or \(p_i\). Their generalized eigenvalues are the reciprocal squared thresholds [6].
+
+\partx{Three simulated thresholds}
+With \(b=(0.6,1.3,3.1)\), weights \((0.2,0.3,0.5)\) and \(f=3/16\), integrate the length scans at \(u=1,2.25\). The recovered gaps are \(0.259808,\ 0.562917,\ 1.342339\), rounded here. The largest absolute error before rounding is \(2.90\times10^{-13}\). A second calculation with unequal fractions gives \(2.52\times10^{-13}\).
+
+For the three charged-lepton ratios at equal \(K_i\), \(p_i\) scales as the fourth power of mass. The electron carries \(6.84\times10^{-15}\) of the signal at \(L=0\). The infinity-norm condition number of the first moment matrix in electron threshold units is \(4.41\times10^{14}\). Exact identifiability can require high dynamic range.
+
+\pg{Couplings}{A common change of mass, curvature and charge}\label{slope}\denser
+Return to the reference scan. Put \(A=\sum p_i/b_i^2\), \(B_q=\sum p_i q_i^2/b_i^4\). Integrating the same three-stage measure for the two coefficients on \rr{couplings} yields
+\[
+ F=\frac{B_\infty A}{12},\qquad
+ G_R^{-1}=\frac{4\pi B_\infty A}{3},\qquad
+ \alpha^{-1}=\frac{16\pi B_\infty B_q}{3}.
+\]
+Under exact equality of the radial and transverse responses, \(p_i\propto K_i b_i^4\). With \(f=s/(s+s_*)\) the ratio is
+\[
+ \boxed{\frac{G_R}{\alpha}=4\frac{B_q}{A}
+       =4 f\,\frac{\sum_i K_i q_i^2}{\sum_i K_i m_i^2}.}
+\]
+A single scan plus the species charges fixes this ratio even without resolving the separate values of \(a_i\) and \(m_i^2\).
+
+\partx{A collective frequency}
+Take the scalar potential \(V(s)=4\sum_i K_i M_{-2,i}(s)+\sigma s+C\). Choose the two constants so \(V=V'=0\) at \(s_v>0\). The second derivative is \(4\sum_i K_i\lambda_i^2 M_{0,i}\). A conformal change with \(F_{\rm ref}=F(s_v)\) preserves this derivative at the double zero. The common scalar kinetic coefficient there is \(Z\) from \rr{common}. Since \(M_{0,i}=(1-f)^3\),
+\[
+ \boxed{\mu_r^2=\frac{4s_v V''(s_v)}{Z(s_v)}
+ =4\frac{\sum_i K_i m_i^4}{\sum_i K_i m_i^2}
+ =\frac{4 f}{A},\qquad \frac{fG_R}{\alpha}=\mu_r^2 B_q.}
+\]
+Thus a collective oscillation can fix the common fraction \(f\) left by one length scan. For the three charged leptons alone at equal \(K_i\), inserting the masses [5] gives \(\mu_r=3.54748\) GeV. This is the local curvature frequency in a two-derivative model. A pole at that energy would require the momentum-dependent response.
+
+The frequency formula requires \(F_{\rm ref}=F(s_v)\). If the scalar trace is supplemented by a constant massless curvature contribution \(F_c>0\), with \(F_m\) the massive part, then
+\[
+ \rho_E=1-2f+2f\,F_m/(F_m+F_c)<1 .
+\]
+A separate massless channel can still diagnose transport. It cannot be added to this action with positive weight while keeping the equality.
+
+The double zero uses two choices. A further scalar self-interaction can change \(V''\) while preserving both. The formula applies to the stated potential.
+
+
+\pg{Reproduction}{What copying one species forces}\label{copies}\denser
+Drop the assumption of exponential stages. Start with \(r\) arbitrary positive normalized species measures, each with finite inverse first moment. Copying species \(i\) adds \(F_i\) to \(F\) and \(Z_i\) to \(Z\), preserving all individual laws. Require the kinetic equality on an open interval for the original population and after adding one copy of each of \(r-1\) types separately.
+
+\ptext{Theorem.} These \(r\) populations force one \(s_*>0\) and
+\[
+ \boxed{dw_i(t)=\tfrac12(\lambda_i s_*)^3t^2 e^{-\lambda_i s_* t}\,dt.}
+\]
+Conversely this family works for every population. The number of tests is sharp for arbitrary positive measures when each test reports only the aggregate profile.
+
+\partx{Proof by positivity}
+Let \(\nu_i\) be the probability law of \(\lambda_i t\) and \(\nu=\sum K_i\lambda_i\nu_i\). By \rr{common} its Laplace transform is
+\[
+ -3F'(s)=\Big(\sum_i K_i\lambda_i\Big)(1+s/s_*)^{-3}.
+\]
+Hence the normalized total has density \(s_*^3x^2e^{-s_*x}/2\). The same applies after copying, possibly with another rate. But \(\nu\le\nu^{(i)}=\nu+K_i\lambda_i\nu_i\le2\nu\) as measures. Two distinct rates violate one of these inequalities in the far tail. Thus the rates coincide. Subtraction fixes \(\nu_i\) for each copied type and then the remaining one. Rescaling \(x=\lambda_i t\) gives the box. Integration proves sufficiency.
+
+\partx{Why fewer aggregate profiles cannot suffice}
+With fewer than \(r\) populations the matrix of weights \(K_i^{(j)}\lambda_i\) has a nonzero null vector \(v\). Let \(\nu_0\) be the common gamma probability law and \(h\) a bounded nonconstant function of zero mean under it. Take
+\[
+ d\nu_i=(1+\epsilon v_i h)\,d\nu_0 .
+\]
+Small nonzero \(\epsilon\) preserves positivity, normalization and integrability. Every aggregate remains unchanged, although individual laws differ. This proves sharpness.
+
+The physical input is persistence of equal response under separate copies. A network that reproduces only in fixed proportions supplies one profile. The theorem fixes a waiting law wherever the input holds. It permits multiple microscopic realisations of that law.
+
+
+\pg{Reproduction}{Let the links set the waiting rate}\label{clockcoin}\denser
+The previous construction needs a rate proportional to the squared gap. It is possible to set that rate using only binary phase returns, without supplying a table of gaps. Store the reference phase \(\theta_i=2hm_i\) [1]. For either signed triplet, compare it coherently with an unchanged copy using a balanced control. The probability of a difference is
+\[
+ p=\tfrac14|1-e^{\pm i\theta}|^2=\sin^2(\theta/2).
+\]
+Use independent repetitions. On each attempt draw an integer \(n\ge1\) independently with probability
+\[
+ c_n=\frac{2\,4^n}{\pi^2 n^2\binom{2n}{n}}.
+\]
+Count a mark only if the first \(n\) comparisons all differ. Then, exactly on the principal branch,
+\[
+ \boxed{\Pr(\text{mark})=\sum_{n\ge1}c_n p^n
+     =\frac4{\pi^2}\arcsin^2\!\sqrt p
+     =\frac{\theta^2}{\pi^2}.}
+\]
+Indeed \(g(z)=\arcsin^2 z\) solves \((1-z^2)g''-zg'=2\), with \(g(0)=g'(0)=0\). Coefficient comparison gives the displayed series. Monotone convergence at \(p=1\) gives normalization. Analyticity fixes every weight uniquely in this class of tests. No bounded number of such trials yields the exact function on an interval.
+
+\partx{From the signed vibration to three marks}
+Use a common Poisson process of attempts in the spectral variable \(t\), of intensity \(\Omega_0\). Independent marking gives an exponential wait of rate
+\[
+ a_i=\frac{\Omega_0\theta_i^2}{\pi^2}=\chi m_i^2,\qquad
+ \chi=\frac{4h^2\Omega_0}{\pi^2},\qquad f=\frac1{1+\chi}
+\]
+at the stored setting. Stop at the third mark. This realises the law on \rr{copies} for every positive principal angle, at finite tick. A zero mode never marks and falls outside the positive-gap family.
+
+Stop each attempt on its first equal reading. For \(\theta\le\pi/2\) the expected comparisons per attempt are at most \(1/(1-p)\le2\). Truncating the sum after \(N\) terms without renormalizing costs at most \(2^{-N-1}\) in mark probability. Attempts here are ideal sampling operations. Their physical cost and common intensity remain separate inputs.
+
+
+\pg{Constants}{One prediction independent of the mass list}\label{joint}\denser
+A common multiplication \(u\) of the squared gaps now changes all three coefficients in a fixed proportion. Define \(d=1+(u-1)f\) at reference \(u=1\), with the rates and the physical length calibration held fixed. Each \(b_i^2\) increases by the factor \(d\). The volume, curvature and electric moments use inverse powers one, two and three of \(b_i^2\). Hence
+\[
+ \boxed{\frac{B_\infty(1)}{B_\infty(u)}
+  =\left[\frac{G_R(u)}{G_R(1)}\right]^{1/2}
+  =\left[\frac{\alpha(u)}{\alpha(1)}\right]^{1/3}
+  =1+(u-1)f .}
+\]
+This is a prediction of the copying condition for the trace contributions. It is independent of species count, charges and mass ratios. It concerns a change of gap at fixed spectral preparation. A change of renormalization scale is a different operation. At the reference point, \(\partial_{\log u}\log G_R=2f\) and \(\partial_{\log u}\log\alpha=3f\).
+
+\partx{An absolute normalization test}
+As a diagnostic take only three unit-charged leptons with equal weights. Match \(G_R=6.70883\times10^{-39}\) GeV\(^{-2}\), \(\alpha^{-1}=137.035999177\), and \(m_e=0.51099895069\) MeV [5] at a common reference, omitting running and all other sectors. The ratio on \rr{slope} then requires
+\[
+ f=\frac{G_R\sum m_i^2}{12\alpha}=2.42739\times10^{-37},\quad
+ \sqrt{a_i}=m_i\sqrt{\frac{1-f}{f}} .
+\]
+The three square roots in GeV are approximately \(1.04\times10^{15}\), \(2.14\times10^{17}\) and \(3.61\times10^{18}\). The fractional change in \(b_i^2\) on doubling \(u\) is only \(f\). The well-separated numerical example on \rr{moving} used much stronger modulation.
+
+With \(K_i=w_i/(16\pi^2)\) the raw trace requires
+\[
+ \alpha^{-1}=\frac{2(1-f)^3}{3\pi}\sum_i w_i q_i^2 .
+\]
+The required weighted count is \(645.76693\). One copy of each lepton gives 3. Even an integer multiplicity with charges in thirds at this fixed \(f\) has nearest inverse coupling \(137.03830\). The literal count fails. New species also change the mass sum, so they would require a fresh simultaneous solution.
+
+\partx{The scale left in the phase comparison}
+Equivalently the mark construction requires \(h^2\Omega_0=\pi^2(1/f-1)/4\simeq1.0165\times10^{37}\) in this example. One attempt per squared tick would give \(f=\pi^2/(\pi^2+4)\). Once the relative rates come from the links, the large hierarchy is still present in the common rate.
+\pg{Binding}{One trace determines both stiffnesses}\label{static}\denser
+Work in units of the vacuum scalar amplitude, \(s_v=1\), and of its inverse for length. Write \(s=|u|^2\) for a two-component field and \(f=1/(1+s_*)\). Define
+\[
+ \chi=1-f+fs,\quad A=2(1-f)^3\sum_i K_i\lambda_i^2,
+ \quad B=2(1-f)^3\sum_i K_i\lambda_i .
+\]
+Here \(A,B\) are scalar elastic coefficients. The volume signal is no longer denoted by \(B\). The moment formulas give \(F/F_v=\chi^{-2}\) and \(Z=2B\chi^{-3}\). Add the unique affine term making the stationary energy and slope zero at \(s=1\). For each contribution use
+\[
+ 1/x-1/r+(x-r)/r^2=(x-r)^2/(x r^2)
+\]
+with \(x=s+s_*,\ r=1+s_*\). The resulting potential is \(A(s-1)^2/\chi\). Under \(g_E=\chi^{-2}g_{\rm met}\), the potential multiplies by \(\chi^4\). The common scalar kinetic coefficient is \(2B/\chi\) after mixing. The canonical Dirac field has mass multiplied by \(\chi\), from its conformal weight \(3/2\) in four dimensions.
+
+\partx{The occupied wave}
+Freeze the Einstein metric at the flat value after this change of variables. For the target species put \(g=\sqrt{\lambda_{\rm target}}\). With five pairwise anticommuting Hermitian involutions \(\alpha_1,\alpha_2,\alpha_3,M_1,M_2\), define
+\[
+ \begin{split}
+ b(u)&=\int_{\mathbb R^3}\left[\frac B\chi|\nabla u|^2+
+                         A\chi^3(s-1)^2\right]\,dx,\\
+ D_u&=-i\alpha\cdot\nabla+g\chi\,M\cdot u,\qquad
+ e(u)=\inf_{\|\psi\|_2=1}\|D_u\psi\|_2,\qquad
+ \mathcal M_N=\inf_u[b(u)+N e(u)] .
+ \end{split}
+\]
+Use \(H^1\) spinors. Compatible occupations can use the same lowest absolute energy. The multiplicity is a physical assumption. We impose no direct pair interaction. Constant vacuum gives the free edge \(Ng\). The next pages prove exclusion and strict binding for different trace allocations with the same \(\alpha,G_R\).
+
+First consider smooth fields equal to a vacuum outside a ball. The bounds extend to the finite-energy class specified on \rr{exist}. We use the sharp spatial Sobolev constant \(S=(4/\pi^2)^{1/3}/\sqrt3\) in \(\|\psi\|_6\le S\|\nabla\psi\|_2\) [7].
+
+\pg{Binding}{A bound without a field amplitude cutoff}\label{clip}\denser
+Suppose \(D_u\psi=E\psi\), \(|E|=e<g\), \(\|\psi\|_2=1\). Put \(z=\|\nabla\psi\|_2\), \(r=|u|\). Clip only the auxiliary mass in the proof. For \(r\le1\) let \(w=\chi u\). For \(r>1\) set \(w=u/r\). Write \(D_c=-i\alpha\cdot\nabla+g M\cdot w\), \(T=D_u-D_c\). The exact identity is
+\[
+ \|D_c\psi\|_2^2=e^2-2E\langle\psi,T\psi\rangle+\|T\psi\|_2^2.
+\]
+Squaring \(D_c\) leaves a gradient matrix of pointwise norm at most \(\sqrt2 g|\nabla w|\), by the Clifford identity in each of two scalar components. The differential of \(u\mapsto w\) has norm at most \((1+2f)/\sqrt\chi\). Inside use \(\chi+2fr^2\le1+2f\) and \(\chi\le1\). Outside use \(1/r\le1/\sqrt\chi\).
+
+The mass deficit inside obeys \(1-s\chi^2=(1-s)(1+fs(1+\chi))\). Outside, \(T\) has norm \(g(\chi r-1)\) and
+\[
+ \chi r-1=\chi(r-1)+f(s-1)
+ \le(\tfrac12+f)\chi^{3/2}(s-1).
+\]
+The two regions are disjoint. Thus the sum of the two pointwise contributions \(g^2(1-|w|^2)+2e\|T\|\) is bounded by \(g^2(1+2f)\chi^{3/2}|s-1|/(1-f)^{3/2}\). Cauchy--Schwarz against the two terms of \(b\) gives
+\[
+ e^2\ge g^2+z^2-\sqrt{C b}\,\|\psi\|_4^2-\|T\psi\|_2^2,\quad
+ C=(1+2f)^2\left[\frac{g^4}{A(1-f)^3}+\frac{2g^2}B\right].
+\]
+For the last term, \(\chi r-1\le3\chi(r-1)\) since \(f(r+1)\le2\chi\) outside. Also \(8(r-1)^3\le(r^2-1)^2\), with remainder \((r-1)^2(r-3)^2\). Hölder gives
+\[
+ \boxed{\ \|T\psi\|_2^2\le S^2\left(\frac{27g^3 b}{8A}\right)^{2/3}z^2 .\ }
+\]
+This separates large radial excursions from changes of orientation.
+
+\pg{Binding}{A forbidden range and a bound pair}\label{witness}\denser
+For a field beating the free edge, \(b<Ng\). Write
+\[
+ \delta_N=1-S^2\left(\frac{27Ng^4}{8A}\right)^{2/3}.
+\]
+For \(\delta_N>0\) interpolate \(\|\psi\|_4^2\le S^{3/2}z^{3/2}\). The maximum of \(c y^3-\delta y^4\) for \(y\ge0\) is \(27c^4/(256\delta^3)\). Use \(y=\sqrt z,\ c=S^{3/2}\sqrt{Cb}\) in the previous estimate. Since \((g-e)^2\le g^2-e^2\),
+\[
+ g-e\le\frac{Cb}{4\pi^2\delta_N^{3/2}},\qquad
+ \boxed{\ \mathcal M_N<Ng\ \Longrightarrow\
+          4\pi^2\delta_N^{3/2}<NC\ .}
+\]
+For \(N\le2,\ f\le1/100,\ A\ge5g^4/2,\ B\ge5g^2/2\), we have \(\delta_N>3/5\) since \(S^2<1/5\) and \((27/10)^{2/3}<2\). Also \(C<1.3\). The necessary inequality fails. This includes the equal-weight three-lepton example at its inferred \(f\), after matching the electric coefficient. For each target the term of that species alone gives \(A/g^4,B/g^2\ge1/(16\pi\alpha)>5/2\).
+
+\partx{Hold both couplings and the two gaps fixed}
+Take two species of unit charge magnitude, with \(g_1=1,\ g_2=10^{-3}\). Set \(\alpha=1/137,\ G_R/\alpha=10^{-4}\) in the chosen units. For positive weights \(w_1+w_2=1\) choose
+\[
+ f=\frac{G_R}{4\alpha}\sum_i w_i g_i^2,\qquad
+ 2(1-f)^3 K_i=\frac{3w_i}{16\pi\alpha}.
+\]
+Both measured coefficients are unchanged. At \(w_1=1/2\) the exclusion applies to the heavy species. At \(w_1=10^{-6}\), \(A<9\cdot10^{-6}\), \(B<18\cdot10^{-6}\). Take \(u=0\) inside radius six, linear radial recovery to a unit vector at seven, then constant. A normalized first Dirichlet eigenfunction in the inner ball times a constant spinor has \(\|D_u\psi\|_2=\pi/6\). Hence
+\[
+ \mathcal M_1\le \pi/6+(4\pi/3)7^3(A+2B)<3/5.
+\]
+This witness changes the relative trace weights and the common rate. The thresholds, and hence finite length scans, can distinguish the two models.
+
+
+\pg{Binding}{The infimum is attained below the band}\label{exist}\denser
+Fix \(0<f<1\). In the energy class use \(w=u/\sqrt\chi\) on this page and the next, distinct from the clipped mass on \rr{clip}. Require \(|w|<1/\sqrt f\) almost everywhere, \(w\in H^1_{\rm loc}\) and finite \(b\), defined using the inverse map \(u=\sqrt{1-f}\,w/\sqrt{1-f|w|^2}\). The transformed gradient energy is
+\[
+ B\int\left|\left(I+\frac{fww^T}{1-f|w|^2}\right)\nabla w\right|^2 .
+\]
+This follows by differentiation. The bracket has least eigenvalue one. Truncation to compact subsets of the open ball justifies the local chain rules, including the globally Lipschitz clipped mass as a function of \(w\).
+
+\partx{The exterior spectrum}
+Homogeneous Sobolev embedding modulo constants gives \(w-w_\infty\in L^6\) for a constant \(w_\infty\). Equivalently subtract averages on expanding balls, use the scale-independent Sobolev--Poincaré inequality and extract convergent averages on a fixed ball. The potential gives \(|w_\infty|=1\), since \(|w|^2-1=(1-f)(s-1)/\chi\) is square integrable.
+
+On \(|u|\le 2\), the mass difference from \(gM\cdot w_\infty\) is bounded by a constant times \(|w-w_\infty|\). On \(|u|>2\), the potential controls \(\int|u|^{10}\), and the mass grows only cubically. The difference belongs to \(L^6+L^{10/3}\) with bounds uniform on a fixed energy budget. Multiplication by such a function is compact from \(H^1\) to \(L^2\) by truncation and local Rellich compactness. Interpolation gives arbitrarily small relative bound against the free Dirac operator.
+
+Consequently \(D_u\) is self-adjoint on \(H^1\), with free essential spectrum outside the gap \((-g,g)\). A strict subgap infimum is an isolated eigenvalue in absolute value. The estimates on \rr{clip} apply by density in the spinor graph norm. They use only the displayed weighted gradient and potential bounds on the field.
+
+\figcap{For a uniform estimate, a potential in \(L^p\), \(p>3\), acts on normalized spinors with norm at most \(\|V\|_p S^{3/p}\|\nabla\psi\|_2^{3/p}\). The exponent below one is what makes a bounded graph norm control the ordinary first derivative.}
+
+\pg{Binding}{Why the wave cannot escape}\label{attain}\denser
+Take a sequence approaching \(\mathcal M_N<Ng\). Its lowest absolute frequencies lie below \(g-\epsilon\) for some \(\epsilon>0\) after discarding a finite prefix. Choose normalized eigenvectors \(\psi_j\). The fixed field budget and the preceding estimate bound their \(H^1\) norms uniformly. By \rr{clip}, the \(L^4\) norm of these spinors stays bounded away from zero. Indeed the tail term can alternatively be bounded by
+\[
+ \|T\psi_j\|_2^2\le \|T\|_{10/3}^2\|\psi_j\|_5^2 ,
+\]
+with uniform first factor, since \(T\) vanishes below unit amplitude and its \(10/3\) power is controlled by the potential both near one and at infinity. If the fourth norm vanished then so would the fifth, by interpolation with the bounded sixth norm. The gap would disappear.
+
+A unit cube therefore retains positive \(L^2\) mass after translations. To see this interpolate locally between two and six and sum
+\[
+ \|\psi_j\|_{10/3}^{10/3}
+ \le C\left(\sup_Q\|\psi_j\|_{L^2(Q)}\right)^{4/3}\|\psi_j\|_{H^1}^2
+\]
+over the unit cubes. Vanishing would imply vanishing in \(L^4\) as well.
+
+\partx{Pass to the limit}
+Translate the fields with those cubes. Extract weak local \(H^1\) limits of \(w_j,\psi_j\), strong local \(L^2\) limits, almost-everywhere convergence and a signed frequency limit \(E\). The limiting spinor is nonzero and belongs to \(H^1\). The potential diverges at the boundary of the \(w\)-ball. Fatou therefore keeps the field in its open domain almost everywhere. The gradient energy is lower semicontinuous. For example the inverse of its displayed coefficient matrix is \(I-fww^T\), uniformly bounded. A weak limit of the weighted gradients multiplied by this inverse is the weak gradient of \(w\), by dominated convergence against compact test functions.
+
+The mass converges strongly in local \(L^2\) by the local \(L^{10/3}\) bound and almost-everywhere convergence. Thus \(D_u\psi=E\psi\) in distributions. Normalize \(\psi\). We get \(e(u)\le|E|\) and \(b(u)\le\liminf b(u_j)\). This gives attainment since a strictly smaller total would violate the infimum. The argument permits translations and loss of redundant, distant field energy.
+
+\pg{Motion}{One energy for the wave and its support}\label{laue}\denser
+Whenever \(\mathcal M_1<g\), a minimizing field has \(b_*>0\). A zero-cost field is constant with \(|u|=1\) and no subgap state. Two compatible occupants can use exactly the same profile. Therefore
+\[
+ \boxed{\mathcal M_2\le b_*+2e_*=2\mathcal M_1-b_*<2\mathcal M_1.}
+\]
+The pair also lies below its own free edge and attains its minimum. This proof uses occupation multiplicity. Two identical fermions in a single nondegenerate state would require an additional label.
+
+\partx{The force is the derivative of the same energy}
+For a smooth minimizing profile and a normalized positive eigenstate at \(E=e>0\), vary the field while holding that vector fixed. The function \(b(u)+N\|D_u\psi\|_2\) touches the minimum. Its derivative in any compactly supported direction \(\eta\) gives
+\[
+ b'(u)[\eta]=-Ng\int\psi^\dagger
+ \left[\chi M\cdot\eta+2f(u\cdot\eta)M\cdot u\right]\psi\,dx.
+\]
+This is the source in the scalar equation. For instance take \(\alpha_i=\sigma_i\otimes\tau_3,\ M_a=I\otimes\tau_a\) for \(a=1,2\). The antiunitary \((i\sigma_2\otimes i\tau_2)\) followed by conjugation reverses the Dirac operator, so the positive partner exists for every nonzero subgap pair. At zero the norm is nonsmooth. The binding proof includes zero. This differentiable source formula assumes a positive level.
+
+\partx{Once a stationary solution is available}
+Use the Lorentz-covariant scalar kinetic term \(B\,\partial_\mu u\cdot\partial^\mu u/\chi\), the potential above and the symmetrized Dirac action with the same scalar and pseudoscalar masses. For a stationary solution with integrable, conserved total stress, integrate \(\partial_i(x^k T^{i\nu})=T^{k\nu}\) with a radial cutoff. The boundary term is bounded by a constant times the stress tail. Thus \(\int T^{k\nu}\,d^3x=0\). Lorentz transformation and volume contraction give
+\[
+ (E,\mathbf P)=(\Gamma\mathcal M_N,\Gamma\mathcal M_N\mathbf v).
+\]
+The same total energy multiplies a uniform infinitesimal lapse change. With standard linear metric coupling its integrated static source \(\int(T^{00}+\sum T^{ii})\) equals \(\mathcal M_N\). Scalar exchange or nonlinear gravitational self-energy would require a separate force calculation.
+
+\pg{Reproduction}{What the measurements determine}\label{end}\denser
+A calibrated scan at one field value can fix the thresholds and absolute amplitudes. With free trace normalization, take any nearby \(0<f'<1\) and set
+\[
+ m_i'^2=f'b_i^2,\qquad a_i'=(1-f')b_i^2,\qquad
+ K_i'=K_i\left(\frac{1-f}{1-f'}\right)^3 .
+\]
+All \(K_i a_i^3\) and \(b_i^2\) are unchanged. Thus every winding and both couplings agree while the masses change. A second gap setting or an independent determination of the scalar frequency breaks this ambiguity. By contrast the two binding examples on \rr{witness} keep both masses fixed and change the trace allocation. They can be distinguished by a single absolute threshold spectrum.
+
+\partx{Checks}
+\texttt{Clocks.lean} proves the rate comparison from exponential domination, subtraction, the obstruction from a constant term and several coefficient identities. \texttt{Binding.lean} proves the clipping polynomials, cubic bound, sharp quartic inequality, necessary-condition algebra, ball estimate, strict sharing and relativistic mass identities. The analytic derivation, Laplace uniqueness, compactness and variational argument are given in the text. \texttt{spectrum.py} integrates simulated winding spectra and checks four populations. \texttt{binding.py} compares both trace allocations at fixed inputs. All energy estimates concern the specified two-derivative functional.
+
+\partx{References}
+[1] Vajra Institute, \href{https://github.com/tippa024/vajra-preprints/tree/main/preprints/016-links}{Which Link Motions Survive Reordering?}
+
+[2] A. H. Chamseddine and A. Connes, \href{https://arxiv.org/abs/hep-th/9606001}{The Spectral Action Principle}. D. V. Vassilevich, \href{https://arxiv.org/abs/hep-th/0306138}{Heat kernel expansion}.
+
+[3] D. I. Kaiser, \href{https://arxiv.org/abs/1003.1159}{Conformal Transformations with Multiple Scalar Fields}.
+
+[4] NIST, \href{https://dlmf.nist.gov/5.2}{Gamma function}, \href{https://dlmf.nist.gov/5.15}{polygamma functions} and \href{https://dlmf.nist.gov/10.43}{Bessel integrals}.
+
+[5] NIST, \href{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{CODATA 2022 recommended values}. The three charged leptons serve as an input hierarchy.
+
+[6] D. Potts and M. Tasche, \href{https://www-user.tu-chemnitz.de/~potts/paper/LAA_Prony.pdf}{Parameter estimation for nonincreasing exponential sums by Prony-like methods}.
+
+[7] G. Talenti, \href{https://math.jhu.edu/~js/Math646/talenti.sobolev.pdf}{Best constant in Sobolev inequality}. For related Dirac bag models see L. Le Treust, \href{https://arxiv.org/abs/1207.1017}{A variational study of some hadron bag models}.
+
+\end{document}

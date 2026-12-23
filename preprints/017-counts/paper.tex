@@ -1,0 +1,335 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,booktabs,fancyhdr,hyperref,xcolor,graphicx}
+\setmainfont{Noto Serif}[Scale=1.00]\setsansfont{Noto Sans}
+\definecolor{ink}{HTML}{142E3A}\definecolor{key}{HTML}{00655E}\definecolor{rust}{HTML}{A44926}
+\hypersetup{pdftitle={A Mass from Two Histograms},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=key,linkcolor=key}
+\newcommand{\band}{Structure}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily VAJRA INSTITUTE \quad / \quad PREPRINT 017}\fancyhead[R]{\footnotesize\sffamily\color{key}A Mass from Two Histograms}
+\fancyfoot[L]{\small\sffamily\color{key}\MakeUppercase{\band}}\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.5pt}\raggedbottom\setlength{\emergencystretch}{1.9em}
+\newcommand{\partx}[1]{\par\smallskip{\large\bfseries\color{key}#1\par}}
+\newcommand{\regularparagraphs}{\fontsize{11.9}{17.1}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{9pt plus1pt minus3pt}\setlength{\belowdisplayskip}{9pt plus1pt minus3pt}}
+\newcommand{\denser}{\fontsize{11.45}{16.45}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{7pt plus1pt minus2pt}\setlength{\belowdisplayskip}{7pt plus1pt minus2pt}}
+\newcounter{address}\newcommand{\pg}[2]{\clearpage\stepcounter{address}\regularparagraphs\renewcommand{\band}{#1}\pdfbookmark[1]{#2}{pg\arabic{address}}{\fontsize{17}{21}\selectfont\bfseries #2\par}\smallskip}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{cof}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\dt}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\vi}{\vphantom{\frac aa}}
+\newcommand{\ed}[1]{\textsf{\color{rust}#1}}
+\newcommand{\ptext}[1]{{\sffamily\bfseries\color{key}#1}}
+\newcommand{\pp}[1]{page~\pageref{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\vac}{\mathrm v}
+
+\newcommand{\rr}[1]{p.~\pageref{#1}}
+\newcommand{\halfbox}[1]{\begin{center}\includegraphics[width=.975\linewidth]{#1.pdf}\end{center}}
+\newcommand{\figcap}[1]{{\small\color{key}#1\par}}
+\newcommand{\partbook}[2]{\clearpage\pdfbookmark[0]{#1}{#2}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\nab}{\nabla}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ddp}[1]{\partial_{#1}}
+
+\newcommand{\articletitle}{A Mass from Two Histograms}
+\newcommand{\articleid}{017}
+\newcommand{\KL}{D}
+\newcommand{\refpage}[1]{p.~\pageref{#1}}
+\newcommand{\emc}{C_{\rm em}}
+\begin{document}\color{ink}\thispagestyle{plain}\regularparagraphs
+\pdfbookmark[0]{\articletitle}{title}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 23 DECEMBER 2026\hfill VERSION 1\par}
+\medskip
+{\fontsize{22}{27}\selectfont\bfseries\articletitle\par}
+\smallskip
+{\large\bfseries Vajra Institute\par}
+\medskip
+A detector discards the order of every arrival. Two streams produce the same histogram with probability \(P_N\) after \(N\) draws. A wave alternating between two reflections made from the same input amplitudes has a rest frequency \(m\). On the positive branch,
+\[
+ \boxed{\lim_{N\to\infty}-\frac1N\log P_N
+         =-2\log\cos(2hm).}
+\]
+The error in the finite exponent is at most \(\log\binom{N+2}2/N\). We give a second construction in which an exact integer imbalance at finite length sets the phase of a local unitary. A mixed derivative separates overlapping spectral gaps even when their duration laws differ.
+
+\partx{Two uses of the same three letters}
+Take strictly positive probability triples \(p,q\), with one paired wave visit lasting \(2h\). Draw the two strings independently. A match of the letters at every visit has probability \((p\cdot q)^N\). A match of totals allows distinct orders. When both strings are uniform the first probability is \(3^{-N}\), while the second is bounded below by an inverse quadratic. The corresponding wave is gapless.
+
+The distinction persists for massive waves. If \(p_iq_i\) is constant, the ordered-letter cost exceeds the histogram cost by exactly \(\log 3\) per draw in the limit. Here and below logarithms are natural.
+
+\partx{Which quantity is measured?}
+The wave calculation uses positive aligned amplitudes and a chosen duration. Histogram frequencies determine its unsigned angle. A phase sign or a rotation between the two bases changes the wave without an equivalent change of the two histograms. The identification is specific to the stated reflection rule.
+
+\pg{Wave}{The price of ending with equal counts}\label{wave}
+Use aligned positive seeds \(a_i=\sqrt{p_i},\ b_i=\sqrt{q_i}\). These weights belong to the three contrasts. The intensities at the four contacts can all be equal. Let \(R_i\) denote right multiplication by the three Pauli matrices, so \(\{R_i,R_j\}=2\delta_{ij}I\). At rest, the wave makes two reflections \(U=(b\cdot R)(a\cdot R)\) in two ticks. Therefore
+\[
+ \tfrac12(U+U^\dagger)=rI,\quad
+ r=\sum_i\sqrt{p_iq_i}=\cos\theta,\quad
+ \theta=2hm\in[0,\pi/2).
+\]
+The angle exists before a tick has a duration. Calibration of \(h\) turns it into a frequency. We use unit limiting speed and \(\hbar=1\).
+
+\partx{An independent way to measure the same number}
+Draw two independent strings from \(p,q\), with no resets during sampling. Define
+\(\mu_i=\sqrt{p_iq_i}/r\) and let \(M_\mu(n)\) be the multinomial probability of counts \(n\) in \(N\) draws. Termwise,
+\[
+ \Pr_{p,q}(n=n')=r^{2N}\sum_n M_\mu(n)^2,\qquad
+ \binom{N+2}{2}^{-1}\le\sum_n M_\mu(n)^2\le1 .
+\]
+Cauchy--Schwarz gives the lower bound. Thus at every finite length
+\[
+ \boxed{0\le -\frac{\log\Pr(n=n')}{N}-\psi_{pq}
+ \le\frac{\log\binom{N+2}2}{N}},\qquad
+ \psi_{pq}=D_{1/2}(p\Vert q)=-2\log r .
+\]
+This is a count coincidence. Matching the ordered letters instead gives \((p\cdot q)^N\). When the products are constant their exponential rates differ by exactly \(\log3\).
+
+The rate is the Rényi divergence of order one half [1]. For example, reciprocal seeds \(p_i=e^{z_i}/Z_+\), \(q_i=e^{-z_i}/Z_-\), \(Z_\pm=\sum e^{\pm z_i}\), give \(r=3/\sqrt{Z_+Z_-}\). In the smooth limit
+\[
+ m^2=\lim_{h\to0}\frac{\psi_{pq}}{4h^2}
+\]
+for a family with convergent finite \(m\). At finite \(h\) the inverse is \(\arccos(e^{-\psi_{pq}/2})/(2h)\).
+
+\pg{Wave}{The part that becomes geometry}\label{geometry}
+Define \(D(v\Vert w)=\sum_i v_i\log(v_i/w_i)\). Write \(u_i=1/3\) and \(\Delta_a=-a_1a_2a_3,\ \Delta_b=-b_1b_2b_3\) as signed products. For every common empirical distribution \(v\), substitution gives
+\[
+ \KL(v\Vert p)+\KL(v\Vert q)=\psi_{pq}+2\KL(v\Vert\mu).
+\]
+The least costly common count has type \(\mu\). Requiring isotropy adds \(\mathcal A=2\KL(u\Vert\mu)\). In particular,
+\[
+ \boxed{-\tfrac23\log(27\Delta_a\Delta_b)=\psi_{pq}+\mathcal A .}
+\]
+The first term survives perfect reciprocity. The second measures its failure.
+
+\partx{A propagation measurement}
+Use the fixed link map \(e\), \(G=ee^T>0\), with a nonsingular real three by three matrix. With \(L_i\) left Pauli multiplication and \(\xi_i=\sqrt3 h(e^Tk)_i\), the link operator is \(F=\prod_i e^{-i\xi_iL_iR_i}\). The generators commute. Anticommutation gives \(FR_iF=\cos(2\xi_i)R_i-i\sin(2\xi_i)L_i\). Taking the Hermitian part of \(F(b\cdot R)F(a\cdot R)\) yields
+\[
+ \cos(2hE(k))=r\sum_i\mu_i\cos(2\xi_i),\qquad
+ E(k)^2=m^2+k^TCk+O(|k|^4).
+\]
+Expansion gives \(C=3\theta\cot\theta\, e\diag(\mu)e^T\). In the continuous zero-angle convention the corrected determinant is
+\[
+ \vol=\frac{\det C}{(\theta\cot\theta)^3\det G}
+ =27\prod_i\mu_i=e^{-3\mathcal A/2}.
+\]
+This isolates a distortion of propagation from a change of the link frame itself.
+
+\partx{A family giving the same cosine}
+For any required \(0<r\le1\), take \(z=(x,0,-x)\) in the reciprocal construction, with \(\cosh x=(3/r-1)/2\). The weights \(\mu_i\) are all \(1/3\). This gives an exact map from a chosen angle to a pair of histograms. Selecting the physical angle is a different question.
+\pg{Retention}{A frequency from three counts of the regular cell}\label{root}
+Let \(C_N(d)\) count ordered pairs of length-\(N\) strings over three letters whose count vectors \(n,m\) satisfy \(n-m=d\). Denote \(A_N=C_N(0)\). The exact generating function is
+\[
+ \sum_d C_N(d)e^{z\cdot d}=\big[(\sum_i e^{z_i})(\sum_i e^{-z_i})\big]^N.
+\]
+Under the uniform law in a sector, specifying the last letters to be \(i,i\) leaves \(C_{N-1}(d)\) possible histories. Independent permutations of positions in each arm preserve the sector. Consequently
+\[
+ \boxed{\EE_d[n_i m_i/N^2]=C_{N-1}(d)/C_N(d)\quad\text{for every }i.}
+\]
+The joint reading is perfectly isotropic at finite length. The product of the two mean populations generally is not.
+
+\partx{Calibrate against the regular return}
+For a nonempty sector define
+\[
+ R_N(d)=\frac{C_{N-1}(d)/C_N(d)}{A_{N-1}/A_N},
+ \qquad \cos^2\theta_N=R_N(d),\quad 0\le\theta_N\le\pi/2 .
+\]
+A missing shorter sector contributes zero. The next page proves \(0\le R_N\le1\).
+For one retained unit, \(d=e_1-e_2\), adding one pair gives three ways to remain regular and six ways to repair a unit difference. Hence
+\[
+ A_N=\sum_{j=0}^N\binom Nj^2\binom{2j}j,\qquad
+ \boxed{R_N(e_1-e_2)=\frac{A_N/A_{N-1}-3}{A_{N+1}/A_N-3}.}
+\]
+The first formula groups the multinomial sum by the number of letters outside the first channel. The second follows from \(A_{N+1}=3A_N+6C_N(e_1-e_2)\).
+
+For example \(A_1=3,A_2=15,A_3=93\). These three regular counts give \(R_2=5/8\). A coherent apparatus implementing \(\theta_N\) can read the first nonzero difference without storing a separately fitted angle for it. The count determines the calibration. The following two pages construct the probability and a local wave.
+
+\pg{Retention}{The finite calibration cannot exceed one}\label{bound}\denser
+By exchanging arms and permuting the three letters write \(d=(a,b,-a-b)\), \(a,b\) nonnegative integers. Counting common letters on each channel gives an identity of formal series,
+\[
+ \sum_{N\ge0}\frac{C_N(d)}{(N!)^2}t^N
+ =I_a(2\sqrt t)I_b(2\sqrt t)I_{a+b}(2\sqrt t),\qquad
+ I_j(2\sqrt t)=\sum_{k\ge0}\frac{t^{k+j/2}}{k!(k+j)!}.
+\]
+Group the factors of orders \(a\) and \(a+b\). Summing the coefficient at \(t^{n+b/2}\) by the binomial convolution gives
+\[
+ F_{a,b}(n)=\frac{(2n+b)!}{(n-a)!\,n!\,(n+b)!\,(n+a+b)!}
+\]
+for \(n\ge a\), and zero otherwise. Its ratio to \(F_{0,b}(n)\) is
+\[
+ \prod_{j=0}^{a-1}\frac{n-j}{n+b+1+j}.
+\]
+On the positive support it increases strictly if \(a>0\).
+
+\partx{Adding the third channel}
+The remaining sequence \(h_k=1/[k!(k+b)!]\) for \(k\ge0\), zero otherwise, has decreasing successive ratios. Its convolution matrix \(H_{ij}=h_{i-j}\) has nonnegative two-row, two-column minors. Indeed for rows \(i<i'\), columns \(j<j'\), compare products of \(j'-j\) successive ratios, using their monotonicity. The zeros below index zero preserve the sign.
+
+If \(u_j/v_j\) increases, the difference \((Hv)_i(Hu)_{i'}-(Hu)_i(Hv)_{i'}\) is the sum over \(j<j'\) of these minors times \(v_j u_{j'}-u_j v_{j'}\). Thus convolution preserves ratio order. At successive active indices the newest column gives strictness when the ratio increases strictly.
+
+It follows that \(C_N(a,b,-a-b)/C_N(0,b,-b)\) is nondecreasing in \(N\) on the common domain. Repeat after permuting the denominator into \((b,0,-b)\). Multiplication proves \(C_N(d)/A_N\) increases, strictly on the active range for \(d\ne0\). Its backward ratio is precisely \(R_N(d)\).
+
+The replay checks all 68,880 nonzero sectors through length 40, including the first feasible length for each difference. The proof applies to arbitrary length.
+
+\pg{Propagation}{A local unitary with the counted frequency}\label{unitary}\denser
+For the uniform coherent superposition in a sector, projecting the last pair onto \(\sum_i|ii\rangle/\sqrt3\) gives the shorter state with probability \(3C_{N-1}(d)/C_N(d)\). The ratio to the regular success is \(R_N(d)\). This supplies the angle for a second, deterministic construction.
+
+At a site \(x\) prepare a uniform superposition of the six directed lattice exits and one auxiliary bit in state zero. Write \(A\) for this isometry. On each undirected edge \(xy\), reverse the directed exit and apply
+\[
+ H_{xy}=\begin{pmatrix}r_{xy}&\sqrt{1-r_{xy}^2}\\
+ \sqrt{1-r_{xy}^2}&-r_{xy}\end{pmatrix},\qquad
+ r_{xy}=\sqrt{r_xr_y},\qquad r_x=\sqrt{R_{N_x}(d_x)} .
+\]
+Attach conjugate phases on opposite orientations. The combined shift \(S\) satisfies \(S^2=I\). Set \(U=S(2AA^\dagger-I)\). It is unitary and has strictly one-edge support per update. The compressed operator is
+\[
+ (Tw)_x=(A^\dagger SAw)_x=\tfrac16\sum_{y\sim x} r_{xy}e^{i\phi_{xy}}w_y .
+\]
+Local rephasing \(w_x\mapsto e^{i\beta_x}w_x\) requires \(\phi_{xy}\mapsto\phi_{xy}+\beta_x-\beta_y\). The sum around a loop survives. For \(Tv=\lambda v\), \(UAv=SAv\) and \(USAv=2\lambda SAv-Av\). Thus the two phases have cosine \(\lambda\), with the endpoint subspace collapsing at \(|\lambda|=1\).
+
+\partx{The same band as the two reflections}
+At constant \(r\), zero phase and spacing \(\ell=2\sqrt3 h\), the two-tick update gives
+\[
+ \cos(2hE)=r\sum_i\cos(\ell k_i)/3,\qquad hm_N=\theta_N/2 .
+\]
+This equals the reciprocal dispersion on \rr{geometry} at \(e=I\). For variable \(r_x=\cos(2hm_x)\) the exact zero-gauge quadratic form is
+\[
+ \frac{\langle w,(1-T)w\rangle}{2h^2}
+ =\sum_x\frac{1-r_x}{2h^2}|w_x|^2+
+ \sum_{\{x,y\}}\frac{|\sqrt{r_x}w_x-\sqrt{r_y}w_y|^2}{\ell^2}.
+\]
+For uniformly bounded convergent masses the sampled smooth-field limit gives the scalar mass and gradient terms with the usual volume factor. The construction fixes a scalar band. Spin transport requires the matrix reflection algebra. The hop bound also differs from the low-frequency light cone.
+
+\pg{Counting}{What a single excess costs}\label{asym}\denser
+For one excess pair put \(r_N=\sqrt{R_N(e_1-e_2)}\). The map on \rr{geometry} produces positive reciprocal seeds whose coincidence exponent is \(-\log R_N\) whenever \(N\ge2\). The limiting coefficient of the phase follows directly from the regular counts.
+
+Fourier inversion gives
+\[
+ A_N=\frac{9^N}{(2\pi)^2}\int_{[-\pi,\pi]^2}
+ \left|\frac{1+e^{iu}+e^{iv}}3\right|^{2N}du\,dv .
+\]
+The base has its unique maximum one at zero on the torus. Its expansion is \(1-\frac29(u^2-uv+v^2)+O(|(u,v)|^4)\). Thus
+\[
+ A_N=\frac{9^N}{N}\left(c_0+c_1/N+c_2/N^2+O(N^{-3})\right),
+ \qquad c_0>0.
+\]
+To obtain the stated remainder split off a fixed small ball, whose complement is exponentially small. In the ball the log is bounded above by a negative quadratic. Scale by \(N^{-1/2}\). At scaled radius exceeding \(N^{1/16}\) the Gaussian tail beats every inverse power. Inside, expansion of the even log through degree six leaves a remainder bounded after exponentiation by \(N^{-3}\) times a polynomial times a decaying Gaussian. Integrating gives the expansion.
+
+\partx{Only the leading power survives}
+For a constant \(c\), \(A_N/A_{N-1}=9(1-1/N+c/N^2+O(N^{-3}))\). Substitution in the neighboring ratio on \rr{root} gives
+\[
+ 1-R_N=\frac{3}{2N^2}+O(N^{-3}),\qquad
+ N\theta_N\longrightarrow\sqrt{3/2}.
+\]
+In a refinement with \(Nh\to T>0\), \(m_N\to\sqrt{3/8}/T\). The fixed-count rate and the independent histogram rate concern different experiments. They now set exactly the same cosine after the specified calibration.
+
+For \(N=2,8,32,128\) the values of \(N\theta_N\) are \(1.318116,1.231140,1.225093,1.224766\). A finite integer mismatch selects a family indexed by record length. It leaves the physical length of a record unspecified.
+\pg{Spectrum}{One loop, two independent settings}\label{heat}\denser
+On a flat Euclidean cylinder \(\mathbb R^3\times S^1_L\), compare periodic spinor returns around the circle. Let \(\varphi\) be the phase of unit charge in radians. Vary each squared gap \(m_i^2\) by the same dimensionless multiplier \(u>0\). The reference is \(u=1\). Hold the spectral measure and the length ruler fixed during this change. This gives an independent inverse problem. Its input is a trace with a tunable gap.
+
+For each four-component species let \(K_i>0\) absorb its trace weight and the heat-density factor \(1/(16\pi^2)\). In this section \(K_i\) denotes a number. Let \(dw_i(t)\) be a positive probability measure on \(t>0\) and \(q_i\) its species charge in common units. The return per four-volume is
+\[
+ \begin{split}
+ B(L,\varphi,u)&=\sum_i\left[B_{i,0}(u)+
+    2\sum_{n\ge1}W_i(u,n^2y)\cos(nq_i\varphi)\right],\\
+ W_i(u,y)&=4K_i\int t^{-2}e^{-um_i^2t-y/t}\,dw_i(t),\\
+ y&=L^2/4,\qquad B_{i,0}=W_i(u,0).
+ \end{split}
+\]
+This follows by summing the Gaussian over momenta \((2\pi k+q_i\varphi)/L\) and applying Poisson summation. A positive \(y\) suppresses short durations. Assume the moments at zero needed for each equation exist. The trace sums return amplitudes [2].
+
+\partx{How to isolate one winding}
+For unit absolute charges the first complex Fourier coefficient gives \(\sum_i W_i\). A neutral species is absent from that coefficient. With arbitrary charges including zero, put \(D(L)=[B(L,0,u)-B(\infty,0,u)]/2\). Then
+\[
+ \sum_i W_i(u,L^2/4)=\sum_{n\ge1}\mu(n)D(nL),
+\]
+where \(\mu\) is the Möbius function. The sum of \(\mu(n)\) over divisors of \(k\) vanishes except at \(k=1\). Interchange is justified even for a massless species since \(t^{-2}e^{-y/t}\le4e^{-2}y^{-2}\), giving summable fourth powers. A finite scan needs an estimate of its omitted tail.
+
+\pg{Mass}{An operator with the squared masses as eigenvalues}\label{mixed}
+Write \(\mathcal D=\partial_u\partial_y\) and \(W=\sum_i W_i\) for the isolated one-winding signal. For finite \(m_i\) and a fixed measure,
+\[
+ \mathcal D e^{-um_i^2t-y/t}=m_i^2 e^{-um_i^2t-y/t}.
+\]
+The factors from the two derivatives are \(-m_i^2 t\) and \(-1/t\). On compact positive rectangles all the required derivatives may pass under the integral. Thus
+\[
+ \boxed{\quad\mathcal D W_i=m_i^2 W_i,\qquad
+ \prod_{a=1}^r(\mathcal D-\lambda_a)W=0,\quad}
+\]
+where \(\lambda_a\) are the \(r\) distinct squared masses. The formula covers discrete and continuous waiting laws and different laws for different species. It also admits a massless component. The charge and the duration need not be supplied to the operator once a winding is isolated.
+
+\partx{Recovering the numbers}
+Choose a nonnegative smooth weight \(\phi\) on a positive rectangle, with enough vanishing derivatives at its boundary. Integrate by parts twice for every power of \(\mathcal D\). With \(M_0=1\),
+\[
+ M_k=\frac{\int W\mathcal D^k\phi\,du\,dy}{\int W\phi\,du\,dy}
+     =\sum_a p_a\lambda_a^k,\qquad
+ p_a=\frac{\int(\sum_{i:m_i^2=\lambda_a} W_i)\phi}{\int W\phi}>0 .
+\]
+This puts all differentiation on the known weight. Define \((H_0)_{ij}=M_{i+j},\ (H_1)_{ij}=M_{i+j+1}\) for \(0\le i,j<r\). With \(V_{ia}=\lambda_a^i\),
+\[
+ H_0=V\diag(p)V^T,\qquad H_1=V\diag(p_a\lambda_a)V^T .
+\]
+The determinant of \(V\) is the product of nonzero pair differences. The generalized eigenvalues of \((H_1,H_0)\) are exactly the squared masses. This is the finite moment method [3]. The infinite moment matrix has rank \(r\). With a known finite upper bound, rank determines the number of distinct visible masses in exact data. Degeneracies add their weights. Finite observations alone cannot exclude an arbitrarily weak extra mode.
+
+\pg{Mass}{Three hidden masses in a single scan}\label{hidden}\denser
+For a numerical example take three positive components with masses .45, 1 and 1.7 in fixed inverse-length units. Give each an independent mixture of three waiting times, with overlaps between the distributions. Generate only the array of observed sums \(W(u,y)\). The reconstruction is given that there are three components. It has no access to their rates, weights or masses.
+
+Use \(x=(u-2.1)/2,\ z=(y-2.1)/2\) on \([.1,4.1]^2\) and take \(\phi=(1-x^2)^7(1-z^2)^7\). The seven powers ensure that integration through \(k=6\) leaves no boundary terms. Compute the integrals by tensor-product Gauss quadrature.
+\halfbox{scan}
+\figcap{The left panel contains the input to the resolver. The right panel gives the recovered masses and the positive fractions of the weighted integral. Neither axis is calibrated to a physical particle.}
+\begin{center}
+\small\begin{tabular}{@{}rrr@{}}\toprule
+Points per axis & Maximum mass error & Relative error in \(M_6\)\\\midrule
+16&\(2.01\,10^{-11}\)&\(3.50\,10^{-12}\)\\
+32&\(1.90\,10^{-13}\)&\(3.06\,10^{-12}\)\\
+64&\(5.56\,10^{-12}\)&\(2.42\,10^{-12}\)\\\bottomrule
+\end{tabular}
+\end{center}
+Moments zero through five determine the masses and weights. Moment six comes from the same scan and is omitted from the solve. Roundoff now matters. Independent relative Gaussian noise of standard deviation \(10^{-8}\) at each of \(64^2\) points gives a median maximum error of \(1.06\times10^{-5}\) across 100 repetitions.
+
+If \(u\) also changes the weights, the duration law or the ruler, differentiating those quantities adds terms. A single setting cannot in general distinguish a shift in squared mass from multiplication of the unknown weight by an exponential in \(t\). The independent control is the substantive requirement.
+
+\pg{Finite spectra}{A ring with no smooth direction}\label{ring}\denser
+Replace one continuous kinetic term by \(\kappa(1-\cos p)\), with fixed \(\kappa>0\). On a ring of \(j\) steps the single winding of that direction has weight \(e^{-\kappa t}I_j(\kappa t)\). Include all spectator modes in a positive measure \(d\nu_i\) independent of \(j,u\). Thus
+\[
+ B_{i,j}(u)=\int e^{-u m_i^2t-\kappa t} I_j(\kappa t)\,d\nu_i(t).
+\]
+The modified Bessel recurrence \(I_{j-1}-I_{j+1}=2jI_j/(\kappa t)\) supplies the reciprocal duration [4]. It follows that
+\[
+ \boxed{-\kappa\partial_u\frac{B_{i,j-1}-B_{i,j+1}}{2j}
+       =m_i^2 B_{i,j}.}
+\]
+Iteration provides the same moment construction away from the endpoint \(j=0\). Three distinct masses with three different durations give maximum discrepancy \(1.37\times10^{-8}\) using a centred derivative of step .001 across nine ring sizes. The exact recurrence holds at every size in the stated fixed-hopping model. Changing the hopping while changing the mass breaks its derivation.
+
+\partx{Checks and references}
+\texttt{Counts.lean} proves the product factor, finite summation and probability bounds, the logarithmic identity, the determinant penalty and the neighboring count ratio. The convolution argument and the asymptotic expansion are analytic. The scripts \texttt{count\_check.py}, \texttt{histograms.py} and \texttt{resolve.py} check the finite counts, aligned wave and inverse calculation.
+
+[1] A. Rényi, \emph{On Measures of Entropy and Information}, Proceedings of the Fourth Berkeley Symposium, vol. 1 (1961), 547--561.
+
+[2] D. V. Vassilevich, \href{https://arxiv.org/abs/hep-th/0306138}{Heat kernel expansion}. For the two-reflection unitary see G. H. Low and I. L. Chuang, \href{https://arxiv.org/abs/1610.06546}{Hamiltonian Simulation by Qubitization}.
+
+[3] D. Potts and M. Tasche, \href{https://www-user.tu-chemnitz.de/~potts/paper/LAA_Prony.pdf}{Parameter estimation for nonincreasing exponential sums by Prony-like methods}.
+
+[4] NIST, \href{https://dlmf.nist.gov/10.29}{Digital Library of Mathematical Functions, §10.29}.
+
+
+\end{document}

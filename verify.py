@@ -44,7 +44,7 @@ def returns(compile_sources):
 
 def check_index():
     returns(False)
-    for number in range(1, 16):
+    for number in range(1, 20):
         paths = list((base/"preprints").glob(f"{number:03d}-*"))
         check(len(paths) == 1, f"Missing or ambiguous article {number}")
         root = paths[0]
@@ -65,7 +65,7 @@ def check_index():
                 continue
             check((path.parent/target.split("#")[0]).exists(), f"Broken link in {path}: {target}")
     print(run([sys.executable, "-B", "lean/check_series.py", "--reports"], base))
-    print("PASS: fifteen preprint records, titles, local links and citations", flush=True)
+    print("PASS: nineteen preprint records, titles, local links and citations", flush=True)
 
 
 def check_lean():

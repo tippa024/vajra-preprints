@@ -94,9 +94,33 @@ Both complete retention and complete erasure pass an energy test. Partial retent
 
 [Proofs and calculations](preprints/015-erasure/)
 
+### 016 · [Which Link Motions Survive Reordering?](preprints/016-links/paper.pdf)
+
+Two operations on six binary links disagree on most inputs. Exactly eight dimensions in odd parity survive every ordering. A positive six-path filter selects them.
+
+[Proofs and calculations](preprints/016-links/)
+
+### 017 · [A Mass from Two Histograms](preprints/017-counts/paper.pdf)
+
+Discard all arrival times and all ordering. The exponential rate at which two histograms agree determines the rest angle of a wave. A fixed count difference supplies a second, finite calibration.
+
+[Proofs and calculations](preprints/017-counts/)
+
+### 018 · [The Third Reading of a Clock](preprints/018-volume/paper.pdf)
+
+Two electromagnetic readings miss a wrong gravitational trace coefficient. A third measures it. Six directions recover the entire local metric response.
+
+[Proofs and calculations](preprints/018-volume/)
+
+### 019 · [Can a Spectral Clock Bind Matter?](preprints/019-binding/paper.pdf)
+
+Two models have the same free gaps and the same curvature and electric coefficients. One excludes binding. In the other a three-dimensional trial costs less than 60% of the heavy free gap.
+
+[Proofs and calculations](preprints/019-binding/)
+
 ---
 
-Each paper stands alone. The [proof index](lean/README.md) distinguishes the analytical arguments from 119 mapped Lean declarations. The [verification guide](VERIFY.md) covers both compilers and all 48 Python calculations.
+Each paper stands alone. The [proof index](lean/README.md) distinguishes the analytical arguments from 167 mapped Lean declarations. The [verification guide](VERIFY.md) covers both compilers and all 60 Python calculations.
 
 For a counterexample, earlier result or failed check, [open an issue](https://github.com/tippa024/vajra-preprints/issues) with the paper number and the exact claim. Individual citations accompany each paper.
 

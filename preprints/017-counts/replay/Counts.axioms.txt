@@ -1,0 +1,8 @@
+'Preprint.Counts.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Counts.coincidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Counts.collisionWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Counts.rateIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Counts.twoMeans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Counts.tiltPenalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Counts.determinantLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preprint.Counts.readThree' depends on axioms: [propext, Classical.choice, Quot.sound]

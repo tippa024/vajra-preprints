@@ -1,0 +1,314 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,booktabs,fancyhdr,hyperref,xcolor,graphicx}
+\setmainfont{Noto Serif}[Scale=1.00]\setsansfont{Noto Sans}
+\definecolor{ink}{HTML}{142E3A}\definecolor{key}{HTML}{00655E}\definecolor{rust}{HTML}{A44926}
+\hypersetup{pdftitle={Which Link Motions Survive Reordering?},pdfauthor={Vajra Institute},colorlinks=true,urlcolor=key,linkcolor=key}
+\newcommand{\band}{Structure}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily VAJRA INSTITUTE \quad / \quad PREPRINT 016}\fancyhead[R]{\footnotesize\sffamily\color{key}Which Link Motions Survive Reordering?}
+\fancyfoot[L]{\small\sffamily\color{key}\MakeUppercase{\band}}\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.5pt}\raggedbottom\setlength{\emergencystretch}{1.9em}
+\newcommand{\partx}[1]{\par\smallskip{\large\bfseries\color{key}#1\par}}
+\newcommand{\regularparagraphs}{\fontsize{11.9}{17.1}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{9pt plus1pt minus3pt}\setlength{\belowdisplayskip}{9pt plus1pt minus3pt}}
+\newcommand{\denser}{\fontsize{11.45}{16.45}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{7pt plus1pt minus2pt}\setlength{\belowdisplayskip}{7pt plus1pt minus2pt}}
+\newcounter{address}\newcommand{\pg}[2]{\clearpage\stepcounter{address}\regularparagraphs\renewcommand{\band}{#1}\pdfbookmark[1]{#2}{pg\arabic{address}}{\fontsize{17}{21}\selectfont\bfseries #2\par}\smallskip}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{cof}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\dt}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\vi}{\vphantom{\frac aa}}
+\newcommand{\ed}[1]{\textsf{\color{rust}#1}}
+\newcommand{\ptext}[1]{{\sffamily\bfseries\color{key}#1}}
+\newcommand{\pp}[1]{page~\pageref{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\vac}{\mathrm v}
+
+\newcommand{\rr}[1]{p.~\pageref{#1}}
+\newcommand{\halfbox}[1]{\begin{center}\includegraphics[width=.975\linewidth]{#1.pdf}\end{center}}
+\newcommand{\figcap}[1]{{\small\color{key}#1\par}}
+\newcommand{\partbook}[2]{\clearpage\pdfbookmark[0]{#1}{#2}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\nab}{\nabla}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ddp}[1]{\partial_{#1}}
+
+\newcommand{\articletitle}{Which Link Motions Survive Reordering?}
+\newcommand{\articleid}{016}
+\newcommand{\KL}{D}
+\newcommand{\refpage}[1]{p.~\pageref{#1}}
+\newcommand{\emc}{C_{\rm em}}
+\begin{document}\color{ink}\thispagestyle{plain}\regularparagraphs
+\pdfbookmark[0]{\articletitle}{title}
+{\small\sffamily\color{rust}PREPRINT \articleid\quad /\quad 23 DECEMBER 2026\hfill VERSION 1\par}
+\medskip
+{\fontsize{22}{27}\selectfont\bfseries\articletitle\par}
+\smallskip
+{\large\bfseries Vajra Institute\par}
+\medskip
+Two noncommuting operations on the six links of a tetrahedron have an eight-dimensional common subspace in odd occupation. A polynomial in one unitary commutator projects onto it exactly. The square of the signed turn counts a missing link occupation in the compressed measurement. The same occupations supply three translations and, under a Clifford condition on the readout, fix its isotropic coefficient to \(1/3\).
+
+\partx{The fixed inputs to the four calculations}
+\textbf{Dynamics.} A parent supplies the signed turn and corner penalty, coherent control in either order, a parity sector and a reference. The retained component is renewed by a controlled comparison. Replacing a region preserves its incoming state and the stationary boundary action with its derivatives. A spectral measurement also retains the interior determinant. These are operations on the apparatus.
+
+\textbf{Species.} The list of stable relative angles, charges and compatible occupations is specified. Each gap can instead be calibrated by a count experiment. A two-tick rest phase \(\theta_i\) gives \(m_i=\theta_i/(2h)\) on the positive principal branch. Bound energy includes the cost of the field supporting the wave.
+
+\textbf{Calibration.} Choose one tick unit, the trace weights and the common spectral rate. Dimensionless relative weights matter. A change of units cannot set them. We use \(\hbar=c=1\) after calibration.
+
+\partx{Additional conditions on the results}
+The finite calculation here uses no spatial manifold. Preprint 017 compares the phase with two count laws. Preprint 018 specifies spatial adjacency, two independent quadratures and common clock displacement in a local class of actions. Preprint 019 assumes a positive trace, equal kinetic response under copying and a specified potential. Within those models one can vary the trace allocation while holding both long-range coefficients fixed.
+
+The three input groups specify data. Each paper states the additional laws that make its conclusions follow.
+
+\pg{Link motion}{Two operations on six vibrating links}\label{first}
+Order the links \(01,02,03,12,13,23\). Set \(n_e=|1\rangle\langle1|_e\) and let \(X_e\) exchange zero and one. Each column of the incidence matrix \(B\) has \(+1\) at the smaller endpoint and \(-1\) at the larger. Set
+\[
+ N_i=\sum_{e\ni i}n_e,\qquad D=\sum_i(N_i-1)^2,\qquad
+ V=\sum_{e<f}(B^TB)_{ef}X_e X_f ,
+ \qquad H=\Delta(D+gV).
+\]
+A turn acts on two links sharing a vertex. \(D\) prices a departure from one occupied link per vertex. The sign in \(V\) matters. The total \(N=\sum_e n_e\) can change by two, so its parity is conserved. There are 32 configurations of each parity. The energy \(\Delta>0\) supplies the clock unit once one is chosen.
+
+\halfbox{levels}
+\figcap{Lower part of the spectrum. The dark line is the common energy four. The green and rust lines in odd occupation belong to invariant triplets. The dotted line marks the shortest phase match of \rr{match}.}
+\partx{The criterion}
+Call a vector retained if every word of the two pulse families \(e^{iaD}\) and \(e^{ibV}\), with arbitrary real pulse areas, acts on it independently of order at fixed totals. Differentiating the two shortest words forces \([D,V]\psi=0\). The condition on longer words ensures invariance of the retained space under either pulse. Conversely every common eigenvector, and every superposition of them, meets the criterion.
+
+Thus the answer is the span of the common eigenvectors. It is the largest reducing space on which the two Hermitian operators commute. A fixed Hamiltonian at a single gain would not test this condition.
+
+\pg{Link motion}{The eight states inside the original 64}\label{eight}\denser
+In the simultaneous \(X\) basis the four oriented vertex sums are odd integers \(s_v\in\{\pm1,\pm3\}\). A vertex with \(|s_v|=3\) is a source or a sink in the corresponding tournament. There are at most two such vertices. Since \(V=(\sum_v s_v^2-12)/2\), its only possible values are \(-4,0,4\).
+
+For each occupation penalty \(d\), restrict the columns of \(V-vI\) to the basis words with \(D=d\), retaining every row of the given parity. The null space gives the joint eigenspace. Exact elimination gives all nonzero entries.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Parity & \(d\)&\(v\)& Multiplicity & \(H/\Delta\)\\\midrule
+Even & 4 & 0 & 1 & 4\\
+Odd & 4 & 0 & 2 & 4\\
+Odd & 2 & \(-4\) & 3 & \(2-4g\)\\
+Odd & 2 & \(4\) & 3 & \(2+4g\)\\\bottomrule
+\end{tabular}
+\end{center}
+The even state has no signed beat. Odd parity is the only sector carrying one under the criterion. Without a parity restriction the common space has dimension nine. This construction selects an excited sector of the isolated cell.
+
+\partx{A short integer certificate}
+Let \(W\) be the two integer triplets given in the calculation files in the column order lower, upper. Index a word by its binary mask with \(01\) the low bit. The remaining two columns are
+\[
+ L_1=|7\rangle-|25\rangle+|42\rangle-|52\rangle,\quad
+ L_2=|11\rangle-|21\rangle+|38\rangle-|56\rangle .
+\]
+The arrays in \texttt{links.py} give \(W^TW=8I,\ L^TL=4I,\ W^TL=0\).
+Set \(P=WW^T/8+LL^T/4\), \(C=[D,V]\) on the odd sector. Integer matrix multiplication gives
+\[
+ CP=0,\qquad C^4+448C^2+8192I=8192P .
+\]
+Any vector killed by \(C\) therefore belongs to the displayed eight-dimensional space. Here the first interchange already suffices. Independently, a principal 24 by 24 minor of \(C\) has a left inverse with denominator 16. The integer product giving \(16I_{24}\) is checked in Lean. Thus the nullity is at most eight. The orthogonal columns above attain it. On the even sector the first bracket has nullity twelve and the full criterion retains only one.
+
+\pg{Selection}{A finite test of all orders}\label{echo}\denser
+Let \(R=e^{i\pi D/3},\ S=e^{i\pi V/6}\) and \(Z=RSR^\dagger S^\dagger\). The signs of the pulse areas include the ability to reverse a pulse. Both \(R\) and \(S\) have cube equal to the identity since the degree penalty is even and \(V^3=16V\). In odd parity the projector onto all order-independent motion is
+\[
+ \boxed{\displaystyle P=\frac{64I+33Z+65Z^2+65Z^3+33Z^4+64Z^5}{324}.}
+\]
+This fixed experiment works even though the defining test ranged over continuously many pulse areas.
+
+\partx{Derivation and minimality}
+Set \(\omega=e^{2\pi i/3}\). On a word of penalty \(d\), \(R=\omega^{d/2}\). Also \(32S=32I-3V^2+4V+8\omega V\). Reducing products by \(\omega^2=-1-\omega\) gives
+\[
+ p(Z)=162P,\quad p(z)=64z^4-31z^3+96z^2-31z+64.
+\]
+The four matrices \(Z^j(I-P)\), \(0\le j<4\), are independent by exact rank calculation. Thus \(p\) is the least-degree annihilator on the complement up to scale. Its two negative coefficients preclude nonnegative forward weights at degree four. Multiplying by \(1+z\) and normalising at one gives the stated shortest nonnegative filter by maximum power. The machine certificate is in \texttt{exact.py}.
+
+\partx{Using the result}
+A coherent control with probabilities equal to the six weights applies the corresponding powers and undoes the control preparation. The amplitude in its initial control state is \(P\). Selection succeeds with probability \(\langle P\rangle\). Reflection about that control state between the circuit and its inverse implements the reflection \(2P-I\) on the input with the control restored, since the retained space succeeds with certainty and the complement has zero success.
+
+For any parity-preserving Hermitian \(A\), the averaged generator \(\bar A=\sum_j w_j Z^{-j} A Z^j\) obeys \(\bar A P=PAP\). The leakage norm for the raw opposite-link difference on \rr{directions} falls from \(\sqrt{14}\) to zero. This is exact for the sum. Exponentiating the terms sequentially at a finite pulse width generally adds commutators. The time sequence and auxiliary control are resources beyond a static pair interaction.
+
+
+\pg{Charge}{A charge counts a missing occupation}\label{charge}
+Denote the retained triplets by \(T_+,T_-\), with \(V=-4,+4\) respectively, and the doublet by \(M\). Work inside \(P\) and use \(I\) for its identity. Define \(J=-V/4\). The spectrum gives
+\[
+ Q=J^2=\frac{4I-D}{2},\qquad
+ \frac{H}{\Delta}=4I-2Q-4gJ .
+\]
+In the doublet every word has exactly three occupied links. In each triplet the only occupations are one and three. The single-occupation rows of \(W\) have squared column norm four and mutually orthogonal columns. Hence their compressed projector is \(I/2\) on the triplets. Since \(N\) commutes with \(D\), the two blocks do not mix. Thus
+\[
+ \boxed{PNP=3I-Q.}
+\]
+An excitation from \(M\) into either triplet carries the same one-unit deficit. A transition between triplets reverses the frequency sign without changing this number. In 64 ordered changes there are 40 with zero change of \(Q\), 12 with \(+1\) and 12 with \(-1\).
+
+\partx{What the detector actually reads}
+A single projective measurement of \(N\) on a triplet gives one or three with equal probability. A weak coherent phase experiment sees
+\[
+ P e^{-itN}P=e^{-3it}(I-Q)+e^{-2it}\cos t\,Q .
+\]
+The phase slope at zero measures \(3I-Q\). At \(t=\pi/2\) the triplet return amplitude vanishes. The distinction between a coherent slope and an individual count is physically accessible.
+
+\partx{When the deficit is electric}
+Within this sector the vibration preserves \(Q\). A spatial hop of one positive deficit from \(x\) to \(y\), accompanied by lowering the outward flux on \(xy\) by one, preserves \(\operatorname{div}E-Q\) at both ends. Block forbidden hops at a flux cutoff and include the adjoint. This supplies the local conservation law. Identifying this source with electric charge and normalising the field energy are separate choices. The binary link occupation and the intercell electric flux have different jobs.
+
+\pg{Translation}{The directions are differences of actual links}\label{directions}\denser
+Pair the opposite links \(e_i,\bar e_i\) as \(01|23,\ 02|13,\ 03|12\). Compress to the retained sector. With \(A=W/\sqrt8\), let
+\[
+ K_i=-2A^T(n_{e_i}-n_{\bar e_i})A,\qquad
+ S_i=A^T(n_{e_i}+n_{\bar e_i})A .
+\]
+On the doublet the difference vanishes and the sum is one. Each occupation is diagonal in the word basis, hence has no block between the distinct \(D\) values. Put \(E_{jk}=|j\rangle\langle k|\) and let \(\tau\) act on the two triplets. For cyclic \(i,j,k\), summing just the occupied rows of \(W\) gives
+\[
+ \begin{split}
+ K_i&=\tfrac12\left[\tau_z\otimes(E_{jk}+E_{kj})
+ +i\tau_y\otimes(E_{jk}-E_{kj})\right],\\
+ S_i&=I_2\otimes(I_3-E_{ii}),\qquad J=\tau_z\otimes I_3.
+ \end{split}
+\]
+A constant phase change on one triplet takes \(\tau_y\) to \(\tau_x\). Thus both matrices can be measured by link occupations.
+
+\partx{A complete partition of motion}
+The forward block \((\tau_z+i\tau_y)/2\) has square zero. Its products with its adjoint, taken in the two orders, are complementary rank-one projectors. Therefore
+\[
+ K_i^3=K_i,\qquad K_iK_j=0\ (i\ne j),\qquad
+ \sum_i K_i^2=I_6 .
+\]
+Extended by zero on the doublet, the last sum equals \(Q\). A charged amplitude has exactly one of six directed exits in the joint eigenbasis. The operators \((K_i^2\pm K_i)/2\) are six orthogonal rank-one projectors.
+
+\partx{Two thirds without a particle assignment}
+On either triplet the three \(S_i\) are binary projectors of rank two and \(\sum S_i=2I_3\). Their equal mean is \(2I_3/3\). The three components here are spatial. A conserved internal colour would require independent transport. A fractional average of direction tests is not a fractional eigenvalue of \(Q\).
+
+\pg{Spin}{When the spinor response is forced}\label{spin}\denser
+A charged change maps the reference doublet to a triplet. Its amplitude space is \(\mathbb C^2\otimes\mathbb C^3\otimes\mathbb C^2\), with the last factor dual to the doublet. Use its complex conjugate basis. Require the same isometric reading in both frequency signs,
+\[
+ \mathcal G=I_2\otimes G,\qquad
+ G\chi=(G_1\chi,G_2\chi,G_3\chi)^T,\qquad\sum_iG_i^\dagger G_i=I_2 .
+\]
+The blocks \(G_i\) are initially arbitrary. Define \(\beta=\tau_z\otimes I_2\) and \(A_i=\mathcal G^\dagger(K_i\otimes I_2)\mathcal G\). Demand a nonzero isotropic cone with a sign-symmetric gap. Squaring \(\sum p_iA_i+m\beta\) for all \(p,m\) then requires \(\{A_i,\beta\}=0,\ \{A_i,A_j\}=2v^2\delta_{ij}I\).
+
+\partx{No speed remains to fit in this reading}
+For cyclic \(i,j,k\), put \(B_i=G_j^\dagger G_k\). The expression on \rr{directions} gives \(A_i=\tau_z\otimes\re_H B_i-\tau_y\otimes\im_H B_i\), with Hermitian real and imaginary parts. The first anticommutator sets \(\re_H B_i=0\). Thus
+\[
+ G_j^\dagger G_k=iv s_i,\qquad
+ s_i^\dagger=s_i,\qquad \{s_i,s_j\}=2\delta_{ij}I .
+\]
+Each \(s_i\) is traceless since conjugation by another flips its sign. These are Pauli matrices in an orthonormal triad of handedness \(\eta=\pm1\). All \(G_i\) are invertible. Then
+\[
+ G_i^\dagger G_i=(G_i^\dagger G_j)(G_k^\dagger G_j)^{-1}
+ (G_k^\dagger G_i)=-iv s_k s_i s_j=v\eta I.
+\]
+Positivity fixes \(\eta=1\). Isometry fixes \(v=1/3\). Since all mutual Gram matrices now agree with those of \(s_i/\sqrt3\), a single common left unitary relates the two sets.
+\[
+ \boxed{\ G_i=U s_i/\sqrt3,\qquad A_i=-\alpha_i/3,\quad
+ \alpha_i=\tau_y\otimes s_i .\ }
+\]
+The Pauli reading is unique in this class. The assumption of an isotropic, sign-symmetric first-order symbol is essential. The result concerns amplitudes on transitions, leaving exchange statistics independent.
+
+\pg{Phase}{Twelve positions from opposite phase changes}\label{twelve}\denser
+Choose the canonical reading \(U=I,\ s_i=\sigma_i\). Write \(\mathcal F=(A\otimes\overline{L/2})\mathcal G\). A phase on one link acts on a transition by conjugation, with generator \(T_e=n_e\otimes I-I\otimes n_e^T\). The kept amplitude \(L_e(t)=\mathcal F^\dagger e^{-itT_e}\mathcal F\) has a scalar doublet factor \(e^{it/2}\cos(t/2)\). On the triplet side the common reading of \(n_{e_i}\) is \(I/3+\alpha_i/12\) and the opposite sign holds on \(\bar e_i\). With \(c=\cos(t/2),\ s=\sin(t/2)\),
+\[
+ L_{e_i}(t)=c[cI+is(I/3-\alpha_i/6)],\quad
+ L_{\bar e_i}(t)L_{e_i}(-t)=c^2[(c^2+s^2/12)I+ics\,\alpha_i/3].
+\]
+There is a projection back to the common reading between the two visits. Without it the product formula changes.
+
+\halfbox{turn}
+\figcap{The first plot shows the eigenphase of the normalised pair. The second gives the probability that both projection tests pass.}
+On \(0\le t<\pi\), set \(y=\tan(t/2)\). The outgoing normalised operation is \(e^{i\omega\alpha_i}\) with
+\[
+ \tan\omega=\frac{y/3}{1+y^2/12}\le\frac1{\sqrt3}.
+\]
+Equality occurs at \(y=\sqrt{12}\). The largest advance is exactly \(\pi/6\). Three advances yield \(i\alpha_i\), nine give \(-i\alpha_i\), and twelve restore the amplitude. With a phase reference their signs are distinct. The ray alone repeats after six.
+
+The maximum-angle operation succeeds with probability \(16/(3\cdot169^2)\) per pair, independent of input. This is an extremum of a specified two-visit protocol. It costs successful coherent projections.
+
+\pg{Motion}{A massive band built from six occupations}\label{band}
+On the two triplets, let \(S(p)=\exp(-i\sum_i p_iK_i)\). Each directed exit supplies one translation. Compress the turn \(S(p)e^{i\theta J}\) on the transition space to the reading on \rr{spin}. Since \(\mathcal G^\dagger(K_i^2\otimes I)\mathcal G=I/3\) by direct multiplication,
+\[
+ C(p,\theta)=\left[f(p)I+\frac i3\sum_i\sin p_i\,\alpha_i\right]e^{i\theta\beta},
+ \qquad f(p)=\frac13\sum_i\cos p_i .
+\]
+The product \(\alpha_i\beta\) is anti-Hermitian. Therefore
+\[
+ \boxed{\frac{C+C^\dagger}{2}=f(p)\cos\theta\, I_4.}
+\]
+The scalar band now follows from the six-link transition. A single compressed advance can lose amplitude. There is a local unitary realisation of the real part.
+
+\partx{The unitary completion}
+Set \(B=S(p)e^{i\theta J}\otimes I_2\), \(W=\bigl(\begin{smallmatrix}0&B\\ B^\dagger&0\end{smallmatrix}\bigr)\), \(A_0=(\mathcal G,\mathcal G)^T/\sqrt2\), interpreted as a vertical stack. Then \(W^2=I,\ A_0^\dagger W A_0=\lambda I\), where \(\lambda=f(p)\cos\theta\). The unitary \(\mathcal U=W(2A_0A_0^\dagger-I)\) sends \(A_0\) to \(WA_0\) and the latter to \(2\lambda WA_0-A_0\). Thus its accessible phases obey \(\cos\Omega=\lambda\) [1]. Other invariant sectors are outside this initial image.
+
+Assign \(p_i=2\sqrt3 h k_i,\ \Omega=2hE\) as the translation convention. The low-momentum dispersion for \(0<\theta<\pi/2\) is
+\[
+ 2hm=\theta,\qquad E^2=m^2+\theta\cot\theta\,|k|^2+O(h^2|k|^4).
+\]
+The coefficient tends to one for a finite gap under refinement. At finite tick it differs from the reference light speed. This circuit gives a band and a speed. Its auxiliary reflection and the assumed network of exits still have to be implemented. The calculation does not remove other high-frequency sectors.
+
+A finite tick makes a further prediction. Define the kinetic mass by \(E=m+|k|^2/(2m_{\rm kin})+\cdots\). Then
+\[
+ \frac{m}{m_{\rm kin}}=\theta\cot\theta
+       =1-\frac{4h^2m^2}{3}+O(h^4m^4).
+\]
+This ratio decreases strictly from one to zero on the principal interval, since \(\sin(2\theta)<2\theta\). For each nonzero mass it determines a unique angle. All species on the same band must give the same \(h=\theta/(2m)\). Exact agreement of the two masses occurs only in the zero-angle limit.
+
+\figcap{In 100 momentum and angle trials the largest error across the band identity, unitary norm test and two-step polynomial was \(4.18\times10^{-15}\).}
+
+\pg{Clock}{A dimensionless gain and its alternatives}\label{match}
+Use the scaled time \(a=\Delta t_{\rm lab}\), and remove the common frequency two on the retained space. The reference doublet has phase \(e^{-2ia}\). The two triplets have phases \(e^{\pm4iga}\). In a reference calibration take the three phases to be \(-1,e^{\pm i\theta_*}\), where \(\theta_*=\arccos(1/3)\). Matching their first positive doublet flip, with no extra turn in the triplets, gives
+\[
+ \boxed{a_*=\pi/2,\qquad g_*=\frac{\arccos(1/3)}{2\pi}
+ =0.195913276015\ldots .}
+\]
+Indeed the three spectral projectors then give the polynomial \((U+I)(3U^2-2U+3I)=0\) on \(P\). As a statement about a unitary with this spectrum the match includes multiplicities. Identifying a particular contact probe in the two realisations requires its matrix elements as well.
+
+\partx{What the first return removes}
+Allowing the doublet its \((2l+1)\)st half-turn and the triplets an unrestricted winding gives
+\[
+ a=(2l+1)\pi/2,\quad
+ g=\frac{2\pi k\pm\theta_*}{2\pi(2l+1)} .
+\]
+Take only positive gains. The bare order criterion on \rr{first} retains the same sector for every such value and for all other gain choices. Thus only the additional phase convention selects \(g_*\).
+
+
+
+\partx{The two energy measurements}
+At \(g_*\) the positive separations from the doublet are \(1.216347\Delta\) and \(2.783653\Delta\). Their ratio is \(2.288536\). Their common offset is \(2\Delta\). Removing it leaves a signed pair of magnitude \(4g_*\Delta\). The three components in a triplet are degenerate. Assigning those directions to three different charged-lepton masses cannot work.
+
+\pg{Mass}{Which gaps are determined?}\label{mass}\denser
+A finite rest angle of order unity at every refinement makes the mass diverge. Compare two nearly equal returns. On the invariant sector,
+\[
+ e^{ia_*(D+g_* V)}e^{-ia_*(D+g V)}
+ =\exp[i\,2\pi(g-g_*)J] .
+\]
+The doublet is restored and the relative angle is independent of the common energy. At step \(2h\), \(m=\pi|g-g_*|/h\) on the principal branch. This removes the large common frequency exactly. It does not explain a chosen small detuning.
+
+\partx{What the dynamics supplies}
+For a fixed \(g\), the isolated time evolution preserves the selected space and its orthogonal complement. No amount of waiting transfers an arbitrary initial state into the space. The filter on \rr{echo} reads that component. At zero overlap it cannot prepare it. Repeated successful visits can preserve a reference and a signed motion, while the drive, preparation and feedback must act physically.
+
+\partx{Certificates}
+\texttt{Links.lean} evaluates the 32 odd rows, all eight columns, the two eigenvector relations, the occupation deficit and the inverse-minor identity by kernel reduction. In the source, the signed XOR masks are the twelve nonzero off-diagonal pairs of \(B^TB\) with \(e<f\). The list \texttt{pivots} orders both axes of the minor. The dimension argument uses elementary rank and nullity.
+
+\texttt{exact.py} constructs these signs from incidence, checks both parities, contracts the occupation matrices and evaluates the pulse polynomial over the integers with a cube root of unity. \texttt{wave.py} calculates the band, the phase tests and the comparison with perturbed link motion. All data are generated. The isometric readout argument and the spectral calculation are analytic.
+
+\partx{Related work}
+[1] G. H. Low and I. L. Chuang, \href{https://arxiv.org/abs/1610.06546}{Hamiltonian Simulation by Qubitization}. For amplitude amplification see G. Brassard et al., \href{https://arxiv.org/abs/quant-ph/0005055}{Quantum Amplitude Amplification and Estimation}. For another geometry of a walk see U. Nzongani et al., \href{https://arxiv.org/abs/2404.09840}{Dirac quantum walk on tetrahedra}.
+
+The four-contact angle is treated in Vajra Institute, \href{https://github.com/tippa024/vajra-preprints/tree/main/preprints/008-angle}{Preprint 008}. It is used as a calibration on \rr{match}.
+
+\end{document}

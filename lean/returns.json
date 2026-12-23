@@ -24,5 +24,16 @@
     "Retention.beam",
     "Retention.drift",
     "Retention.trace"
+  ],
+  "preprints/016-links/replay/Links.lean": [
+    "LinkReturn.dimension",
+    "LinkReturn.orthogonal",
+    "LinkReturn.priceEigenvectors",
+    "LinkReturn.turnEigenvectors",
+    "LinkReturn.deficit",
+    "LinkReturn.echo",
+    "LinkReturn.support",
+    "LinkReturn.minorShape",
+    "LinkReturn.rightCertificate"
   ]
 }

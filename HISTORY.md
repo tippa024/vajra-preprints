@@ -1,5 +1,16 @@
 # Revision history
 
+## 23 December 2026 · Preprints 016–019
+
+| ID | Version | Change |
+| --- | --- | --- |
+| [016](preprints/016-links/) | 1 | Two operations on six binary links disagree on most inputs. Exactly eight dimensions in odd parity survive every ordering. A positive six-path filter selects them. |
+| [017](preprints/017-counts/) | 1 | Discard all arrival times and all ordering. The exponential rate at which two histograms agree determines the rest angle of a wave. A fixed count difference supplies a second, finite calibration. |
+| [018](preprints/018-volume/) | 1 | Two electromagnetic readings miss a wrong gravitational trace coefficient. A third measures it. Six directions recover the entire local metric response. |
+| [019](preprints/019-binding/) | 1 | Two models have the same free gaps and the same curvature and electric coefficients. One excludes binding. In the other a three-dimensional trial costs less than 60% of the heavy free gap. |
+
+48 new Lean declarations and 12 additional Python files. The numbered papers 001–015 are unchanged.
+
 ## 22 December 2026 · Preprints 012–015
 
 | ID | Version | Change |

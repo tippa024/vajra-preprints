@@ -1,6 +1,6 @@
 # Vajra Institute · Result index
 
-Each paper is version 1. Papers 001–004 appeared on 14 December 2026, 005–011 on 21 December 2026 and 012–015 on 22 December 2026. Section numbers refer to their own PDFs.
+Each paper is version 1. Papers 001–004 appeared on 14 December 2026, 005–011 on 21 December 2026, 012–015 on 22 December 2026 and 016–019 on 23 December 2026. Section numbers refer to their own PDFs.
 
 | Preprint | Main result | Where to start | Materials |
 | --- | --- | --- | --- |
@@ -19,9 +19,14 @@ Each paper is version 1. Papers 001–004 appeared on 14 December 2026, 005–01
 | 013 · [What Three Return Durations Remove](preprints/013-durations/paper.pdf) | A signed filter removes two leading powers. A fourth duration changes a coupling coefficient from 14 to 30. A fifth restores 14 while reversing a finite-scale correction. | Two subtractions and a spectral calibration | [Guide](preprints/013-durations/) · [Source](preprints/013-durations/paper.tex) · [Replay](preprints/013-durations/replay/) · [Cite](preprints/013-durations/cite.bib) |
 | 014 · [A Force Hidden at the Boundary](preprints/014-interior/paper.pdf) | A port calculation overstates a force by a factor of 35.94. Elsewhere it reverses the sign. Two devices agreeing at every fixed setting can deliver different impulses during a sweep. | Static substitution and motion of the interior | [Guide](preprints/014-interior/) · [Source](preprints/014-interior/paper.tex) · [Replay](preprints/014-interior/replay/) · [Cite](preprints/014-interior/cite.bib) |
 | 015 · [Erasure Preserves the Constraint and Removes Shear](preprints/015-erasure/paper.pdf) | Both complete retention and complete erasure pass an energy test. Partial retention fails it. A vanishing amplitude supplies a finite directional pressure term. | Two beams and a vanishing amplitude | [Guide](preprints/015-erasure/) · [Source](preprints/015-erasure/paper.tex) · [Replay](preprints/015-erasure/replay/) · [Cite](preprints/015-erasure/cite.bib) |
+| 016 · [Which Link Motions Survive Reordering?](preprints/016-links/paper.pdf) | Two operations on six binary links disagree on most inputs. Exactly eight dimensions in odd parity survive every ordering. A positive six-path filter selects them. | The 24 by 24 minor on p. 3 and the six paths on p. 4 | [Guide](preprints/016-links/) · [Source](preprints/016-links/paper.tex) · [Replay](preprints/016-links/replay/) · [Cite](preprints/016-links/cite.bib) |
+| 017 · [A Mass from Two Histograms](preprints/017-counts/paper.pdf) | Discard all arrival times and all ordering. The exponential rate at which two histograms agree determines the rest angle of a wave. A fixed count difference supplies a second, finite calibration. | The histogram identity on p. 2 and the one-excess limit on p. 7 | [Guide](preprints/017-counts/) · [Source](preprints/017-counts/paper.tex) · [Replay](preprints/017-counts/replay/) · [Cite](preprints/017-counts/cite.bib) |
+| 018 · [The Third Reading of a Clock](preprints/018-volume/paper.pdf) | Two electromagnetic readings miss a wrong gravitational trace coefficient. A third measures it. Six directions recover the entire local metric response. | The third pulse on pp. 3–5 and the volume identity on p. 7 | [Guide](preprints/018-volume/) · [Source](preprints/018-volume/paper.tex) · [Replay](preprints/018-volume/replay/) · [Cite](preprints/018-volume/cite.bib) |
+| 019 · [Can a Spectral Clock Bind Matter?](preprints/019-binding/paper.pdf) | Two models have the same free gaps and the same curvature and electric coefficients. One excludes binding. In the other a three-dimensional trial costs less than 60% of the heavy free gap. | The copying theorem on p. 10 and the two allocations on pp. 13–18 | [Guide](preprints/019-binding/) · [Source](preprints/019-binding/paper.tex) · [Replay](preprints/019-binding/replay/) · [Cite](preprints/019-binding/cite.bib) |
 
 ## Routes through the collection
 
+- **From six links to a bound body** · 016, 017, 018 and 019. Read the common inputs on [the first page of 016](preprints/016-links/paper.pdf#page=1).
 - **From a link to a network** · 004, 001 and 007. Binary counters, cancellation at junctions and transport between vertices.
 - **From a measurement to a bound** · 002, 003 and 011. Absorption, current direction and the response hidden by discrete pulses.
 - **From a clock to an evolution** · 005, 006 and 007. The density, a local canonical chart and a grid evolution have separate hypotheses.
